@@ -437,6 +437,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
         <div class="phone"><select id="aaCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="aaPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" aria-label="رقم العضو الجديد"></div>
         <input id="aaName" placeholder="اسم صاحب الرقم" aria-label="اسم صاحب الرقم" style="margin-top:8px">
         <button class="btn" id="aaAdd" style="margin-top:8px">إضافة الرقم لقائمة الأسرة</button>
+        <div id="aaInvite" class="hide" style="margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px"><p style="margin:0 0 8px" id="aaInvTxt"></p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" id="aaWa" target="_blank" rel="noopener">ابعت دعوة واتساب</a><a class="btn ghost sm" id="aaSms">ابعت رسالة SMS</a></div></div>
         <label style="margin-top:14px;font-weight:400">استيراد ملف أرقام الأسرة المشفّر (مرة واحدة)<input type="file" id="aaFile" accept=".json,application/json"></label></div>
       <div class="card" id="rstCard"><h3>طلبات إلغاء الرقم السري</h3><div id="admRst"></div></div>
       <div class="card">
@@ -1230,8 +1231,11 @@ function renderAdmin(){
   const pr=Object.values(C.prayers).map(x=>({...x,id:x._id})).sort((a,b)=>b.at.localeCompare(a.at));$('admPrayers').innerHTML=pr.length?pr.map(p=>`<div class="urow"><div class="who"><b>${esc(p.name||'')}</b> <span class="muted">${esc(greg(parseIso(p.at)))}</span><div>${esc(p.t)}</div></div><button class="btn ghost sm" data-pr="${esc(p.id||'')}">تم</button></div>`).join(''):'<p class="muted" style="margin:0">لا توجد طلبات.</p>';
   $('admPrayers').querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{delete C.prayers[b.dataset.pr];F.deleteDoc(D('prayers',b.dataset.pr)).catch(saveFail);renderAdmin()}));
 }
+function inviteText(nm){const link=location.origin+location.pathname;return 'سلام ونعمة'+(nm?' يا '+nm:'')+' 🙏\nاتضاف رقمك في تطبيق مجموعة مارمينا والبابا كيرلس بالرياض (MPKG Riyadh).\nادخل من اللينك ده واضغط "تسجيل جديد" واكتب اسمك ورقمك:\n'+link+'\nوبعد موافقة الأمين العام هتدخل على طول.'}
+function showInvite(p,nm){const t=inviteText(nm);$('aaInvTxt').textContent='اتضاف '+(nm||'الرقم')+'. ابعتله دعوة من موبايلك:';
+  $('aaWa').href='https://wa.me/'+p.replace(/\D/g,'')+'?text='+encodeURIComponent(t);$('aaSms').href='sms:'+p+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);$('aaInvite').classList.remove('hide')}
 $('aaAdd').addEventListener('click',async()=>{const p=normPhone($('aaCc').value,$('aaPhone').value);if(!p){toast(phoneErr($('aaCc').value));return}const h=await hashOf(p);
-  try{if((await F.getDoc(D('allow',h))).exists()){toast('الرقم ده موجود في القائمة بالفعل');return}const nm=$('aaName').value.trim().slice(0,60);await F.setDoc(D('allow',h),nm?{at:iso(new Date()),n:nm}:{at:iso(new Date())});$('aaPhone').value='';$('aaName').value='';toast('اتضاف الرقم، وصاحبه يقدر يسجّل دلوقتي')}catch(e){saveFail(e)}});
+  try{if((await F.getDoc(D('allow',h))).exists()){toast('الرقم ده موجود في القائمة بالفعل');showInvite(p,$('aaName').value.trim());return}const nm=$('aaName').value.trim().slice(0,60);await F.setDoc(D('allow',h),nm?{at:iso(new Date()),n:nm}:{at:iso(new Date())});$('aaPhone').value='';$('aaName').value='';showInvite(p,nm);toast('اتضاف الرقم، وصاحبه يقدر يسجّل دلوقتي')}catch(e){saveFail(e)}});
 $('aaFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let list;try{list=JSON.parse(await f.text())}catch(x){toast('الملف ده مش ملف قائمة الأسرة');return}
   list=Array.isArray(list)?list.map(x=>typeof x==='string'?{h:x}:x):null;
   if(!list||!list.every(x=>x&&/^[0-9a-f]{64}$/.test(x.h||''))){toast('الملف ده مش ملف قائمة الأسرة');return}
