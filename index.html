@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MBKG Riyadh"><title>MBKG Riyadh – مجموعة مارمينا والبابا كيرلس بالرياض</title>
+<meta name="claude:search" content="تطبيق كنسي عربي لأسرة خدمة: الكتاب المقدس بالعربية والإنجليزية مع فهرس وبحث، وقراءات اليوم والسنكسار حسب التقويم القبطي، والأجبية والتسبحة، ومدارس الأحد بدروس يضيفها الخدام وأسئلة للمخدومين، وآية يومية بالعربية والإنجليزية، مع تسجيل بالاسم والموبايل وكود تأكيد وصلاحيات للأمين العام. واجهة موبايل بألوان خمرية وذهبية وصورة القديس مارمينا والبابا كيرلس.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170c10);--soft:light-dark(#f7f1f2,#24141a);--line:light-dark(#ead9dc,#3a2329);--ink:light-dark(#22131a,#f4e9eb);--mute:light-dark(#6e5a60,#bba4aa);--wine:#6b1d2a;--wine2:light-dark(#8a2a3a,#d06a7c);--gold:#c9a227;--fs:21px;--sf:Amiri,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-tone=white]{color-scheme:light}
+:root[data-tone=paper]{color-scheme:light;--bg:#f7f0e1;--soft:#efe4cc;--line:#e0d1b0;--ink:#2b1d12;--mute:#6f5d48}
+:root[data-tone=gray]{color-scheme:light;--bg:#eef0f2;--soft:#e2e6ea;--line:#cfd5db;--ink:#1d2126;--mute:#5b6470}
+:root[data-tone=night]{color-scheme:dark;--bg:#120a0d;--soft:#21131a;--line:#3a2329}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.25;margin:0}
+.btn{min-height:46px;padding:8px 18px;border-radius:12px;border:0;background:var(--wine);color:#fff;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:40px;padding:4px 12px;font-size:14px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px}
+.muted{color:var(--mute)}
+.sample{font-size:13px;color:var(--mute)}
+.err{color:#c0392b;font-weight:700;min-height:1.4em;margin:0}
+.scripture{font-family:var(--sf);font-size:var(--fs);line-height:2}
+.en{font-family:Georgia,'Times New Roman',serif;direction:ltr;text-align:left;font-size:calc(var(--fs) - 3px);line-height:1.7}
+input,select,textarea{width:100%;min-height:48px;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+label{font-weight:700;display:grid;gap:6px}
+.hide{display:none!important}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.seg button{min-height:42px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--gold);color:#2a1a00;font-size:13px;font-weight:700}
+.list{display:grid;gap:10px}
+.tile{display:block;text-align:start;width:100%;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:56px}
+.tile b{display:block;font-size:17px}
+.vn{font-family:Cairo,sans-serif;font-size:.62em;color:var(--wine2);font-weight:800;margin-inline-end:6px;vertical-align:super}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#auth{min-height:100vh;display:grid;grid-template-rows:auto 1fr;background:var(--wine);color:#fff}
+#auth .hero{padding:26px 16px 22px;text-align:center}
+#auth .hero img{width:min(58vw,240px);aspect-ratio:1;display:block;margin:0 auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+#auth h1{font-size:clamp(28px,7vw,40px);font-weight:800;margin-top:14px}
+#auth .hero p{margin:2px 0 0;opacity:.85}
+#auth .panel{position:relative;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;padding:26px 16px 40px}
+#auth form{display:grid;gap:14px;max-width:520px;margin:0 auto}
+.phone{display:flex;gap:8px;direction:ltr}
+.phone select{width:104px;flex:none;padding:10px 8px}
+.phone input{flex:1;text-align:left}
+.code{direction:ltr;text-align:center;font-size:28px;letter-spacing:.4em;font-weight:800}
+.smsbox{background:#e8f6ee;color:#14532d;border:1px solid #9ed8b5;border-radius:14px;padding:12px 14px}
+.human{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0}.human legend{font-weight:700;padding:0 4px}
+.hbox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.hbox button{min-height:58px;border-radius:12px;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center}
+.hbox button svg{width:30px;height:30px}
+.hbox button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.hp{position:absolute!important;inset-inline-start:0;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);opacity:0}
+.langsw{display:flex;justify-content:center;gap:6px;max-width:520px;margin:0 auto 16px}
+.langsw button{min-height:40px;min-width:96px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.langsw button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1a00}
+#auth[dir=ltr] .phone input{text-align:left}
+.linkbtn{background:none;border:0;color:var(--wine2);font-weight:700;min-height:44px;text-decoration:underline}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.roles label{position:relative;display:block;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;font-weight:700;min-height:48px}
+.roles input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.roles label:has(input:checked){background:var(--wine);color:#fff;border-color:var(--wine)}
+.roles label:has(input:focus-visible){outline:3px solid var(--gold)}
+</style>
+<section id="auth">
+  <div class="hero">
+    <img src="logo.webp" alt="شعار مجموعة مارمينا والبابا كيرلس بالرياض">
+    <h1>MBKG Riyadh</h1>
+    <p>مجموعة مارمينا والبابا كيرلس بالرياض</p>
+  </div>
+  <div class="panel">
+    <div class="langsw" id="langSeg" role="group" aria-label="اللغة / Language"><button type="button" data-al="ar" aria-pressed="true">العربية</button><button type="button" data-al="en" aria-pressed="false">English</button></div>
+    <form id="fLogin" novalidate>
+      <h2 style="font-size:24px">تسجيل الدخول</h2>
+      <label>رقم الموبايل <span class="muted" style="font-weight:400;font-size:13px">(السعودية +966، مصر +20)</span>
+        <div class="phone"><select id="lCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="lPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="05xxxxxxxx"></div>
+      </label>
+      <label>الرقم السري<input id="lPin" class="code" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••••"></label>
+      <p class="err" id="lErr" role="alert"></p>
+      <button class="btn" type="submit">دخول</button>
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button class="linkbtn" type="button" id="toReg">أول مرة؟ سجّل حساب جديد</button><button class="linkbtn" type="button" id="toForgot">نسيت الرقم السري</button></div>
+      <button class="linkbtn" type="button" id="toCode">عندي كود من الأمين العام</button>
+    </form>
+    <form id="fReg" class="hide" novalidate>
+      <h2 style="font-size:24px">حساب جديد</h2>
+      <p class="muted" style="margin:-6px 0 0">بعد التسجيل، طلبك بيروح للأمين العام، وأول ما يوافق تقدر تدخل.</p>
+      <label>الاسم بالكامل<input id="rName" autocomplete="name" placeholder="مثال: مينا عادل جرجس"></label>
+      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px">
+        <legend style="font-weight:700;padding:0;margin-bottom:6px">الصفة في الأسرة</legend>
+        <div class="roles">
+          <label><input type="radio" name="rRole" value="member" checked>مخدوم</label>
+          <label><input type="radio" name="rRole" value="ss">خادم مدارس الأحد</label>
+          <label><input type="radio" name="rRole" value="visit">خادم افتقاد</label>
+          <label><input type="radio" name="rRole" value="admin">الأمين العام</label>
+        </div>
+      </fieldset>
+      <label id="rGroupWrap" class="hide"><span id="rGroupLbl">المجموعة اللي بتفتقدها</span>
+        <select id="rGroup"><option value="">اختار المجموعة</option><option value="single">العزاب – أ. مايكل موريس</option><option value="gina">عائلات – جينا وأوليفيا</option><option value="angie">عائلات – انجي ومهران</option><option value="maria">عائلات – ماريا وسامح</option></select>
+      </label>
+      <label id="rClassWrap" class="hide">الفصل اللي بتخدم فيه
+        <select id="rClass"><option value="">اختار فصلك</option><option value="h">حضانة</option><option value="p1">أولى وتانية ابتدائي</option><option value="p3">تالتة ورابعة ابتدائي</option><option value="p5">خامسة وسادسة ابتدائي</option><option value="e">إعدادي</option><option value="s">ثانوي</option><option value="u">جامعة وخريجين</option></select>
+      </label>
+      <label>رقم الموبايل <span class="muted" style="font-weight:400;font-size:13px">(نفس الرقم المسجّل في الأسرة)</span>
+        <div class="phone"><select id="rCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="rPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="05xxxxxxxx"></div>
+      </label>
+      <label>اختار رقم سري من ٦ أرقام<input id="rPin" class="code" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••••"></label>
+      <label>اكتب الرقم السري تاني<input id="rPin2" class="code" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••••"></label>
+      <fieldset class="human"><legend>للتأكد إنك مش برنامج آلي: اضغط على <b>الصليب</b></legend><div id="hBox" class="hbox"></div></fieldset>
+      <input id="rSite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <p class="err" id="rErr" role="alert"></p>
+      <button class="btn" type="submit">إرسال طلب التسجيل</button>
+      <button class="linkbtn" type="button" id="regBack">عندك حساب؟ سجّل دخول</button>
+    </form>
+    <form id="fForgot" class="hide" novalidate>
+      <h2 style="font-size:24px">نسيت الرقم السري</h2>
+      <p class="muted" style="margin:-6px 0 0">اكتب رقم موبايلك، والأمين العام هيبعتلك كود تختار بيه رقم سري جديد.</p>
+      <div class="phone"><select id="fCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="fPhone2" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" aria-label="رقم الموبايل"></div>
+      <p class="err" id="fErr" role="alert"></p>
+      <button class="btn" type="submit">إرسال الطلب للأمين العام</button>
+      <button class="linkbtn" type="button" id="forgotBack">رجوع لتسجيل الدخول</button>
+    </form>
+    <form id="fNewPin" class="hide" novalidate>
+      <h2 style="font-size:24px">رقم سري جديد</h2>
+      <p class="muted" style="margin:-6px 0 0">اكتب رقم موبايلك والكود اللي بعتهولك الأمين العام، واختار رقم سري جديد.</p>
+      <label>رقم الموبايل
+        <div class="phone"><select id="nCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="nPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx"></div>
+      </label>
+      <label>الكود من الأمين العام<input id="nCode" class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></label>
+      <label>الرقم السري الجديد<input id="nPin" class="code" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
+      <label>اكتبه تاني<input id="nPin2" class="code" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
+      <p class="err" id="nErr" role="alert"></p>
+      <button class="btn" type="submit">حفظ ودخول</button>
+      <button class="linkbtn" type="button" id="codeBack">رجوع لتسجيل الدخول</button>
+    </form>
+    <div id="waitBox" class="hide" style="max-width:520px;margin:0 auto;display:grid;gap:14px;text-align:center">
+      <h2 style="font-size:24px">طلبك وصل</h2>
+      <p style="font-size:18px;margin:0">أهلاً <b id="wName"></b>، طلب تسجيلك بصفة «<b id="wRole"></b>» في انتظار موافقة الأمين العام. أول ما يوافق هتقدر تدخل التطبيق.</p>
+      <button class="btn" id="wCheck">تحقق من الموافقة</button>
+      <button class="linkbtn" id="wOut">خروج</button>
+    </div>
+    <p class="sample" style="max-width:520px;margin:18px auto 0">بياناتك محفوظة ومشفّرة على سيرفر الأسرة، ومحدش يشوفها غير اللي ليه صلاحية.</p>
+  </div>
+</section>
+
+<style>
+#app{min-height:100vh;padding-bottom:84px}
+header.top{background:var(--wine);color:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:4px;min-height:60px}
+header.top h1{font-size:20px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top button{background:none;border:0;color:#fff;min-width:44px;min-height:44px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px}
+nav.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:grid;justify-items:center;align-content:center;gap:2px;padding:8px 0 10px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:700;min-height:62px;text-align:center;line-height:1.2}
+nav.tabs a svg{width:23px;height:23px}
+nav.tabs a[aria-current=page]{color:var(--wine2)}
+.view{padding:18px 0 24px}
+.view h2{font-size:28px;margin:4px 0 14px}
+.view h3{font-size:19px;margin:0 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:30;font-weight:700;max-width:90vw;text-align:center}
+.sheet{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:3px solid var(--gold);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));z-index:25;box-shadow:0 -10px 30px rgba(0,0,0,.25);max-height:80vh;overflow:auto}
+.sheet .row{margin-top:10px}
+.banner{background:var(--gold);color:#2a1a00;border-radius:14px;padding:10px 14px;font-weight:700;margin:12px 0}
+</style>
+<div id="app" class="hide">
+  <header class="top"><div class="wrap">
+    <button id="backBtn" class="hide" aria-label="رجوع"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+    <h1 id="title">MBKG Riyadh</h1>
+    <button id="lookBtn" aria-label="الخط والخلفية">Aa</button>
+    <button id="searchBtn" aria-label="بحث في الكتاب المقدس"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button id="settingsBtn" aria-label="حسابي"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+  </div></header>
+
+  <style>
+  .welcome{background:var(--wine);color:#fff;padding:0 0 24px;margin-top:-1px}
+  .head{display:flex;gap:14px;align-items:center;padding:16px 0 4px}
+  .head img{width:clamp(92px,26vw,130px);aspect-ratio:1;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+  .head b{display:block;font-size:clamp(22px,5.5vw,30px);line-height:1.25}
+  .welcome .date{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+  .verse-card{background:rgba(255,255,255,.08);border:1px solid rgba(201,162,39,.55);border-radius:18px;padding:18px}
+  .verse-card .scripture{font-size:clamp(22px,5vw,28px);line-height:1.9}
+  .verse-card .en{color:#f3e3e6;font-size:17px;margin-top:6px}
+  .verse-card .ref{color:var(--gold);font-weight:700;margin-top:6px}
+  .verse-card .row button{min-height:40px;border-radius:99px;border:1px solid rgba(201,162,39,.7);background:none;color:#fff;padding:4px 14px;font-weight:700}
+  .notif{display:flex;gap:10px;align-items:center;background:var(--gold);color:#2a1a00;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:700}
+  .notif button{margin-inline-start:auto;background:none;border:0;min-width:40px;min-height:40px;font-size:20px;color:inherit}
+  .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+  .quick a{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:92px}
+  .quick a b{display:block;font-size:18px;color:var(--wine2)}
+  .ev{display:flex;gap:12px;align-items:center}
+  .ev .dt{flex:none;width:58px;text-align:center;background:var(--wine);color:#fff;border-radius:12px;padding:6px 0;line-height:1.2}
+  .ev .dt b{display:block;font-size:22px}
+  </style>
+  <main id="v-home" class="hide">
+    <div class="welcome">
+      <div class="wrap">
+        <div class="head"><img src="logo.webp" alt="شعار مجموعة مارمينا والبابا كيرلس بالرياض"><div><b id="hello"></b><span style="opacity:.9">مجموعة مارمينا والبابا كيرلس بالرياض</span></div></div>
+        <div class="date"><span class="pill" id="copticToday"></span><span id="gregToday" style="opacity:.85"></span></div>
+        <div id="pendingBanner" class="banner hide"></div>
+        <div id="notif" class="notif hide" role="status"><span>🔔</span><span id="notifTxt">وصلت آية اليوم</span><button id="notifX" aria-label="إغلاق">×</button></div>
+        <div class="verse-card"><div style="color:#f1d9de">آية اليوم</div><div class="scripture" id="votdText"></div><div class="en" id="votdEn"></div><div class="ref" id="votdRef"></div><div class="row" style="margin-top:10px"><button id="votdCopy">نسخ</button><button id="votdOpen">افتح الإصحاح</button></div></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="quick">
+        <a href="#readings"><b>قراءات اليوم</b><span class="muted" id="homeReadHint">عشية وباكر والقداس</span></a>
+        <a href="#prayers"><b>الأجبية</b><span class="muted" id="homeHour">صلوات السواعي</span></a>
+        <a href="#bible" id="continueRead"><b>الكتاب المقدس</b><span class="muted" id="lastRead">ابدأ القراءة</span></a>
+        <a href="#readings" id="homeSyn"><b>سنكسار اليوم</b><span class="muted" id="homeSynHint">سير القديسين</span></a>
+        <a href="#school"><b>مدارس الأحد</b><span class="muted" id="homeLesson">درس الأسبوع وأسئلته</span></a>
+        <a href="#family"><b>أخبار الأسرة</b><span class="muted">المواعيد والرسالة الأسبوعية</span></a>
+      </div>
+      <h3 style="margin-top:22px">المواعيد القادمة</h3>
+      <div class="list" id="homeEvents"></div>
+      <p class="sample" id="eventsNote"></p>
+    </div>
+  </main>
+
+  <style>
+  .books button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700;padding:6px 8px}
+  .chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+  .chgrid button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:800;font-size:17px}
+  .reader .vv{padding:4px 6px;border-radius:8px;margin-bottom:4px;cursor:pointer}
+  .reader .vv.on{background:color-mix(in srgb,var(--gold) 28%,transparent)}
+  .reader .vv.mark{border-inline-start:4px solid var(--gold)}
+  .reader.both .vv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;border-bottom:1px solid var(--line)}
+  @media(max-width:560px){.reader.both .vv{grid-template-columns:minmax(0,1fr);gap:2px}}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+  .langseg{display:flex;gap:6px;margin:-4px 0 14px;flex-wrap:wrap}
+  .langseg button{min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}
+  .langseg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1a00}
+  </style>
+  <main id="v-bible" class="hide"><div class="wrap view">
+    <div id="bibleBooks" class="books">
+      <h2>الكتاب المقدس</h2>
+      <div class="seg" role="group" aria-label="العهد"><button data-t="old" aria-pressed="true">العهد القديم</button><button data-t="new" aria-pressed="false">العهد الجديد</button><button data-t="marks" aria-pressed="false">المحفوظات</button></div>
+      <div id="bookList" class="grid2"></div>
+    </div>
+    <div id="bibleChapters" class="hide"><h2 id="chTitle"></h2><div id="chList" class="chgrid"></div></div>
+    <div id="bibleReader" class="reader hide">
+      <h2 id="rdTitle"></h2>
+      <div class="langseg" role="group" aria-label="لغة النص"><button data-l="ar">العربية</button><button data-l="en">English</button><button data-l="both">الاثنين معاً</button></div>
+      <div class="scripture" id="rdText"></div>
+      <div class="pager"><button class="btn ghost" id="prevCh">الإصحاح السابق</button><button class="btn ghost" id="nextCh">الإصحاح التالي</button></div>
+    </div>
+  </div></main>
+
+  <style>
+  .sform{display:flex;gap:8px}
+  .sform input{flex:1}
+  .res{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+  .res .rref{color:var(--wine2);font-weight:800;font-size:14px}
+  .res .scripture{font-size:calc(var(--fs) - 2px);line-height:1.8}
+  mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;border-radius:3px}
+  .prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+  .prog i{display:block;height:100%;background:var(--gold);width:0}
+  .srow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .srow select{width:auto;min-height:42px;padding:4px 10px}
+  </style>
+  <main id="v-search" class="hide"><div class="wrap view">
+    <h2>البحث في الكتاب المقدس</h2>
+    <form class="sform" id="searchForm"><input id="q" type="search" placeholder="كلمة أو جزء من آية" aria-label="كلمة البحث"><button class="btn" type="submit">ابحث</button></form>
+    <div class="srow">
+      <select id="sLang" aria-label="لغة البحث"><option value="ar">بالعربية</option><option value="en">بالإنجليزية</option></select>
+      <select id="sScope" aria-label="نطاق البحث"><option value="all">الكتاب كله</option><option value="old">العهد القديم</option><option value="new">العهد الجديد</option></select>
+      <select id="sBook" aria-label="سفر معين"><option value="0">كل الأسفار</option></select>
+    </div>
+    <div id="sProg" class="hide"><div class="prog"><i id="sBar"></i></div><div class="muted" id="sProgTxt"></div></div>
+    <div id="sCount" class="muted"></div>
+    <div id="sRes"></div>
+  </div></main>
+
+  <style>
+  .rd-head{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .rd-head .d{flex:1;min-width:170px}
+  .rd-head .d b{display:block;font-size:20px}
+  .rd-head input{width:auto;min-height:44px}
+  .sec{margin-top:22px}
+  .sec>h3{font-size:22px;color:var(--wine2);border-bottom:2px solid var(--gold);padding-bottom:6px}
+  .reading{margin-top:14px}
+  .reading .t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .reading .t b{font-size:18px}
+  .reading .t span{color:var(--mute);font-size:14px}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--wine2);font-weight:700;min-height:40px;display:flex;align-items:center}
+  .saint{border-bottom:1px solid var(--line);padding:6px 0}
+  .saint summary{color:var(--ink);font-size:18px}
+  .saint .body{font-family:var(--sf);font-size:calc(var(--fs) - 2px);line-height:1.9;white-space:pre-line}
+  </style>
+  <main id="v-readings" class="hide"><div class="wrap view">
+    <div class="seg" role="group" aria-label="القسم"><button data-r="read" aria-pressed="true">قراءات اليوم</button><button data-r="syn" aria-pressed="false">السنكسار</button></div>
+    <div class="rd-head">
+      <button class="btn ghost" id="dPrev" aria-label="اليوم السابق">›</button>
+      <div class="d"><b id="rdCoptic"></b><span class="muted" id="rdGreg"></span><div id="rdOcc" class="pill" style="margin-top:4px"></div></div>
+      <input type="date" id="rdDate" aria-label="اختر اليوم">
+      <button class="btn ghost" id="dNext" aria-label="اليوم التالي">‹</button>
+    </div>
+    <div id="rdBody"></div>
+    <div id="synBody" class="hide"></div>
+    <p class="sample" style="margin-top:20px" id="rdNote"></p>
+  </div></main>
+
+  <style>
+  .hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .hours button{min-height:72px;border-radius:14px;border:1px solid var(--line);background:var(--soft);text-align:start;padding:10px 14px}
+  .hours button b{display:block;font-size:18px}
+  .hours button.now{border:2px solid var(--gold)}
+  .pr h3.pt{font-size:20px;color:var(--wine2);margin:26px 0 8px;border-bottom:2px solid var(--gold);padding-bottom:4px}
+  .pr .scripture p{margin:0 0 8px}
+  .pr .resp{color:var(--wine2);font-weight:700}
+  .pr .grp{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:4px 14px 14px;margin-top:18px}
+  .jump{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+  .jump button{flex:none;min-height:38px;border-radius:99px;border:1px solid var(--line);background:var(--bg);padding:4px 12px;font-size:14px;font-weight:700}
+  </style>
+  <main id="v-prayers" class="hide"><div class="wrap view">
+    <div class="seg" role="group" aria-label="الصلوات"><button data-p="agp" aria-pressed="true">الأجبية</button><button data-p="tsb" aria-pressed="false" id="tsbTab">التسبحة</button></div>
+    <div id="agpList"><h2>الأجبية</h2><p class="muted" style="margin-top:-8px">صلوات السواعي. الساعة المناسبة للوقت الحالي محددة بإطار ذهبي.</p><div class="hours" id="hours"></div></div>
+    <div id="tsbList" class="hide"><h2 id="tsbH">التسبحة</h2><p class="muted" style="margin-top:-8px">اختر اليوم</p><div class="hours" id="tsbDays"></div><p class="sample" id="kiahkNote"></p></div>
+    <div id="prPage" class="pr hide"></div>
+  </div></main>
+
+  <style>
+  .stage{display:flex;gap:12px;align-items:center}
+  .stage .ic{width:46px;height:46px;border-radius:12px;background:var(--wine);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+  .lesson .memo{background:var(--wine);color:#fff;border-radius:16px;padding:16px;margin:14px 0}
+  .lesson .memo .scripture{font-size:calc(var(--fs) + 1px)}
+  .lesson .body{font-family:var(--sf);font-size:calc(var(--fs) - 2px);line-height:1.9;white-space:pre-line}
+  .q{margin:14px 0}
+  .q .opts{display:grid;gap:8px;margin-top:8px}
+  .q .opts label{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:400;cursor:pointer}
+  .q .opts input{width:22px;min-height:22px;height:22px;flex:none}
+  .q .opts label.ok{background:#1f7a4a;color:#fff;border-color:#1f7a4a}
+  .q .opts label.no{background:#a3243a;color:#fff;border-color:#a3243a}
+  .score{background:var(--gold);color:#2a1a00;border-radius:14px;padding:12px 16px;font-weight:800;font-size:18px}
+  .att{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-weight:400}
+  .att span{flex:1}
+  .att input{width:26px;min-height:26px;height:26px}
+  .ed{display:grid;gap:12px}
+  .qed{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;background:var(--bg)}
+  .qed .opt{display:flex;gap:8px;align-items:center}
+  .qed .opt input[type=radio]{width:24px;min-height:24px;height:24px;flex:none}
+  .stafftools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+  </style>
+  <main id="v-school" class="hide"><div class="wrap view">
+    <div id="stageList"><h2>مدارس الأحد</h2><p class="muted" style="margin-top:-6px" id="stageHint">اختر المرحلة</p><div class="list" id="stages"></div></div>
+    <div id="stagePage" class="lesson hide"></div>
+  </div></main>
+
+  <style>
+  .grp2{display:flex;gap:12px;align-items:center}
+  .vrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
+  .vrow .who{flex:1;min-width:150px}
+  .vrow .need{color:#c0392b;font-weight:700}
+  .tg button{min-height:40px;min-width:58px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+  .tg button[aria-pressed=true].in{background:#1f7a4a;color:#fff;border-color:#1f7a4a}
+  .tg button[aria-pressed=true].out{background:#a3243a;color:#fff;border-color:#a3243a}
+  .news .nh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.news .nh h3{margin:0}
+  .news .ed{display:grid;gap:8px;margin-top:10px}
+  .nt{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.nt .tx{flex:1;min-width:180px;white-space:pre-line;font-size:17px}
+  .grp2 .ic{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#2a1a00;display:grid;place-items:center;font-weight:800;flex:none}
+  </style>
+  <main id="v-family" class="hide"><div class="wrap view">
+    <h2>أخبار الأسرة</h2>
+    <div class="card news">
+      <div class="nh"><h3>الرسالة الأسبوعية</h3><button class="btn ghost sm adm hide" id="wEditBtn">تعديل</button></div>
+      <p class="scripture" style="font-size:calc(var(--fs) - 2px);margin:0;white-space:pre-line" id="weekly"></p><p class="sample" id="weeklyNote"></p>
+      <div id="wEdit" class="hide ed"><textarea id="admWeekly" rows="6" aria-label="نص الرسالة الأسبوعية"></textarea><div class="row"><button class="btn" id="admWeeklySave">نشر الرسالة</button><button class="btn ghost" id="wCancel">إلغاء</button></div></div>
+    </div>
+    <div class="card news" style="margin-top:12px">
+      <div class="nh"><h3>المواعيد</h3><button class="btn ghost sm adm hide" id="evNew">+ موعد</button></div>
+      <div id="newsEvents" class="list"></div>
+      <div id="evForm" class="hide ed" style="margin-top:12px">
+        <div class="row"><input type="date" id="evDate" style="flex:1 1 150px" aria-label="تاريخ الموعد"><input id="evTitle" placeholder="عنوان الموعد" style="flex:2 1 180px" aria-label="عنوان الموعد"></div>
+        <input id="evSub" placeholder="تفاصيل (المكان أو الوقت)" aria-label="تفاصيل الموعد">
+        <div class="row"><button class="btn" id="evAdd">إضافة الموعد</button><button class="btn ghost" id="evCancel">إلغاء</button></div>
+      </div>
+    </div>
+    <div class="card news" style="margin-top:12px">
+      <div class="nh"><h3>ترتيبات الأسبوع</h3><button class="btn ghost sm adm hide" id="ntNew">+ ترتيب</button></div>
+      <div id="notesList"></div>
+      <div id="ntForm" class="hide ed" style="margin-top:12px"><textarea id="ntText" rows="3" placeholder="مثال: خدمة الترتيب الأسبوع ده لأسرة ماريا وسامح" aria-label="نص الترتيب"></textarea><div class="row"><button class="btn" id="ntSave">إضافة</button><button class="btn ghost" id="ntCancel">إلغاء</button></div></div>
+    </div>
+    <div id="groupsBox"><h3 style="margin-top:22px">مجموعات الافتقاد <span class="muted" style="font-size:14px;font-weight:400">(تظهر للخدام فقط)</span></h3>
+    <div class="list" id="groups"></div></div>
+    <div id="visitBox" class="hide">
+      <h3 style="margin-top:22px" id="vTitle">حضور المجموعة</h3>
+      <div class="card">
+        <select id="vGroup" class="hide" aria-label="المجموعة" style="margin-bottom:10px"></select>
+        <div class="row"><label style="flex:1 1 180px">يوم الاجتماع (الجمعة)<input type="date" id="vDate"></label></div>
+        <p class="muted" id="vSum"></p>
+        <div id="vList"></div>
+        <div class="row" style="margin-top:12px"><input id="vName" placeholder="ضيف اسم أسرة أو شخص مش مسجّل في التطبيق" style="flex:1 1 200px"><button class="btn sm" id="vAdd">إضافة للمجموعة</button></div>
+        <p class="sample">اللي بيسجّل في التطبيق ويختار المجموعة دي بيظهر هنا لوحده. الاسم الأحمر غاب آخر اجتماعين ومحتاج افتقاد.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:22px">طلب صلاة</h3>
+    <form class="card" id="prayerForm" style="display:grid;gap:10px">
+      <textarea id="prayerText" rows="3" placeholder="اكتب طلبك، ويصل للأمين العام فقط"></textarea>
+      <button class="btn" type="submit">إرسال الطلب</button>
+    </form>
+  </div></main>
+
+  <style>
+  .urow{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+  .urow .who{flex:1;min-width:160px}
+  .urow select{width:auto;min-height:42px}
+  .adm>.card{margin-top:12px}
+  </style>
+  <main id="v-settings" class="hide"><div class="wrap view">
+    <h2>حسابي</h2>
+    <div class="card"><b id="meName" style="font-size:19px"></b><div class="muted" id="meRole"></div><div class="muted" id="mePhone" dir="ltr" style="text-align:right"></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" id="lookBtn2">الخط وحجمه ولون الخلفية</button></div>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:400;margin-top:14px"><input type="checkbox" id="notifOn" style="width:24px;min-height:24px;height:24px"> استقبال آية اليوم</label>
+    <div class="row" style="margin-top:16px"><button class="btn ghost" id="logout">تسجيل الخروج</button><button class="btn ghost" id="delAcc">حذف حسابي</button></div>
+
+    <section id="adminBox" class="adm hide" style="margin-top:28px">
+      <h2 style="font-size:24px">لوحة الأمين العام</h2>
+      <div class="card" id="reqCard"><h3>طلبات التسجيل</h3><div id="admReqs"></div></div>
+      <div class="card"><h3>قائمة أرقام الأسرة</h3><p class="muted" style="margin-top:0" id="allowCount"></p><p class="muted">التسجيل مقفول على أرقام ملف الأسرة. لو عضو جديد أو رقمه اتغير، ضيف رقمه هنا الأول:</p>
+        <div class="phone"><select id="aaCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="aaPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" aria-label="رقم العضو الجديد"></div>
+        <button class="btn" id="aaAdd" style="margin-top:8px">إضافة الرقم لقائمة الأسرة</button>
+        <label style="margin-top:14px;font-weight:400">استيراد ملف أرقام الأسرة المشفّر (مرة واحدة)<input type="file" id="aaFile" accept=".json,application/json"></label></div>
+      <div class="card" id="rstCard"><h3>طلبات إلغاء الرقم السري</h3><div id="admRst"></div></div>
+      <div class="card">
+        <h3>آية اليوم</h3>
+        <label>وقت وصول آية اليوم للمسجلين<input type="time" id="admTime" style="width:auto"></label>
+        <p class="muted" style="margin:10px 0 6px">الآية بتتغير تلقائياً كل يوم. لتحديد آية بنفسك لليوم:</p>
+        <div class="row"><select id="admBook" style="flex:2 1 160px"></select><input id="admCh" type="number" min="1" placeholder="إصحاح" style="flex:1 1 80px"><input id="admV" type="number" min="1" placeholder="آية" style="flex:1 1 80px"></div>
+        <p class="err" id="admErr"></p>
+        <div class="row"><button class="btn" id="admSetV">اعتمادها لليوم</button><button class="btn ghost" id="admAuto">رجوع للتلقائي</button><button class="btn ghost" id="admShare">نسخ رسالة الآية للواتساب</button></div>
+      </div>
+      <div class="card"><h3>أخبار الأسرة</h3><p class="muted" style="margin:0 0 8px">الرسالة الأسبوعية والمواعيد وترتيبات الأسبوع بتتعدل من قسم الأسرة نفسه، وبتظهر للكل.</p><a class="btn" href="#family" style="display:inline-grid;place-items:center;text-decoration:none">افتح أخبار الأسرة</a></div>
+      <div class="card">
+        <h3>المسجلين والصلاحيات</h3>
+        <p class="muted" style="margin-top:0" id="admCount"></p>
+        <div id="admUsers"></div>
+      </div>
+      <div class="card">
+        <h3>طلبات الصلاة</h3>
+        <div id="admPrayers"></div>
+      </div>
+    </section>
+
+    <h3 style="margin-top:26px">عن التطبيق</h3>
+    <p class="muted">النص العربي: ترجمة سميث وفاندايك (١٨٦٥). النص الإنجليزي: ترجمة الملك جيمس. الترجمتان ملك عام، ولا تشملان الأسفار القانونية الثانية.</p>
+    <p class="muted">مراجع القطمارس من Light and Logos (andraws.net) بترخيص <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> بعد تعريبها. نصوص الأجبية والتسبحة والسنكسار من مشروع Coptic.IO المفتوح.</p>
+  </div></main>
+
+  <nav class="tabs" aria-label="الأقسام">
+    <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+    <a href="#bible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M12 7v7M9 10h6"/></svg>الكتاب</a>
+    <a href="#readings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>القراءات</a>
+    <a href="#prayers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>الصلوات</a>
+    <a href="#school"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5M15 15c3 0 5 1.8 5.6 5"/></svg>مدارس الأحد</a>
+    <a href="#family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>الأسرة</a>
+  </nav>
+</div>
+
+<style>
+.look h3{font-size:17px;margin:14px 0 8px}
+.fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fonts button{min-height:62px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:20px;line-height:1.3}
+.fonts button small{display:block;font-family:Cairo,sans-serif;font-size:12px;color:var(--mute)}
+.fonts button[aria-pressed=true],.tones button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
+.sizer{display:flex;gap:10px;align-items:center}
+.sizer button{min-width:48px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:800}
+.sizer input{flex:1;min-height:auto;padding:0;accent-color:var(--wine)}
+.tones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tones button{min-height:58px;border-radius:12px;border:1px solid #bbb;font-weight:700;font-size:13px}
+.preview{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}
+</style>
+<div id="look" class="sheet look hide" role="dialog" aria-label="الخط والخلفية">
+  <div class="row" style="justify-content:space-between"><b style="font-size:19px">الخط والخلفية</b><button class="btn ghost sm" id="lookClose">تم</button></div>
+  <h3>نوع الخط</h3>
+  <div class="fonts" id="fontSeg">
+    <button data-font="amiri" style="font-family:Amiri,serif">أميري<small>نسخ تقليدي</small></button>
+    <button data-font="naskh" style="font-family:'Noto Naskh Arabic',serif">نسخ<small>واضح ومريح</small></button>
+    <button data-font="cairo" style="font-family:Cairo,sans-serif">القاهرة<small>حديث</small></button>
+  </div>
+  <h3>حجم الخط</h3>
+  <div class="sizer"><button id="fsMinus" aria-label="تصغير الخط">أ-</button><input type="range" id="fsRange" min="16" max="34" step="1" aria-label="حجم الخط"><button id="fsPlus" aria-label="تكبير الخط">أ+</button></div>
+  <h3>لون الخلفية</h3>
+  <div class="tones" id="toneSeg">
+    <button data-tone="auto" style="background:linear-gradient(135deg,#fff 50%,#170c10 50%);color:#6b1d2a">تلقائي</button>
+    <button data-tone="white" style="background:#fff;color:#22131a">أبيض</button>
+    <button data-tone="paper" style="background:#f7f0e1;color:#2b1d12">ورقي</button>
+    <button data-tone="gray" style="background:#eef0f2;color:#1d2126">رمادي</button>
+    <button data-tone="night" style="background:#120a0d;color:#f4e9eb">ليلي</button>
+  </div>
+  <div class="preview scripture">في البدء كان الكلمة، والكلمة كان عند الله، وكان الكلمة الله.</div>
+</div>
+<div id="sheet" class="sheet hide" role="dialog" aria-label="خيارات الآية">
+  <div class="scripture" id="shText" style="font-size:19px"></div>
+  <div class="row"><button class="btn" id="shCopy">نسخ الآية</button><button class="btn ghost" id="shMark">حفظ في المحفوظات</button><button class="btn ghost" id="shClose">إغلاق</button></div>
+</div>
+<div id="confirm" class="sheet hide" role="dialog" aria-label="تأكيد">
+  <p id="cfText" style="font-size:18px;font-weight:700;margin-top:0"></p>
+  <div class="row"><button class="btn" id="cfYes">نعم</button><button class="btn ghost" id="cfNo">إلغاء</button></div>
+</div>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script src="firebase.bundle.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const store={get(k,d){try{const v=localStorage.getItem('usra.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('usra.'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('usra.'+k)}catch(e){}}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add('hide'),2400)};
+function ask(text){return new Promise(r=>{$('cfText').textContent=text;$('confirm').classList.remove('hide');const done=v=>{$('confirm').classList.add('hide');$('cfYes').onclick=$('cfNo').onclick=null;r(v)};$('cfYes').onclick=()=>done(true);$('cfNo').onclick=()=>done(false)})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- appearance ---------- */
+const FONTS={amiri:'Amiri,serif',naskh:"'Noto Naskh Arabic',serif",cairo:'Cairo,sans-serif'};
+const look=()=>({font:'amiri',fs:21,tone:'auto',...store.get('look',{})});
+function applyLook(){const L=look();const r=document.documentElement;r.style.setProperty('--fs',L.fs+'px');r.style.setProperty('--sf',FONTS[L.font]);if(L.tone==='auto')r.removeAttribute('data-tone');else r.setAttribute('data-tone',L.tone);
+  document.querySelectorAll('#fontSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.font===L.font));document.querySelectorAll('#toneSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tone===L.tone));$('fsRange').value=L.fs}
+const setLook=p=>{store.set('look',{...look(),...p});applyLook()};
+document.querySelectorAll('#fontSeg button').forEach(b=>b.addEventListener('click',()=>setLook({font:b.dataset.font})));
+document.querySelectorAll('#toneSeg button').forEach(b=>b.addEventListener('click',()=>setLook({tone:b.dataset.tone})));
+$('fsRange').addEventListener('input',e=>setLook({fs:+e.target.value}));
+$('fsMinus').addEventListener('click',()=>setLook({fs:Math.max(16,look().fs-1)}));
+$('fsPlus').addEventListener('click',()=>setLook({fs:Math.min(34,look().fs+1)}));
+const openLook=()=>{applyLook();$('look').classList.remove('hide')};
+$('lookBtn').addEventListener('click',openLook);$('lookBtn2').addEventListener('click',openLook);$('lookClose').addEventListener('click',()=>$('look').classList.add('hide'));
+applyLook();
+
+/* ---------- data ---------- */
+let BOOKS=[];const cache={},ecache={},jcache={};
+const getJ=p=>jcache[p]||(jcache[p]=fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()}).catch(e=>{delete jcache[p];throw e}));
+const book=n=>cache[n]||(cache[n]=getJ('b/'+n+'.json'));
+const ebook=n=>ecache[n]||(ecache[n]=getJ('e/'+n+'.json'));
+const yearData=y=>getJ('r/'+y+'.json').catch(()=>({}));
+
+/* ---------- calendar ---------- */
+const CM=['توت','بابه','هاتور','كيهك','طوبة','أمشير','برمهات','برمودة','بشنس','بؤونة','أبيب','مسرى','النسيء'];
+const GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const EP=1825030;
+const g2j=(y,m,d)=>{const a=Math.floor((14-m)/12),Y=y+4800-a,M=m+12*a-3;return d+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045};
+const c2j=(y,m,d)=>EP-1+365*(y-1)+Math.floor(y/4)+30*(m-1)+d;
+function coptic(dt){const j=g2j(dt.getFullYear(),dt.getMonth()+1,dt.getDate());const y=Math.floor((4*(j-EP)+1463)/1461);const m=1+Math.floor((j-c2j(y,1,1))/30);const d=j+1-c2j(y,m,1);return {y,m,d,text:AR(d)+' '+CM[m-1]+' '+AR(y)}}
+const greg=dt=>WD[dt.getDay()]+' '+AR(dt.getDate())+' '+GM[dt.getMonth()]+' '+AR(dt.getFullYear());
+const iso=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+const parseIso=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtTime=t=>{let [h,m]=t.split(':').map(Number);const pm=h>=12;h=h%12||12;return AR(h)+':'+AR(String(m).padStart(2,'0'))+(pm?' م':' ص')};
+const ORD={First:'الأول',Second:'الثاني',Third:'الثالث',Fourth:'الرابع',Fifth:'الخامس',Sixth:'السادس',Seventh:'السابع',Eighth:'الثامن'};
+const ORDW={first:'الأول',second:'الثاني',third:'الثالث',fourth:'الرابع',fifth:'الخامس',sixth:'السادس',seventh:'السابع'};
+const ENM={Tout:'توت',Baba:'بابه',Babah:'بابه',Hatour:'هاتور',Hator:'هاتور',Kiahk:'كيهك',Toba:'طوبة',Amshir:'أمشير',Baramhat:'برمهات',Baramouda:'برمودة',Bashans:'بشنس',Paona:'بؤونة',Baouna:'بؤونة',Abib:'أبيب',Epep:'أبيب',Mesra:'مسرى',Nasie:'النسيء'};
+const DAYS={Sunday:'أحد',Monday:'الاثنين',Tuesday:'الثلاثاء',Wednesday:'الأربعاء',Thursday:'الخميس',Friday:'الجمعة',Saturday:'السبت'};
+const FIX={'Christmas':'عيد الميلاد المجيد','Christmas Paramoune':'برامون الميلاد','Circumcision of our Lord':'عيد الختان','Paramoun of the Theophany':'برامون الغطاس','The Feast of the Theophany':'عيد الغطاس المجيد','Theophany — Liturgy of the Waters':'عيد الغطاس – قداس اللقان','The Second Day of Feast of the Theophany':'ثاني أيام عيد الغطاس','Wedding of Cana':'عرس قانا الجليل','Fast of Nineveh':'صوم نينوى',"Tuesday of Nineveh's Fast":'ثلاثاء صوم نينوى',"Wednesday of Nineveh's Fast":'أربعاء صوم نينوى',"Jonah's Feast":'فصح يونان','Entrance into the Temple':'دخول السيد المسيح الهيكل','Palm Sunday':'أحد الشعانين','Good Friday':'الجمعة العظيمة','Resurrection':'عيد القيامة المجيد','Feast of the Resurrection':'عيد القيامة المجيد','Ascension':'عيد الصعود','Pentecost':'عيد العنصرة','Annunciation':'عيد البشارة','Covenant Thursday':'خميس العهد','Lazarus Saturday':'سبت لعازر','Bright Saturday':'سبت الفرح','Thomas Sunday':'أحد توما','Nayrouz':'عيد النيروز','Feast of the Cross':'عيد الصليب'};
+function occ(l){
+  if(!l)return '';if(FIX[l])return FIX[l];
+  let m=l.match(/^(\w+) Sunday of (\w+)$/);if(m&&ORD[m[1]]&&ENM[m[2]])return 'الأحد '+ORD[m[1]]+' من '+ENM[m[2]];
+  m=l.match(/^(\w+) of the (\w+) week of Great Lent$/);if(m&&DAYS[m[1]]&&ORDW[m[2]])return DAYS[m[1]]+' الأسبوع '+ORDW[m[2]]+' من الصوم الكبير';
+  m=l.match(/^(\w+) Sunday of Great Lent$/);if(m&&ORD[m[1]])return 'الأحد '+ORD[m[1]]+' من الصوم الكبير';
+  if(/^\w+ \d+$/.test(l))return '';
+  if(/Great Lent|Great Fast/.test(l))return 'الصوم الكبير';
+  if(/Holy Fifty|Pentecost/.test(l))return 'الخماسين المقدسة';
+  return '';
+}
+
+/* ---------- لغة شاشات الدخول ---------- */
+const EN={
+'MBKG Riyadh':'MBKG Riyadh','مجموعة مارمينا والبابا كيرلس بالرياض':'St. Mina & Pope Kyrillos Group – Riyadh','أسرة مارمينا والبابا كيرلس':'St. Mina & Pope Kyrillos Family',
+'تسجيل الدخول':'Sign in','رقم الموبايل':'Mobile number','(السعودية +966، مصر +20)':'(Saudi +966, Egypt +20)','الرقم السري':'PIN','دخول':'Sign in',
+'أول مرة؟ سجّل حساب جديد':'First time? Create an account','نسيت الرقم السري':'Forgot PIN',
+'حساب جديد':'New account','بعد التسجيل، طلبك بيروح للأمين العام، وأول ما يوافق تقدر تدخل.':'After you sign up, your request goes to the General Secretary. You can enter as soon as it is approved.',
+'الاسم بالكامل':'Full name','مثال: مينا عادل جرجس':'e.g. Mina Adel Girgis','الصفة في الأسرة':'Your role in the family',
+'مخدوم':'Member','خادم مدارس الأحد':'Sunday School servant','خادم افتقاد':'Visitation servant','الأمين العام':'General Secretary',
+'مجموعتك في الأسرة':'Your family group','المجموعة اللي بتفتقدها':'The group you visit','مجموعتك في الأسرة (اختياري)':'Your family group (optional)',
+'اختار المجموعة':'Choose a group','العزاب – أ. مايكل موريس':'Singles – Mr. Michael Morris','عائلات – جينا وأوليفيا':'Families – Gina & Olivia','عائلات – انجي ومهران':'Families – Angie & Mehran','عائلات – ماريا وسامح':'Families – Maria & Sameh',
+'الفصل اللي بتخدم فيه':'The class you serve','اختار فصلك':'Choose your class','حضانة':'Nursery','أولى وتانية ابتدائي':'Grades 1–2','تالتة ورابعة ابتدائي':'Grades 3–4','خامسة وسادسة ابتدائي':'Grades 5–6','إعدادي':'Middle school','ثانوي':'High school','جامعة وخريجين':'University & graduates',
+'(نفس الرقم المسجّل في الأسرة)':'(the number registered with the family)','اختار رقم سري من ٦ أرقام':'Choose a 6-digit PIN','اكتب الرقم السري تاني':'Enter the PIN again',
+'للتأكد إنك مش برنامج آلي: اضغط على':'To confirm you are not a bot, tap the','الصليب':'cross','إرسال طلب التسجيل':'Send sign-up request','عندك حساب؟ سجّل دخول':'Have an account? Sign in',
+'اكتب رقم موبايلك، والأمين العام هيبعتلك كود تختار بيه رقم سري جديد.':'Enter your mobile number and the General Secretary will send you a code to choose a new PIN.',
+'إرسال الطلب للأمين العام':'Send request to the General Secretary','رجوع لتسجيل الدخول':'Back to sign in',
+'رقم سري جديد':'New PIN','الأمين العام ألغى رقمك القديم. اختار رقم سري جديد من ٦ أرقام.':'The General Secretary cancelled your old PIN. Choose a new 6-digit PIN.','الرقم السري الجديد':'New PIN','اكتبه تاني':'Enter it again','حفظ ودخول':'Save and sign in',
+'طلبك وصل':'Request received','أهلاً':'Welcome','، طلب تسجيلك بصفة «':', your request to join as «','» في انتظار موافقة الأمين العام. أول ما يوافق هتقدر تدخل التطبيق.':'» is waiting for the General Secretary’s approval. You can enter the app once it is approved.',
+'تحقق من الموافقة':'Check approval','خروج':'Sign out',
+'بياناتك محفوظة ومشفّرة على سيرفر الأسرة، ومحدش يشوفها غير اللي ليه صلاحية.':'Your data is stored encrypted on the family server and only people with permission can see it.',
+'كود الدولة':'Country code','عندي كود من الأمين العام':'I have a code from the General Secretary','اكتب رقم موبايلك والكود اللي بعتهولك الأمين العام، واختار رقم سري جديد.':'Enter your mobile number and the code the General Secretary sent you, then choose a new PIN.','الكود من الأمين العام':'Code from the General Secretary','الكود ٦ أرقام.':'The code is 6 digits.','الكود غلط.':'Wrong code.','مفيش طلب إلغاء متوافق عليه للرقم ده. اطلب من الأمين العام.':'There is no approved reset for this number. Ask the General Secretary.','الكود ده اتستخدم قبل كده. اطلب كود جديد من الأمين العام.':'This code was already used. Ask the General Secretary for a new one.','وصل طلبك للأمين العام. هيبعتلك كود، ادخل بيه من "عندي كود من الأمين العام".':'Your request reached the General Secretary. They will send you a code; use it under "I have a code from the General Secretary".','مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرّب تاني.':'No internet connection. Check your network and try again.','محاولات كتير غلط. استنى شوية وجرّب تاني.':'Too many wrong attempts. Wait a little and try again.','حصلت مشكلة، جرّب تاني.':'Something went wrong. Try again.','مش مسموح بالعملية دي.':'This action is not allowed.','شكل':'Shape',
+/* رسائل */
+'اكتب اسمك الأول واسم العائلة على الأقل.':'Enter at least your first and family name.',
+'رقم الموبايل السعودي لازم يبدأ بـ 05 ويكون ١٠ أرقام.':'A Saudi mobile number must start with 05 and be 10 digits.','رقم الموبايل غير صحيح، راجع عدد الأرقام.':'The mobile number is not valid. Check the number of digits.',
+'الرقم السري لازم يكون ٦ أرقام.':'The PIN must be 6 digits.','الرقم السري سهل التخمين، اختار أرقام مختلفة.':'That PIN is too easy to guess. Choose different digits.','الرقمين مش زي بعض.':'The two PINs do not match.',
+'اختار الفصل اللي بتخدم فيه.':'Choose the class you serve.','اختار المجموعة اللي بتفتقدها.':'Choose the group you visit.','اختار مجموعتك في الأسرة.':'Choose your family group.',
+'محاولات كتير. جرّب تاني بعد ساعة.':'Too many attempts. Try again in an hour.','اضغط على صورة الصليب علشان نكمل.':'Tap the cross to continue.','خد وقتك واختار الصليب تاني.':'Take your time and tap the cross again.',
+'رقمك مش موجود في قائمة أسرة مارمينا والبابا كيرلس. كلّم الأمين العام علشان يضيف رقمك، وبعدها سجّل.':'Your number is not on the St. Mina & Pope Kyrillos family list. Ask the General Secretary to add it, then sign up.',
+'الرقم ده مسجّل قبل كده. سجّل دخول، ولو نسيت الرقم السري اضغط "نسيت الرقم السري".':'This number is already registered. Sign in, or tap "Forgot PIN" if you forgot it.',
+'الرقم ده مش مسجّل. اضغط "سجّل حساب جديد".':'This number is not registered. Tap "Create an account".',
+'الرقم السري ٦ أرقام.':'The PIN is 6 digits.','محاولات كتير غلط. استنى ٥ دقايق.':'Too many wrong attempts. Wait 5 minutes.',
+'لسه في انتظار موافقة الأمين العام':'Still waiting for the General Secretary’s approval','تم حفظ الرقم السري الجديد':'New PIN saved',
+'وصل طلبك للأمين العام. لما يوافق، ادخل برقم موبايلك واختار رقم سري جديد.':'Your request reached the General Secretary. Once approved, sign in with your number and choose a new PIN.'
+};
+const ENRX=[[/^الرقم السري غلط\. باقي (.+) محاولات\.$/,m=>'Wrong PIN. '+toLat(m[1])+' attempts left.'],[/^محاولات كتير غلط\. جرّب تاني بعد (.+) دقيقة\.$/,m=>'Too many wrong attempts. Try again in '+toLat(m[1])+' minutes.']];
+const toLat=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+let ALANG=store.get('authLang','ar');
+function tr(a){if(ALANG!=='en')return a;if(EN[a])return EN[a];for(const [r,f] of ENRX){const m=a.match(r);if(m)return f(m)}return a}
+const ORIG=new WeakMap();
+function applyAuthLang(){
+  const root=$('auth');root.setAttribute('dir',ALANG==='en'?'ltr':'rtl');root.setAttribute('lang',ALANG);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(!ORIG.has(n))ORIG.set(n,n.nodeValue);const o=ORIG.get(n);const t=o.trim();if(!t)continue;n.nodeValue=ALANG==='en'&&EN[t]?o.replace(t,EN[t]):o}
+  root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{for(const at of ['placeholder','aria-label']){if(!e.hasAttribute(at))continue;const k='o'+at.replace('-','');if(!e.dataset[k])e.dataset[k]=e.getAttribute(at);const o=e.dataset[k];e.setAttribute(at,ALANG==='en'?(EN[o]||o):o)}});
+  document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.al===ALANG));
+}
+document.querySelectorAll('#langSeg button').forEach(b=>b.addEventListener('click',()=>{ALANG=b.dataset.al;store.set('authLang',ALANG);if(ALANG==='en'&&!store.get('lang',null)){store.set('lang','both');lang='both'}applyAuthLang();document.querySelectorAll('#auth .err').forEach(e=>{e.textContent=''})}));
+
+/* ---------- accounts & roles ---------- */
+const ROLES={member:'مخدوم',ss:'خادم مدارس الأحد',visit:'خادم افتقاد',admin:'الأمين العام'};
+const GRP=[{k:'single',n:'العزاب – أ. مايكل موريس'},{k:'gina',n:'عائلات – جينا وأوليفيا'},{k:'angie',n:'عائلات – انجي ومهران'},{k:'maria',n:'عائلات – ماريا وسامح'}];
+const grpName=k=>GRP.find(g=>g.k===k)?.n||'';
+const CLASSES={h:'حضانة',p1:'أولى وتانية ابتدائي',p3:'تالتة ورابعة ابتدائي',p5:'خامسة وسادسة ابتدائي',e:'إعدادي',s:'ثانوي',u:'جامعة وخريجين'};
+const scopeTxt=x=>x.role==='ss'?(x.cls?'فصل: '+CLASSES[x.cls]:'لم يُحدد الفصل'):(x.group?grpName(x.group):'');
+const myScope=x=>x.role==='member'?'':scopeTxt(x);
+const ADMIN_PHONE='+966565706664';
+
+/* ---------- السيرفر (فايربيس) ---------- */
+const F=window.FBK;
+const FB_CFG={apiKey:"AIzaSyDncjsFr0v4nS7WUV3IWxENcs-sgZ4hs8g",authDomain:"mbkg-riyadh.firebaseapp.com",projectId:"mbkg-riyadh",storageBucket:"mbkg-riyadh.firebasestorage.app",messagingSenderId:"384677994556",appId:"1:384677994556:web:79219b25c56aad068ca339"};
+const fbApp=F.initializeApp(FB_CFG);
+const auth=F.getAuth(fbApp);
+let fdb;try{fdb=F.initializeFirestore(fbApp,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fdb=F.initializeFirestore(fbApp,{})}
+const D=(...p)=>F.doc(fdb,...p);
+const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))).map(x=>x.toString(16).padStart(2,'0')).join('');
+const hashOf=phone=>sha('mbkg-v1:'+phone);
+const emailOf=(phone,v)=>phone.slice(1)+'.v'+v+'@mbkg-riyadh.app';
+async function loginInfo(h){try{const s=await F.getDoc(D('logins',h));return s.exists()?s.data():{v:1}}catch(e){return {v:1}}}
+const failMsg=e=>{const c=e&&e.code||'';if(/network|unavailable/.test(c))return 'مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرّب تاني.';if(/too-many-requests/.test(c))return 'محاولات كتير غلط. استنى شوية وجرّب تاني.';if(/permission/.test(c))return 'مش مسموح بالعملية دي.';return 'حصلت مشكلة، جرّب تاني.'};
+const saveFail=e=>toast(failMsg(e));
+
+/* نسخة محلية من بيانات السيرفر، بتتحدث لوحدها */
+const C={me:null,users:{},pub:{},lessons:{},answers:{},classes:{},groups:{},prayers:{},resets:{},allowN:null};
+let unsubs=[];
+function stopListeners(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];for(const k of ['users','pub','lessons','answers','classes','groups','prayers','resets'])C[k]={};C.allowN=null}
+let refreshT=null;
+function dataChanged(){clearTimeout(refreshT);refreshT=setTimeout(()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest('#app')){a.addEventListener('blur',dataChanged,{once:true});return}softRefresh()},250)}
+function listenCol(q,key,map=x=>x){unsubs.push(F.onSnapshot(q,s=>{const o={};s.forEach(d=>{o[d.id]=map({...d.data(),_id:d.id})});C[key]=o;dataChanged()},()=>{}))}
+function listenDoc(ref,set){unsubs.push(F.onSnapshot(ref,s=>{set(s.exists()?s.data():null);dataChanged()},()=>{}))}
+function startListeners(){
+  stopListeners();const r=ME.role;
+  for(const id of ['weekly','events','notes','cfg','votd'])listenDoc(D('pub',id),v=>{C.pub[id]=v});
+  listenCol(F.collection(fdb,'lessons'),'lessons');
+  if(r==='admin'){listenCol(F.collection(fdb,'answers'),'answers');listenCol(F.collection(fdb,'users'),'users');listenCol(F.collection(fdb,'prayers'),'prayers');listenCol(F.collection(fdb,'resets'),'resets');
+    for(const k of Object.keys(CLASSES))listenDoc(D('classes',k),v=>{C.classes[k]=v||{}});for(const g of GRP)listenDoc(D('groups',g.k),v=>{C.groups[g.k]=v||{}});refreshAllowCount()}
+  else{
+    if(r==='ss'&&ME.cls){listenCol(F.query(F.collection(fdb,'answers'),F.where('stage','==',ME.cls)),'answers');listenDoc(D('classes',ME.cls),v=>{C.classes[ME.cls]=v||{}})}
+    else listenCol(F.query(F.collection(fdb,'answers'),F.where('by','==',ME.h)),'answers');
+    if(r==='visit'&&ME.group){listenDoc(D('groups',ME.group),v=>{C.groups[ME.group]=v||{}});listenCol(F.query(F.collection(fdb,'users'),F.where('group','==',ME.group),F.where('role','==','member')),'users')}
+  }
+}
+async function refreshAllowCount(){try{const c=await F.getCountFromServer(F.collection(fdb,'allow'));C.allowN=c.data().count;dataChanged()}catch(e){}}
+
+/* قراءة وكتابة البيانات المشتركة بنفس أسماء التخزين القديمة */
+const PUB={weekly:'weekly',events:'events',notes:'notes',cfg:'cfg','votd.override':'votd'};
+function sget(k,d){
+  if(PUB[k])return C.pub[PUB[k]]?.v??d;
+  let m;
+  if(m=k.match(/^class\.(\w+)$/))return C.classes[m[1]]?.roster??d;
+  if(m=k.match(/^catt\.(\w+)\.([\d-]+)$/))return C.classes[m[1]]?.att?.[m[2]]??d;
+  if(m=k.match(/^groster\.(\w+)$/))return C.groups[m[1]]?.roster??d;
+  if(m=k.match(/^gatt\.(\w+)$/))return C.groups[m[1]]?.att??d;
+  if(m=k.match(/^gvisit\.(\w+)$/))return C.groups[m[1]]?.visit??d;
+  return d;
+}
+function sset(k,v){
+  let m,ref,data,fields;const clean=x=>JSON.parse(JSON.stringify(x??null));
+  if(PUB[k]){const id=PUB[k];C.pub[id]=v==null?null:{v:clean(v)};ref=D('pub',id);return (v==null?F.deleteDoc(ref):F.setDoc(ref,{v:clean(v)})).catch(saveFail)}
+  if(m=k.match(/^class\.(\w+)$/)){(C.classes[m[1]]??={}).roster=clean(v);ref=D('classes',m[1]);data={roster:clean(v)};fields=['roster']}
+  else if(m=k.match(/^catt\.(\w+)\.([\d-]+)$/)){const c=(C.classes[m[1]]??={});(c.att??={})[m[2]]=clean(v);ref=D('classes',m[1]);data={att:clean(c.att)};fields=['att']}
+  else if(m=k.match(/^g(roster|att|visit)\.(\w+)$/)){const f={roster:'roster',att:'att',visit:'visit'}[m[1]];(C.groups[m[2]]??={})[f]=clean(v);ref=D('groups',m[2]);data={[f]:clean(v)};fields=[f]}
+  else return Promise.resolve();
+  return F.setDoc(ref,data,{mergeFields:fields}).catch(saveFail);
+}
+/* الأعضاء: خريطة بالرقم زي ما الشاشات متعودة */
+function users(){const o={};for(const x of Object.values(C.users))o[x.phone]={...x,h:x._id};if(ME)o[ME.phone]={...ME};return o}
+const hOfPhone=p=>users()[p]?.h;
+async function saveUser(p,patch){const h=hOfPhone(p);if(!h)return;const k=Object.keys(C.users).find(x=>x===h);if(k)Object.assign(C.users[k],patch);try{await F.updateDoc(D('users',h),patch)}catch(e){saveFail(e)}}
+async function removeUser(p){const h=hOfPhone(p);if(!h)return;delete C.users[h];try{await F.deleteDoc(D('users',h))}catch(e){saveFail(e)}}
+
+let ME=null;
+const isStaff=()=>!!ME&&ME.status==='active'&&(ME.role==='ss'||ME.role==='visit'||ME.role==='admin');
+const isSS=k=>!!ME&&ME.status==='active'&&(ME.role==='admin'||(ME.role==='ss'&&(!k||ME.cls===k)));
+const isVisit=()=>!!ME&&ME.status==='active'&&(ME.role==='admin'||ME.role==='visit');
+const isAdmin=()=>!!ME&&ME.status==='active'&&ME.role==='admin';
+const digits=v=>v.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
+function normPhone(cc,raw){let d=digits(raw);if(d.startsWith('00'))d=d.slice(2);if(d.startsWith(cc))d=d.slice(cc.length);d=d.replace(/^0+/,'');const len={966:9,20:10,971:9,965:8,974:8}[cc];if(d.length!==len)return null;if(cc==='966'&&!d.startsWith('5'))return null;if(cc==='20'&&!d.startsWith('1'))return null;return '+'+cc+d}
+const phoneErr=cc=>cc==='966'?'رقم الموبايل السعودي لازم يبدأ بـ 05 ويكون ١٠ أرقام.':'رقم الموبايل غير صحيح، راجع عدد الأرقام.';
+const weakPin=p=>/^(\d)\1{5}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p);
+function pinErr(p,p2){if(p.length!==6)return 'الرقم السري لازم يكون ٦ أرقام.';if(weakPin(p))return 'الرقم السري سهل التخمين، اختار أرقام مختلفة.';if(p!==p2)return 'الرقمين مش زي بعض.';return ''}
+document.querySelectorAll('#auth input.code').forEach(i=>i.addEventListener('input',()=>{i.value=digits(i.value).slice(0,6)}));
+const AUTH_FORMS=['fLogin','fReg','fForgot','fNewPin','waitBox'];
+function authShow(id){AUTH_FORMS.forEach(f=>$(f).classList.toggle('hide',f!==id));document.querySelectorAll('#auth .err').forEach(e=>{e.textContent=''});window.scrollTo(0,0)}
+$('toReg').addEventListener('click',()=>{authShow('fReg');humanReset()});
+function regRoleUI(){const r=document.querySelector('input[name=rRole]:checked').value;$('rClassWrap').classList.toggle('hide',r!=='ss');$('rGroupWrap').classList.toggle('hide',r!=='visit')}
+document.querySelectorAll('input[name=rRole]').forEach(x=>x.addEventListener('change',regRoleUI));$('regBack').addEventListener('click',()=>authShow('fLogin'));
+$('toForgot').addEventListener('click',()=>authShow('fForgot'));$('forgotBack').addEventListener('click',()=>authShow('fLogin'));
+$('toCode').addEventListener('click',()=>authShow('fNewPin'));$('codeBack').addEventListener('click',()=>authShow('fLogin'));
+/* التأكد إنه مش برنامج آلي */
+const SHAPES={cross:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 5h4v5h5v4h-5v5h-4v-5H5v-4h5z"/><circle cx="10.4" cy="3.2" r="1.7"/><circle cx="13.6" cy="3.2" r="1.7"/><circle cx="10.4" cy="20.8" r="1.7"/><circle cx="13.6" cy="20.8" r="1.7"/><circle cx="3.2" cy="10.4" r="1.7"/><circle cx="3.2" cy="13.6" r="1.7"/><circle cx="20.8" cy="10.4" r="1.7"/><circle cx="20.8" cy="13.6" r="1.7"/></svg>',star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z"/></svg>',circle:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>',square:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>',moon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15A9 9 0 1 1 9 4a7 7 0 0 0 11 11z"/></svg>',heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>'};
+let hPick='',hOpened=0;
+function humanReset(){const others=['star','circle','square','moon','heart'].sort(()=>Math.random()-.5).slice(0,3);const opts=['cross',...others].sort(()=>Math.random()-.5);hPick='';hOpened=Date.now();
+  $('hBox').innerHTML=opts.map(o=>`<button type="button" data-h="${o}" aria-pressed="false" aria-label="${ALANG==='en'?'Shape':'شكل'}">${SHAPES[o]}</button>`).join('');
+  $('hBox').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{hPick=b.dataset.h;$('hBox').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}))}
+const busy=(form,on)=>form.querySelectorAll('button').forEach(b=>{b.disabled=on});
+
+/* التسجيل */
+$('fReg').addEventListener('submit',async e=>{e.preventDefault();const err=t=>{$('rErr').textContent=tr(t)};
+  const n=$('rName').value.trim().replace(/\s+/g,' ');if(n.length<3||n.split(' ').length<2)return err('اكتب اسمك الأول واسم العائلة على الأقل.');
+  const phone=normPhone($('rCc').value,$('rPhone').value);if(!phone)return err(phoneErr($('rCc').value));
+  const pe=pinErr($('rPin').value,$('rPin2').value);if(pe)return err(pe);
+  const rr=document.querySelector('input[name=rRole]:checked').value;
+  if(rr==='ss'&&!$('rClass').value)return err('اختار الفصل اللي بتخدم فيه.');
+  if(rr==='visit'&&!$('rGroup').value)return err('اختار المجموعة اللي بتفتقدها.');
+  const tries=store.get('regTries',[]).filter(t=>Date.now()-t<3600e3);
+  if($('rSite').value||tries.length>=5){return err('محاولات كتير. جرّب تاني بعد ساعة.')}
+  if(hPick!=='cross'){humanReset();return err('اضغط على صورة الصليب علشان نكمل.')}
+  if(Date.now()-hOpened<4000){humanReset();return err('خد وقتك واختار الصليب تاني.')}
+  tries.push(Date.now());store.set('regTries',tries);
+  busy($('fReg'),true);authBusy=true;
+  const h=await hashOf(phone);const li=await loginInfo(h);let cred;
+  try{cred=await F.createUserWithEmailAndPassword(auth,emailOf(phone,li.v||1),$('rPin').value)}
+  catch(x){busy($('fReg'),false);authBusy=false;humanReset();if(x.code==='auth/email-already-in-use')return err('الرقم ده مسجّل قبل كده. سجّل دخول، ولو نسيت الرقم السري اضغط "نسيت الرقم السري".');return err(failMsg(x))}
+  const boss=phone===ADMIN_PHONE;
+  try{await F.setDoc(D('users',h),{name:n,phone,role:boss?'admin':rr,status:boss?'active':'pending',group:rr==='visit'?$('rGroup').value:'',cls:rr==='ss'?$('rClass').value:'',uid:cred.user.uid,created:iso(new Date())})}
+  catch(x){try{await F.deleteUser(cred.user)}catch(_){}busy($('fReg'),false);authBusy=false;humanReset();
+    if(/permission/.test(x.code||''))return err('رقمك مش موجود في قائمة أسرة مارمينا والبابا كيرلس. كلّم الأمين العام علشان يضيف رقمك، وبعدها سجّل.');return err(failMsg(x))}
+  busy($('fReg'),false);$('fReg').reset();regRoleUI();hPick='';authBusy=false;await onAuth(auth.currentUser)});
+
+/* الدخول */
+const lockKey=p=>'lock.'+p;
+$('fLogin').addEventListener('submit',async e=>{e.preventDefault();const err=t=>{$('lErr').textContent=tr(t)};
+  const phone=normPhone($('lCc').value,$('lPhone').value);if(!phone)return err(phoneErr($('lCc').value));
+  const lk=store.get(lockKey(phone),{n:0,until:0});if(Date.now()<lk.until)return err('محاولات كتير غلط. جرّب تاني بعد '+AR(Math.ceil((lk.until-Date.now())/60e3))+' دقيقة.');
+  const pin=$('lPin').value;if(pin.length!==6)return err('الرقم السري ٦ أرقام.');
+  busy($('fLogin'),true);const li=await loginInfo(await hashOf(phone));
+  try{await F.signInWithEmailAndPassword(auth,emailOf(phone,li.v||1),pin);store.del(lockKey(phone));$('fLogin').reset()}
+  catch(x){busy($('fLogin'),false);
+    if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(x.code||'')){lk.n++;let msg='الرقم ده مش مسجّل، أو الرقم السري غلط. باقي '+AR(5-lk.n)+' محاولات.';if(lk.n>=5){lk.until=Date.now()+5*60e3;lk.n=0;msg='محاولات كتير غلط. استنى ٥ دقايق.'}store.set(lockKey(phone),lk);$('lPin').value='';return err(msg)}
+    return err(failMsg(x))}
+  busy($('fLogin'),false)});
+
+/* نسيت الرقم السري: الطلب يروح للأمين العام */
+$('fForgot').addEventListener('submit',async e=>{e.preventDefault();const phone=normPhone($('fCc').value,$('fPhone2').value);if(!phone){$('fErr').textContent=tr(phoneErr($('fCc').value));return}
+  busy($('fForgot'),true);try{await F.setDoc(D('resets',await hashOf(phone)),{phone,at:iso(new Date())})}catch(x){}
+  busy($('fForgot'),false);$('fForgot').reset();authShow('fLogin');toast(tr('وصل طلبك للأمين العام. هيبعتلك كود، ادخل بيه من "عندي كود من الأمين العام".'))});
+
+/* رقم سري جديد بكود من الأمين العام */
+$('fNewPin').addEventListener('submit',async e=>{e.preventDefault();const err=t=>{$('nErr').textContent=tr(t)};
+  const phone=normPhone($('nCc').value,$('nPhone').value);if(!phone)return err(phoneErr($('nCc').value));
+  const code=digits($('nCode').value);if(code.length!==6)return err('الكود ٦ أرقام.');
+  const pe=pinErr($('nPin').value,$('nPin2').value);if(pe)return err(pe);
+  busy($('fNewPin'),true);authBusy=true;const h=await hashOf(phone);const li=await loginInfo(h);
+  if(!li.rc){busy($('fNewPin'),false);authBusy=false;return err('مفيش طلب إلغاء متوافق عليه للرقم ده. اطلب من الأمين العام.')}
+  if(await sha(h+':'+code)!==li.rc){busy($('fNewPin'),false);authBusy=false;return err('الكود غلط.')}
+  let cred;try{cred=await F.createUserWithEmailAndPassword(auth,emailOf(phone,li.v),$('nPin').value)}
+  catch(x){busy($('fNewPin'),false);authBusy=false;return err(x.code==='auth/email-already-in-use'?'الكود ده اتستخدم قبل كده. اطلب كود جديد من الأمين العام.':failMsg(x))}
+  try{await F.updateDoc(D('users',h),{uid:cred.user.uid,claim:code})}catch(x){try{await F.deleteUser(cred.user)}catch(_){}busy($('fNewPin'),false);authBusy=false;return err(failMsg(x))}
+  busy($('fNewPin'),false);authBusy=false;$('fNewPin').reset();toast(tr('تم حفظ الرقم السري الجديد'));await onAuth(auth.currentUser)});
+
+$('wCheck').addEventListener('click',async()=>{await loadMe();if(ME&&ME.status==='active')boot();else toast(tr('لسه في انتظار موافقة الأمين العام'))});
+$('wOut').addEventListener('click',async()=>{await F.signOut(auth)});
+$('logout').addEventListener('click',async()=>{if(!await ask('تسجيل الخروج من التطبيق؟'))return;location.hash='';await F.signOut(auth)});
+$('delAcc').addEventListener('click',async()=>{if(!await ask('حذف حسابك نهائياً من التطبيق؟ هتحتاج تسجّل من جديد.'))return;
+  try{await F.deleteDoc(D('users',ME.h));await F.deleteUser(auth.currentUser);toast('تم حذف الحساب')}catch(x){toast(x.code==='auth/requires-recent-login'?'سجّل خروج وادخل تاني، وبعدها احذف الحساب.':failMsg(x))}});
+
+/* حالة الدخول */
+let meUnsub=null,authBusy=false;
+async function loadMe(){
+  const u=auth.currentUser;if(!u){ME=null;return}
+  const phone='+'+u.email.split('.')[0];const h=await hashOf(phone);
+  try{const s=await F.getDoc(D('users',h));ME=s.exists()&&s.data().uid===u.uid?{...s.data(),h,phone}:null}catch(e){ME=null}
+}
+async function onAuth(u){
+  if(authBusy)return;
+  if(meUnsub){meUnsub();meUnsub=null}stopListeners();
+  if(!u){ME=null;boot();return}
+  await loadMe();
+  if(!ME){boot();return}
+  meUnsub=F.onSnapshot(D('users',ME.h),s=>{if(!s.exists()||s.data().uid!==auth.currentUser?.uid){ME=null;stopListeners();boot();return}
+    const was=ME?.status+'|'+ME?.role+'|'+ME?.cls+'|'+ME?.group;ME={...s.data(),h:ME.h,phone:ME.phone};
+    const now=ME.status+'|'+ME.role+'|'+ME.cls+'|'+ME.group;if(was!==now||!booted||(ME.status==='active'&&!unsubs.length)){if(ME.status==='active')startListeners();else stopListeners();boot()}},()=>{});
+}
+F.onAuthStateChanged(auth,onAuth);
+
+/* ---------- router ---------- */
+const VIEWS=['home','bible','search','readings','prayers','school','family','settings'];
+const TITLES={home:'MBKG Riyadh',bible:'الكتاب المقدس',search:'البحث',readings:'القراءات والسنكسار',prayers:'الصلوات',school:'مدارس الأحد',family:'أخبار الأسرة',settings:'حسابي'};
+let sub=null;
+function show(v){VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('title').textContent=TITLES[v];sub=null;$('backBtn').classList.add('hide')}
+function route(){
+  if(!ME)return;
+  const h=(location.hash||'#home').slice(1);const v=VIEWS.includes(h)?h:'home';show(v);
+  ({bible:showBooks,readings:showReadings,prayers:showPrayers,school:showStages,home:renderHome,family:renderFamily,settings:renderSettings})[v]?.();
+  window.scrollTo(0,0);
+}
+function setBack(fn,title){sub=fn;$('backBtn').classList.remove('hide');if(title)$('title').textContent=title}
+$('backBtn').addEventListener('click',()=>{if(sub){const f=sub;sub=null;$('backBtn').classList.add('hide');f();window.scrollTo(0,0)}});
+$('searchBtn').addEventListener('click',()=>{location.hash='search';setTimeout(()=>$('q').focus(),60)});
+$('settingsBtn').addEventListener('click',()=>{location.hash='settings'});
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();route()}});
+
+/* ---------- daily verse ---------- */
+const VOTD=[[43,3,16],[19,23,1],[50,4,13],[20,3,5],[40,11,28],[23,41,10],[45,8,28],[19,46,1],[43,14,6],[24,29,11],[58,13,8],[40,6,33],[19,119,105],[62,4,8],[46,13,4],[43,15,5],[19,27,1],[47,12,9],[40,5,8],[50,4,6],[19,37,5],[60,5,7],[23,40,31],[43,11,25],[19,91,1],[51,3,14],[33,6,8],[49,2,8],[40,28,20],[42,1,37],[19,34,8]];
+const cfg=()=>({sendTime:'07:00',...sget('cfg',{})});
+function votdRef(){const o=sget('votd.override',null);if(o&&o.date===iso(new Date()))return o.ref;const now=new Date();const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);return VOTD[doy%VOTD.length]}
+async function votd(){const [b,c,v]=votdRef();const [bk,ek,names]=await Promise.all([book(b),ebook(b),getJ('e/names.json')]);return {b,c,v,text:bk[c-1][v-1],en:ek[c-1]?.[v-1]||'',ref:BOOKS[b-1].name+' '+AR(c)+': '+AR(v),eref:names[b-1]+' '+c+':'+v}}
+function verseDue(){const [h,m]=cfg().sendTime.split(':').map(Number);const n=new Date();return n.getHours()*60+n.getMinutes()>=h*60+m}
+function checkNotif(fromTimer){if(!ME)return;const show=store.get('notifOn.'+ME.phone,true)&&verseDue()&&store.get('votd.seen.'+ME.phone,'')!==iso(new Date());
+  const was=!$('notif').classList.contains('hide');$('notif').classList.toggle('hide',!show);$('notifTxt').textContent='وصلت آية اليوم الساعة '+fmtTime(cfg().sendTime);if(show&&!was&&fromTimer===true)toast('🔔 وصلت آية اليوم')}
+setInterval(()=>checkNotif(true),30e3);
+
+/* ---------- home ---------- */
+/* اجتماع الأسرة ومدارس الأحد: كل جمعة الساعة ٧ مساءً */
+const MEET={day:5,h:19,title:'اجتماع الأسرة ومدارس الأحد',sub:'كل جمعة الساعة ٧:٠٠ مساءً'};
+function nextMeeting(){const n=new Date();let d=new Date(n.getFullYear(),n.getMonth(),n.getDate());const add=(MEET.day-d.getDay()+7)%7;d.setDate(d.getDate()+add);if(add===0&&n.getHours()>=MEET.h+2)d.setDate(d.getDate()+7);return d}
+function lastMeeting(){const n=new Date();const d=new Date(n.getFullYear(),n.getMonth(),n.getDate());d.setDate(d.getDate()-((d.getDay()-MEET.day+7)%7));return d}
+const events=()=>sget('events',null);
+function evList(){const own=(events()||[]).filter(x=>x.date>=iso(new Date()));const all=[{id:'meet',date:iso(nextMeeting()),t:MEET.title,s:MEET.sub,fixed:1},...own].sort((a,b)=>a.date.localeCompare(b.date)||(b.fixed?1:0)-(a.fixed?1:0));return {all,sample:false}}
+const evHtml=e=>{const d=parseIso(e.date);return `<div class="card ev"><div class="dt"><b>${AR(d.getDate())}</b><small>${WD[d.getDay()]}</small></div><div style="flex:1"><b>${esc(e.t)}</b><div class="muted">${esc(GM[d.getMonth()])}${e.s?' – '+esc(e.s):''}</div></div></div>`};
+async function renderHome(){
+  const now=new Date();const cp=coptic(now);$('copticToday').textContent=cp.text;$('gregToday').textContent=greg(now);
+  $('hello').textContent='سلام ونعمة يا '+ME.name.split(' ')[0];
+  checkNotif();
+  try{const v=await votd();$('votdText').textContent=v.text;$('votdEn').textContent=v.en?`“${v.en}” (${v.eref})`:'';$('votdRef').textContent=v.ref}catch(e){}
+  const lr=store.get('last',null);if(lr&&BOOKS[lr[0]-1])$('lastRead').textContent='أكمل: '+BOOKS[lr[0]-1].name+' '+AR(lr[1]);
+  $('homeHour').textContent='الساعة الآن: '+HOURS_AR[nowHour()];
+  const day=(await yearData(now.getFullYear()))[iso(now)];if(day){const o=occ(day.l);if(o)$('homeReadHint').textContent=o}
+  try{const syn=(await getJ('syn/'+cp.m+'.json'))[cp.d];if(syn&&syn[0])$('homeSynHint').textContent=syn[0].n}catch(e){}
+  const ls=lessons().filter(l=>!l.sample);if(ls.length)$('homeLesson').textContent='أحدث درس: '+ls[0].title;
+  const {all,sample}=evList();$('homeEvents').innerHTML=all.length?all.slice(0,4).map(evHtml).join(''):'<p class="muted">لا توجد مواعيد قادمة.</p>';$('eventsNote').textContent='';
+}
+$('notifX').addEventListener('click',()=>{store.set('votd.seen.'+ME.phone,iso(new Date()));$('notif').classList.add('hide')});
+const verseMsg=v=>'✝️ آية اليوم – '+coptic(new Date()).text+'\n\n«'+v.text+'»\n('+v.ref+')\n\n“'+v.en+'”\n('+v.eref+')\n\nأسرة مارمينا والبابا كيرلس';
+$('votdCopy').addEventListener('click',async()=>{copy(verseMsg(await votd()))});
+$('votdOpen').addEventListener('click',()=>{const [b,c,v]=votdRef();openChapter(b,c,v)});
+$('homeSyn').addEventListener('click',()=>{rTab='syn'});
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('تم النسخ')}catch(e){toast('النسخ غير متاح هنا، حدد النص يدوياً')}}
+
+/* ---------- bible ---------- */
+let tab='old';let lang=store.get('lang','ar');
+document.querySelectorAll('#bibleBooks .seg button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;document.querySelectorAll('#bibleBooks .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderBooks()}));
+document.querySelectorAll('.langseg button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;store.set('lang',lang);openChapter(cur[0],cur[1])}));
+function showBooks(){$('bibleBooks').classList.remove('hide');$('bibleChapters').classList.add('hide');$('bibleReader').classList.add('hide');$('title').textContent='الكتاب المقدس';renderBooks()}
+function renderBooks(){
+  const L=$('bookList');
+  if(tab==='marks'){const m=store.get('marks',[]);L.style.display='block';L.innerHTML=m.length?m.map((k,i)=>`<button class="res" data-i="${i}"><div class="rref">${esc(BOOKS[k[0]-1].name)} ${AR(k[1])}: ${AR(k[2])}</div><div class="scripture">${esc(k[3])}</div></button>`).join(''):'<p class="muted">لم تحفظ آيات بعد. اضغط على أي آية أثناء القراءة لحفظها.</p>';L.querySelectorAll('.res').forEach(e=>e.addEventListener('click',()=>{const [b,c,v]=m[+e.dataset.i];openChapter(b,c,v)}));return}
+  L.style.display='';const list=BOOKS.filter(b=>tab==='old'?b.n<=39:b.n>39);
+  L.innerHTML=list.map(b=>`<button data-n="${b.n}">${esc(b.name)}</button>`).join('');
+  L.querySelectorAll('button').forEach(e=>e.addEventListener('click',()=>showChapters(+e.dataset.n)));
+}
+function showChapters(n){
+  const b=BOOKS[n-1];if(b.ch===1)return openChapter(n,1);
+  $('bibleBooks').classList.add('hide');$('bibleReader').classList.add('hide');$('bibleChapters').classList.remove('hide');
+  $('chTitle').textContent=(n===19?'المزامير':'سفر '+b.name);
+  $('chList').innerHTML=Array.from({length:b.ch},(_,i)=>`<button data-c="${i+1}">${AR(i+1)}</button>`).join('');
+  $('chList').querySelectorAll('button').forEach(e=>e.addEventListener('click',()=>openChapter(n,+e.dataset.c)));
+  setBack(showBooks,b.name);window.scrollTo(0,0);
+}
+let cur=[1,1];
+async function openChapter(n,c,hl){
+  if(location.hash!=='#bible'){history.replaceState(null,'','#bible');show('bible')}
+  cur=[n,c];store.set('last',cur);
+  const b=BOOKS[n-1];$('bibleBooks').classList.add('hide');$('bibleChapters').classList.add('hide');$('bibleReader').classList.remove('hide');
+  $('rdTitle').textContent=(n===19?'المزمور ':b.name+' – الإصحاح ')+AR(c);
+  document.querySelectorAll('.langseg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lang));
+  $('rdText').innerHTML='<p class="muted">جاري التحميل…</p>';
+  let ar=[],en=[];try{[ar,en]=await Promise.all([lang!=='en'?book(n).then(x=>x[c-1]||[]):[],lang!=='ar'?ebook(n).then(x=>x[c-1]||[]):[]])}catch(e){$('rdText').innerHTML='<p class="err">تعذر تحميل النص. تأكد من الاتصال وحاول مرة أخرى.</p>';return}
+  const cnt=Math.max(ar.length,en.length);const marks=store.get('marks',[]);
+  $('bibleReader').classList.toggle('both',lang==='both');
+  let h='';for(let i=0;i<cnt;i++){const mk=marks.some(m=>m[0]===n&&m[1]===c&&m[2]===i+1);
+    const a=ar[i]!=null?`<div><span class="vn">${AR(i+1)}</span>${esc(ar[i])}</div>`:'';const e=en[i]!=null?`<div class="en"><span class="vn">${i+1}</span>${esc(en[i])}</div>`:'';
+    h+=`<div class="vv${mk?' mark':''}" data-v="${i+1}">${a}${e}</div>`}
+  $('rdText').innerHTML=h;
+  $('rdText').querySelectorAll('.vv').forEach(p=>p.addEventListener('click',()=>{const v=+p.dataset.v;verseSheet(n,c,v,ar[v-1]??en[v-1],p)}));
+  $('prevCh').disabled=(n===1&&c===1);$('nextCh').disabled=(n===66&&c===BOOKS[65].ch);
+  setBack(()=>b.ch===1?showBooks():showChapters(n),b.name);
+  if(hl){const p=$('rdText').querySelector(`.vv[data-v="${hl}"]`);if(p){p.classList.add('on');p.scrollIntoView({block:'center'})}}else window.scrollTo(0,0);
+}
+$('prevCh').addEventListener('click',()=>{let [n,c]=cur;if(c>1)c--;else{n--;c=BOOKS[n-1].ch}openChapter(n,c)});
+$('nextCh').addEventListener('click',()=>{let [n,c]=cur;if(c<BOOKS[n-1].ch)c++;else{n++;c=1}openChapter(n,c)});
+let sel=null;
+function verseSheet(n,c,v,t,p){document.querySelectorAll('.reader .vv.on').forEach(x=>x.classList.remove('on'));p.classList.add('on');sel={n,c,v,t,p};$('shText').textContent=t+' ('+BOOKS[n-1].name+' '+AR(c)+': '+AR(v)+')';$('shMark').textContent=store.get('marks',[]).some(m=>m[0]===n&&m[1]===c&&m[2]===v)?'إزالة من المحفوظات':'حفظ في المحفوظات';$('sheet').classList.remove('hide')}
+$('shClose').addEventListener('click',()=>{$('sheet').classList.add('hide');sel?.p.classList.remove('on')});
+$('shCopy').addEventListener('click',()=>{copy($('shText').textContent);$('sheet').classList.add('hide')});
+$('shMark').addEventListener('click',()=>{let m=store.get('marks',[]);const i=m.findIndex(x=>x[0]===sel.n&&x[1]===sel.c&&x[2]===sel.v);if(i>=0){m.splice(i,1);sel.p.classList.remove('mark');toast('أزيلت من المحفوظات')}else{m.unshift([sel.n,sel.c,sel.v,sel.t]);sel.p.classList.add('mark');toast('حُفظت الآية')}store.set('marks',m);$('sheet').classList.add('hide');sel.p.classList.remove('on')});
+$('continueRead').addEventListener('click',e=>{const lr=store.get('last',null);if(lr){e.preventDefault();openChapter(lr[0],lr[1])}});
+
+/* ---------- search ---------- */
+['sScope','sBook','sLang'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='sScope')$('sBook').value='0';if($('q').value.trim())doSearch()}));
+const DIA='[\\u064B-\\u0652\\u0670\\u0640]*';
+const CLS={'ا':'[اأإآٱ]','أ':'[اأإآٱ]','إ':'[اأإآٱ]','آ':'[اأإآٱ]','ي':'[يى]','ى':'[يى]','ه':'[هة]','ة':'[هة]','و':'[وؤ]','ؤ':'[وؤ]','ئ':'[ئيى]'};
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function mkRe(q,en){if(en)return new RegExp(q.trim().split(/\s+/).map(reEsc).join('\\W+'),'gi');q=q.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/\s+/g,' ').trim();return new RegExp(Array.from(q).map(ch=>ch===' '?'\\s+':(CLS[ch]||reEsc(ch))).join(DIA),'g')}
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();$('q').blur();doSearch()});
+let sToken=0;
+async function doSearch(){
+  const q=$('q').value.trim();if(q.length<2){$('sCount').textContent='اكتب حرفين على الأقل';$('sRes').innerHTML='';return}
+  const en=$('sLang').value==='en';const t=++sToken;const re=mkRe(q,en);const only=+$('sBook').value;const sc=$('sScope').value;
+  const ns=only?[only]:BOOKS.map(b=>b.n).filter(n=>sc==='all'||(sc==='old'?n<=39:n>39));
+  const src=en?ebook:book;const C=en?ecache:cache;
+  $('sRes').innerHTML='';$('sCount').textContent='';
+  const need=ns.filter(n=>!C[n]).length;let done=0;
+  if(need){$('sProg').classList.remove('hide');$('sBar').style.width='0';$('sProgTxt').textContent='جاري تحميل الأسفار للبحث… (مرة واحدة بس)'}
+  const out=[];let total=0;
+  try{for(const n of ns){const had=!!C[n];const bk=await src(n);if(t!==sToken)return;if(!had){done++;$('sBar').style.width=(100*done/need)+'%'}
+    bk.forEach((ch,ci)=>ch.forEach((v,vi)=>{re.lastIndex=0;if(re.test(v)){total++;if(out.length<300)out.push([n,ci+1,vi+1,v])}}))}}
+  catch(e){$('sProg').classList.add('hide');$('sCount').textContent='تعذر التحميل، حاول مرة أخرى.';return}
+  $('sProg').classList.add('hide');
+  $('sCount').textContent=total?('عدد النتائج: '+AR(total)+(total>300?' (يظهر أول ٣٠٠، اختر سفراً لتضييق البحث)':'')):'لا توجد نتائج. جرّب كلمة أقصر.';
+  $('sRes').innerHTML=out.map(([n,c,v,txt],i)=>`<button class="res" data-i="${i}"><div class="rref">${esc(BOOKS[n-1].name)} ${AR(c)}: ${AR(v)}</div><div class="${en?'en':'scripture'}">${esc(txt).replace(re,m=>'<mark>'+m+'</mark>')}</div></button>`).join('');
+  $('sRes').querySelectorAll('.res').forEach(e=>e.addEventListener('click',()=>{const [n,c,v]=out[+e.dataset.i];if(en&&lang==='ar'){lang='both'}openChapter(n,c,v)}));
+}
+
+/* ---------- readings + synaxarium ---------- */
+let rDate=new Date(),rTab='read';
+document.querySelectorAll('#v-readings .seg button').forEach(b=>b.addEventListener('click',()=>{rTab=b.dataset.r;showReadings()}));
+const shift=k=>{rDate=new Date(rDate.getFullYear(),rDate.getMonth(),rDate.getDate()+k);showReadings()};
+$('dPrev').addEventListener('click',()=>shift(-1));$('dNext').addEventListener('click',()=>shift(1));
+$('rdDate').addEventListener('change',e=>{if(e.target.value){rDate=parseIso(e.target.value);showReadings()}});
+async function spanText(p){
+  const [b,c1,v1,c2,v2]=p;if(!b)return null;const bk=await book(b);let out=[];
+  for(let c=c1;c<=c2;c++){const ch=bk[c-1]||[];const a=c===c1?v1:1,z=c===c2?v2:ch.length;for(let v=a;v<=z;v++)if(ch[v-1])out.push(`<span class="vn">${c1!==c2?AR(c)+':':''}${AR(v)}</span>${esc(ch[v-1])}`)}
+  return out.join(' ');
+}
+let rToken=0;
+async function showReadings(){
+  const t=++rToken;const dt=rDate;const cp=coptic(dt);
+  document.querySelectorAll('#v-readings .seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===rTab));
+  $('rdDate').value=iso(dt);$('rdCoptic').textContent=cp.text;$('rdGreg').textContent=greg(dt);
+  $('rdBody').classList.toggle('hide',rTab!=='read');$('synBody').classList.toggle('hide',rTab!=='syn');
+  const day=(await yearData(dt.getFullYear()))[iso(dt)];if(t!==rToken)return;
+  const o=day?occ(day.l):'';$('rdOcc').textContent=o;$('rdOcc').classList.toggle('hide',!o);
+  if(rTab==='syn'){$('rdNote').textContent='';
+    $('synBody').innerHTML='<p class="muted">جاري التحميل…</p>';
+    let list=[];try{list=(await getJ('syn/'+cp.m+'.json'))[cp.d]||[]}catch(e){$('synBody').innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
+    if(t!==rToken)return;
+    $('synBody').innerHTML=`<h2 style="margin-top:18px">سنكسار يوم ${esc(AR(cp.d)+' '+CM[cp.m-1])}</h2>`+(list.length?list.map((s,i)=>`<details class="saint" ${i===0?'open':''}><summary>${esc(s.n)}</summary><div class="body">${esc(s.t)}</div></details>`).join(''):'<p class="muted">لا توجد سيرة مسجلة لهذا اليوم.</p>');
+    return}
+  $('rdNote').textContent='مراجع القراءات متاحة من ١ ديسمبر ٢٠٢٦ حتى نهاية ٢٠٢٨، والنص من ترجمة فاندايك.';
+  if(!day||!day.i.length){$('rdBody').innerHTML='<div class="card" style="margin-top:16px">قراءات هذا اليوم غير متاحة في هذه النسخة.</div>';return}
+  $('rdBody').innerHTML='<p class="muted" style="margin-top:14px">جاري التحميل…</p>';
+  const secs=[];day.i.forEach(it=>{let s=secs.find(x=>x.s===it.s);if(!s)secs.push(s={s:it.s,i:[]});s.i.push(it)});
+  try{const html=await Promise.all(secs.map(async s=>{
+    const items=await Promise.all(s.i.map(async it=>{
+      const parts=(await Promise.all(it.p.map(spanText))).filter(Boolean);
+      const body=parts.length?`<div class="scripture">${parts.join(' ')}</div>`:'<p class="muted">هذا السفر ضمن الأسفار القانونية الثانية، وغير موجود في ترجمة فاندايك.</p>';
+      const open=it.t==='الإنجيل'||it.t==='المزمور';
+      return `<div class="reading"><div class="t"><b>${esc(it.t)}</b><span>${esc(AR(it.r))}</span></div><details ${open?'open':''}><summary>${open?'النص':'اعرض النص'}</summary>${body}</details></div>`}));
+    return `<section class="sec"><h3>${esc(s.s)}</h3>${items.join('')}</section>`}));
+    if(t===rToken)$('rdBody').innerHTML=html.join('')}catch(e){$('rdBody').innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>'}
+}
+
+/* ---------- prayers ---------- */
+const HOURS=['prime','terce','sext','none','vespers','compline','midnight'];
+const HOURS_AR={prime:'باكر',terce:'الساعة الثالثة',sext:'الساعة السادسة',none:'الساعة التاسعة',vespers:'الغروب',compline:'النوم',midnight:'نصف الليل'};
+const HOURS_T={prime:'٦ صباحاً',terce:'٩ صباحاً',sext:'١٢ ظهراً',none:'٣ عصراً',vespers:'٥ مساءً',compline:'٦ مساءً',midnight:'١٢ ليلاً'};
+function nowHour(){const h=new Date().getHours();return h<4?'midnight':h<9?'prime':h<12?'terce':h<15?'sext':h<17?'none':h<18?'vespers':h<22?'compline':'midnight'}
+let pTab='agp';
+document.querySelectorAll('#v-prayers .seg button').forEach(b=>b.addEventListener('click',()=>{pTab=b.dataset.p;showPrayers()}));
+const kiahk=()=>coptic(new Date()).m===4;
+function showPrayers(){
+  document.querySelectorAll('#v-prayers .seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===pTab));
+  $('tsbTab').textContent=kiahk()?'تسبحة كيهك':'التسبحة';
+  $('prPage').classList.add('hide');$('agpList').classList.toggle('hide',pTab!=='agp');$('tsbList').classList.toggle('hide',pTab!=='tsb');$('title').textContent='الصلوات';
+  const nh=nowHour();
+  $('hours').innerHTML=HOURS.map(h=>`<button data-h="${h}" class="${h===nh?'now':''}"><b>${HOURS_AR[h]}</b><span class="muted">${HOURS_T[h]}</span></button>`).join('');
+  $('hours').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openHour(b.dataset.h)));
+  const td=new Date().getDay();
+  $('tsbH').textContent=kiahk()?'تسبحة كيهك':'التسبحة';
+  $('tsbDays').innerHTML=[0,1,2,3,4,5,6].map(d=>`<button data-d="${d}" class="${d===td?'now':''}"><b>${d===6?'عشية الأحد':'ليلة '+WD[d]}</b><span class="muted">${d===6?'تُصلى مساء السبت':'تسبحة نصف الليل'}</span></button>`).join('');
+  $('tsbDays').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openTsb(+b.dataset.d)));
+  $('kiahkNote').textContent=kiahk()?'نحن في شهر كيهك: هنا التسبحة السنوية الثابتة التي تُصلّى أيضاً في سهرات كيهك. الإبصاليات والذكصولوجيات الكيهكية الإضافية سنضيفها في تحديث قادم.':'';
+}
+function lineHtml(x){return typeof x==='string'?`<p>${esc(x).replace(/\n/g,'<br>')}</p>`:`<p class="${x.r?'resp':''}">${esc(x.t).replace(/\n/g,'<br>')}</p>`}
+async function itemHtml(it,id){
+  let h=`<h3 class="pt" id="${id}">${esc(it.t)}</h3>`;
+  if(it.rb)h+=`<p class="muted">${esc(it.rb)}</p>`;
+  if(it.v)h+=`<div class="scripture">${it.v.map(([n,t])=>`<p><span class="vn">${AR(n)}</span>${esc(t)}</p>`).join('')}</div>`;
+  if(it.g&&it.g[0]){const [b,c,v1,v2]=it.g;const bk=await book(b);const ch=bk[c-1]||[];const z=v2||ch.length;
+    h+=`<p class="muted">من إنجيل ${esc(BOOKS[b-1].name)} ${AR(c)}: ${AR(v1||1)}-${AR(z)}</p><div class="scripture">${ch.slice((v1||1)-1,z).map((t,i)=>`<p><span class="vn">${AR((v1||1)+i)}</span>${esc(t)}</p>`).join('')}</div>`}
+  if(it.c)h+=`<div class="scripture">${it.c.map(lineHtml).join('')}</div>`;
+  return h;
+}
+async function openHour(hid){
+  const P=$('prPage');$('agpList').classList.add('hide');P.classList.remove('hide');P.innerHTML='<p class="muted">جاري التحميل…</p>';
+  let d;try{d=await getJ('agp/'+hid+'.json')}catch(e){P.innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
+  let n=0,body='',jumps=[];
+  for(const it of d.i){
+    if(it.grp!=null){const g=d.g[it.grp];const gid='s'+(n++);jumps.push([gid,g.n]);let gh=`<div class="grp"><h3 class="pt" id="${gid}">${esc(g.n)}</h3><p class="muted">${esc(g.th)}</p><div class="scripture"><p>${esc(g.p)}</p>${g.pi?`<p class="muted">${esc(g.pi)}</p>`:''}</div>${g.rb?`<p class="muted">${esc(g.rb)}</p>`:''}`;
+      for(const x of g.i)gh+=await itemHtml(x,'s'+(n++));body+=gh+'</div>';continue}
+    const id='s'+(n++);if(/gospel|litany|absolution|conclusion/.test(it.k)||it.k==='intro-psalm'||(it.k==='psalm'&&!jumps.some(j=>j[1]==='المزامير')))jumps.push([id,it.k==='psalm'?'المزامير':it.t]);
+    body+=await itemHtml(it,id);
+    if(it.k==='intro-psalm'&&d.pi)body+=`<p class="muted">${esc(d.pi)}</p>`;
+  }
+  P.innerHTML=`<h2>صلاة ${esc(HOURS_AR[hid])}</h2>${d.in?`<div class="card scripture" style="font-size:calc(var(--fs) - 2px)">${esc(d.in)}</div>`:''}<div class="jump">${jumps.map(([i,t])=>`<button data-j="${i}">${esc(t)}</button>`).join('')}</div>${body}<div class="pager"><button class="btn ghost" id="prTop">أعلى الصفحة</button></div>`;
+  P.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>$(b.dataset.j).scrollIntoView({block:'start'})));
+  $('prTop').addEventListener('click',()=>window.scrollTo(0,0));
+  setBack(showPrayers,HOURS_AR[hid]);window.scrollTo(0,0);
+}
+async function openTsb(dno){
+  const P=$('prPage');$('tsbList').classList.add('hide');P.classList.remove('hide');P.innerHTML='<p class="muted">جاري التحميل…</p>';
+  let d;try{d=await getJ('tsb/'+dno+'.json')}catch(e){P.innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
+  let body='',jumps=[];for(const [i,it] of d.i.entries()){const id='t'+i;if(/psali|hoos|doxology|difnar|gospel/.test(it.k)||/الهوس/.test(it.t))jumps.push([id,it.t]);body+=await itemHtml(it,id)}
+  P.innerHTML=`<h2>${esc(d.n)}</h2><p class="muted">${esc(d.ds)}</p><div class="jump">${jumps.map(([i,t])=>`<button data-j="${i}">${esc(t)}</button>`).join('')}</div>${body}<div class="pager"><button class="btn ghost" id="prTop">أعلى الصفحة</button></div>`;
+  P.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>$(b.dataset.j).scrollIntoView({block:'start'})));
+  $('prTop').addEventListener('click',()=>window.scrollTo(0,0));
+  setBack(showPrayers,kiahk()?'تسبحة كيهك':'التسبحة');window.scrollTo(0,0);
+}
+
+/* ---------- sunday school ---------- */
+const STAGES=[{k:'h',n:'حضانة',a:'٣ – ٥ سنوات'},{k:'p1',n:'أولى وتانية ابتدائي',a:'٦ – ٧ سنوات'},{k:'p3',n:'تالتة ورابعة ابتدائي',a:'٨ – ٩ سنوات'},{k:'p5',n:'خامسة وسادسة ابتدائي',a:'١٠ – ١١ سنة'},{k:'e',n:'إعدادي',a:'١٢ – ١٤ سنة'},{k:'s',n:'ثانوي',a:'١٥ – ١٧ سنة'},{k:'u',n:'جامعة وخريجين',a:'١٨ سنة فأكثر'}];
+const SEED=[
+ {stage:'h',title:'يسوع وُلد في المذود',body:'الملاك بشّر الرعاة بميلاد يسوع، فذهبوا مسرعين إلى بيت لحم ووجدوا الطفل يسوع مع أمه العذراء مريم ويوسف، مُضجعاً في مذود. فرحوا جداً ورجعوا يمجّدون الله.',memo:[42,2,11],qs:[{q:'أين وُلد يسوع؟',o:['في قصر','في مذود في بيت لحم','في الهيكل'],a:1},{q:'من بشّر الرعاة بميلاد يسوع؟',o:['ملاك','ملك','نجم'],a:0}]},
+ {stage:'p1',title:'المجوس والنجم',body:'رأى المجوس نجماً عجيباً في المشرق فتبعوه حتى وقف فوق المكان الذي كان فيه الصبي. سجدوا له وقدّموا له هدايا: ذهباً ولباناً ومراً.',memo:[40,2,2],qs:[{q:'ماذا تبع المجوس؟',o:['نجماً','ملاكاً','طريقاً معروفاً'],a:0},{q:'ما الهدايا التي قدّمها المجوس؟',o:['ذهب ولبان ومر','فضة وخبز وزيت','ثياب وخراف'],a:0}]},
+ {stage:'p3',title:'بشارة الملاك للعذراء مريم',body:'أرسل الله الملاك جبرائيل إلى العذراء مريم في الناصرة ليبشّرها بأنها ستلد ابناً وتسميه يسوع. قالت مريم: هوذا أنا أمة الرب.',memo:[42,1,38],qs:[{q:'ما اسم الملاك الذي بشّر العذراء؟',o:['ميخائيل','جبرائيل','رافائيل'],a:1},{q:'في أي مدينة كانت العذراء مريم؟',o:['أورشليم','بيت لحم','الناصرة'],a:2}]},
+ {stage:'p5',title:'تسبحة العذراء في زيارة أليصابات',body:'زارت العذراء نسيبتها أليصابات، فارتكض الجنين في بطنها. وسبّحت العذراء الله بتسبحتها المعروفة: تعظّم نفسي الرب.',memo:[42,1,46],qs:[{q:'من زارت العذراء مريم؟',o:['أليصابات','حنة','مرثا'],a:0},{q:'ماذا حدث عندما سمعت أليصابات سلام مريم؟',o:['ارتكض الجنين في بطنها','ظهر لها ملاك','سمعت صوتاً من السماء'],a:0}]},
+ {stage:'e',title:'التجسد: الكلمة صار جسداً',body:'نتأمل في بداية إنجيل يوحنا: الكلمة كان عند الله وكان الكلمة الله، والكلمة صار جسداً وحلّ بيننا. لماذا تجسّد الله؟ ليخلّصنا ويعيدنا إليه.',memo:[43,1,14],qs:[{q:'في أي إنجيل نجد: الكلمة صار جسداً؟',o:['متى','مرقس','يوحنا'],a:2}]},
+ {stage:'s',title:'صوم الميلاد: معناه وروحانيته',body:'صوم الميلاد ٤٣ يوماً ننتظر فيه ميلاد المسيح بالتوبة والصلاة وتسبحة كيهك. كيف نستعد داخلياً لاستقبال المسيح في قلوبنا؟',memo:[23,9,6],qs:[{q:'كم يوماً مدة صوم الميلاد؟',o:['٤٠ يوماً','٤٣ يوماً','٥٥ يوماً'],a:1}]},
+ {stage:'u',title:'النبوات عن ميلاد المسيح',body:'نقرأ معاً النبوات التي سبقت الميلاد بمئات السنين: العذراء تحبل وتلد ابناً، ومن بيت لحم يخرج المدبر. ونرى كيف تحققت كلها في المسيح.',memo:[23,7,14],qs:[{q:'أي نبي قال: ها العذراء تحبل وتلد ابناً؟',o:['إرميا','إشعياء','حزقيال'],a:1},{q:'حسب نبوة ميخا، من أين يخرج المدبر؟',o:['الناصرة','أورشليم','بيت لحم'],a:2}]}
+].map(l=>({...l,id:'seed-'+l.stage,date:'',by:'',byName:'',sample:true}));
+const stored=()=>Object.values(C.lessons).map(x=>({...x,id:x._id}));
+function lessons(stage){const s=stored().slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));const all=stage?s.filter(l=>l.stage===stage):s;if(stage&&!all.length)return SEED.filter(l=>l.stage===stage);return stage?all:all}
+const answers=()=>{const o={};for(const a of Object.values(C.answers))(o[a.lesson]??={})[a.by]=a;return o};
+const KIDS=['مارك','مريم','بيتر','كارين','يوسف','ساندرا','مينا','فيرونيا'];
+const canEdit=l=>!l.sample&&(isAdmin()||(ME.role==='ss'&&l.stage===ME.cls));
+let ssAuto=true;
+function showStages(){$('stageList').classList.remove('hide');$('stagePage').classList.add('hide');$('title').textContent='مدارس الأحد';
+  if(ME.role==='ss'&&ME.cls&&ssAuto){ssAuto=false;openStage(ME.cls);return}
+  $('stageHint').textContent=ME.role==='ss'?'فصلك: '+CLASSES[ME.cls]+'. تقدر تتفرج على باقي الفصول، والتعديل في فصلك بس.':isAdmin()?'اختر المرحلة لإضافة درس أو متابعة الإجابات والحضور':'اختر المرحلة';
+  $('stages').innerHTML=STAGES.map((s,i)=>{const l=lessons(s.k)[0];return `<button class="tile stage" data-i="${i}"><span class="ic">${AR(i+1)}</span><span><b>${s.n}</b><span class="muted">${s.a} – ${l?'درس الأسبوع: '+esc(l.title):'لا يوجد درس بعد'}</span></span></button>`}).join('');
+  $('stages').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openStage(STAGES[+b.dataset.i].k)))}
+async function openStage(k,lid){
+  const st=STAGES.find(s=>s.k===k);if(!st)return showStages();const list=lessons(k);const l=lid?list.find(x=>x.id===lid):list[0];
+  $('stageList').classList.add('hide');const P=$('stagePage');P.classList.remove('hide');
+  let memoHtml='';if(l&&l.memo){try{const [b,c,v]=l.memo;const bk=await book(b);memoHtml=`<div class="memo"><div style="color:var(--gold);font-weight:700">آية الحفظ</div><div class="scripture">${esc(bk[c-1][v-1])}</div><div style="opacity:.85">${esc(BOOKS[b-1].name)} ${AR(c)}: ${AR(v)}</div></div>`}catch(e){}}
+  const staff=isSS(k);const today=iso(lastMeeting());const att=sget('catt.'+k+'.'+today,{});const roster=sget('class.'+k,[]);
+  const mine=l?answers()[l.id]?.[ME.h]:null;
+  let h=`<span class="pill">${esc(st.n)}</span>${ME.role==='ss'&&ME.cls===k?' <span class="pill" style="background:var(--wine);color:#fff">فصلي</span>':''}`;
+  if(staff)h+=`<p class="muted" style="margin:12px 0 0">${l&&!l.sample?'الدرس ده ظاهر للمخدومين. تقدر تضيف درس الأسبوع الجديد، أو تسيبه زي ما هو.':'لسه مفيش درس منك للفصل ده، والظاهر درس تجريبي. ضيف درس الأسبوع.'}</p>`;
+  if(staff)h+=`<div class="stafftools" style="margin-top:8px"><button class="btn sm" id="addL">+ إضافة درس جديد</button>${l&&canEdit(l)?'<button class="btn ghost sm" id="editL">تعديل الدرس</button><button class="btn ghost sm" id="delL">حذف الدرس</button>':''}</div>`;
+  if(!l){h+='<p class="muted">لا يوجد درس لهذه المرحلة بعد.</p>'}
+  else{
+    h+=`<h2 style="margin-top:10px">${esc(l.title)}</h2>${l.byName?`<p class="muted" style="margin-top:-8px">الخادم: ${esc(l.byName)} – ${esc(greg(parseIso(l.date)))}</p>`:''}<div class="body">${esc(l.body)}</div>${memoHtml}`;
+    if(l.qs.length){h+=`<h3>أسئلة الدرس</h3><form id="quiz">${l.qs.map((q,qi)=>`<div class="q card"><b>${AR(qi+1)}. ${esc(q.q)}</b><div class="opts">${q.o.map((o,oi)=>`<label data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}" ${mine&&mine.ans[qi]===oi?'checked':''} ${mine?'disabled':''}>${esc(o)}</label>`).join('')}</div></div>`).join('')}
+        ${mine?`<div class="score">نتيجتك: ${AR(mine.score)} من ${AR(l.qs.length)}</div>`:'<p class="err" id="qErr"></p><button class="btn" type="submit">تسليم الإجابات</button>'}</form>`}
+    if(staff&&!l.sample){const res=answers()[l.id]||{};const u=users();const ks=Object.keys(res);h+=`<h3 style="margin-top:20px">إجابات المخدومين (${AR(ks.length)})</h3><div class="card">${ks.length?ks.map(p=>`<div class="att"><span>${esc(res[p].name||'')}</span><b>${AR(res[p].score)} / ${AR(l.qs.length)}</b></div>`).join(''):'<p class="muted" style="margin:0">لم يجب أحد بعد.</p>'}</div>`}
+    if(l.sample)h+='<p class="sample">درس للتجربة، يختفي أول ما الخادم يضيف درس للمرحلة.</p>';
+  }
+  if(staff){const pres=roster.filter(x=>att[x.id]).length;h+=`<h3 style="margin-top:20px">حضور الفصل – ${esc(greg(lastMeeting()))}</h3><div class="card"><p class="muted" style="margin-top:0">حاضر: ${AR(pres)} من ${AR(roster.length)}</p>${roster.length?roster.map(x=>`<div class="att"><label style="display:flex;gap:10px;align-items:center;flex:1;font-weight:400"><input type="checkbox" data-k="${esc(x.id)}" ${att[x.id]?'checked':''}><span>${esc(x.n)}</span></label><button type="button" class="btn ghost sm" data-rmk="${esc(x.id)}" aria-label="شيل ${esc(x.n)} من الفصل">شيل</button></div>`).join(''):'<p class="muted">ضيف أسماء أولاد الفصل علشان تسجّل حضورهم.</p>'}<div class="row" style="margin-top:10px"><input id="kidName" placeholder="اسم الطفل" style="flex:1 1 180px"><button type="button" class="btn sm" id="kidAdd">إضافة للفصل</button></div></div>`}
+  const older=list.filter(x=>x!==l&&!x.sample);if(older.length)h+=`<h3 style="margin-top:20px">دروس سابقة</h3><div class="list">${older.map(x=>`<button class="tile" data-l="${x.id}"><b>${esc(x.title)}</b><span class="muted">${esc(greg(parseIso(x.date)))}</span></button>`).join('')}</div>`;
+  P.innerHTML=h;
+  if(mine)markQuiz(l,mine.ans);
+  $('quiz')?.addEventListener('submit',e=>{e.preventDefault();const ans=l.qs.map((q,qi)=>{const c=P.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1});if(ans.includes(-1)){$('qErr').textContent='جاوب على كل الأسئلة الأول.';return}
+    const score=ans.filter((a,i)=>a===l.qs[i].a).length;if(!l.sample){const rec={lesson:l.id,stage:l.stage,by:ME.h,name:ME.name,ans,score,total:l.qs.length,date:iso(new Date())};C.answers[l.id+'_'+ME.h]=rec;F.setDoc(D('answers',l.id+'_'+ME.h),rec).catch(saveFail)}
+    toast('نتيجتك '+AR(score)+' من '+AR(l.qs.length));if(l.sample){markQuiz(l,ans);P.querySelectorAll('#quiz input').forEach(x=>x.disabled=true);e.target.querySelector('button[type=submit]').outerHTML=`<div class="score">نتيجتك: ${AR(score)} من ${AR(l.qs.length)}</div>`;$('qErr')?.remove()}else openStage(k,l.id)});
+  P.querySelectorAll('.att input').forEach(x=>x.addEventListener('change',()=>{att[x.dataset.k]=x.checked;sset('catt.'+k+'.'+today,att);const t=P.querySelector('.card .muted');if(t)t.textContent='حاضر: '+AR(roster.filter(r=>att[r.id]).length)+' من '+AR(roster.length)}));
+  $('kidAdd')?.addEventListener('click',()=>{const n=$('kidName').value.trim();if(n.length<2){toast('اكتب اسم الطفل');return}sset('class.'+k,[...roster,{id:uid(),n}]);openStage(k,lid)});
+  P.querySelectorAll('[data-rmk]').forEach(b=>b.addEventListener('click',async()=>{const x=roster.find(r=>r.id===b.dataset.rmk);if(!await ask('شيل '+x.n+' من الفصل؟'))return;sset('class.'+k,roster.filter(r=>r.id!==x.id));openStage(k,lid)}));
+  P.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>openStage(k,b.dataset.l)));
+  $('addL')?.addEventListener('click',()=>editLesson(k,null));
+  $('editL')?.addEventListener('click',()=>editLesson(k,l));
+  $('delL')?.addEventListener('click',async()=>{if(!await ask('حذف درس «'+l.title+'»؟'))return;delete C.lessons[l.id];F.deleteDoc(D('lessons',l.id)).catch(saveFail);toast('تم حذف الدرس');openStage(k)});
+  setBack(showStages,st.n);window.scrollTo(0,0);
+}
+function markQuiz(l,ans){document.querySelectorAll('#quiz .opts label').forEach(lb=>{const qi=+lb.dataset.q,oi=+lb.dataset.o;if(oi===l.qs[qi].a)lb.classList.add('ok');else if(ans[qi]===oi)lb.classList.add('no')})}
+function editLesson(k,l){
+  const P=$('stagePage');const st=STAGES.find(s=>s.k===k);
+  const qs=l?JSON.parse(JSON.stringify(l.qs)):[{q:'',o:['','',''],a:0}];
+  const memo=l?.memo||[0,0,0];
+  const draw=()=>{P.innerHTML=`<h2>${l?'تعديل الدرس':'درس جديد'}</h2><form class="ed" id="lf" novalidate>
+    <label>المرحلة<select id="lfStage" ${isAdmin()?'':'disabled'}>${STAGES.map(s=>`<option value="${s.k}" ${s.k===(l?.stage||k)?'selected':''}>${s.n}</option>`).join('')}</select></label>
+    <label>عنوان الدرس<input id="lfTitle" value="${esc(l?.title||'')}" placeholder="مثال: ميلاد يسوع في بيت لحم"></label>
+    <label>نص الدرس<textarea id="lfBody" rows="7" placeholder="اكتب الدرس كما ستشرحه">${esc(l?.body||'')}</textarea></label>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">آية الحفظ</legend><div class="row"><select id="lfB" style="flex:2 1 160px"><option value="0">بدون</option>${BOOKS.map(b=>`<option value="${b.n}" ${b.n===memo[0]?'selected':''}>${esc(b.name)}</option>`).join('')}</select><input id="lfC" type="number" min="1" placeholder="إصحاح" value="${memo[1]||''}" style="flex:1 1 80px"><input id="lfV" type="number" min="1" placeholder="آية" value="${memo[2]||''}" style="flex:1 1 80px"></div></fieldset>
+    <h3 style="margin:6px 0 0">الأسئلة</h3><p class="muted" style="margin:0">اكتب السؤال والاختيارات، واختار الإجابة الصحيحة بالدائرة.</p>
+    <div id="qeds" class="list">${qs.map((q,qi)=>`<div class="qed"><div class="row" style="justify-content:space-between"><b>السؤال ${AR(qi+1)}</b>${qs.length>1?`<button type="button" class="btn ghost sm" data-delq="${qi}">حذف السؤال</button>`:''}</div><input data-q="${qi}" value="${esc(q.q)}" placeholder="نص السؤال" aria-label="نص السؤال ${qi+1}">${q.o.map((o,oi)=>`<div class="opt"><input type="radio" name="ca${qi}" value="${oi}" ${q.a===oi?'checked':''} aria-label="الإجابة الصحيحة"><input data-q="${qi}" data-o="${oi}" value="${esc(o)}" placeholder="اختيار ${AR(oi+1)}"></div>`).join('')}${q.o.length<4?`<button type="button" class="btn ghost sm" data-addo="${qi}">+ اختيار</button>`:''}</div>`).join('')}</div>
+    ${qs.length<10?'<button type="button" class="btn ghost" id="addQ">+ إضافة سؤال</button>':''}
+    <p class="err" id="lfErr"></p>
+    <div class="row"><button class="btn" type="submit">${l?'حفظ التعديل':'نشر الدرس'}</button><button class="btn ghost" type="button" id="lfCancel">إلغاء</button></div></form>`;
+    const sync=()=>{P.querySelectorAll('input[data-q]').forEach(i=>{const qi=+i.dataset.q;if(i.dataset.o!=null)qs[qi].o[+i.dataset.o]=i.value;else qs[qi].q=i.value});qs.forEach((q,qi)=>{const c=P.querySelector(`input[name=ca${qi}]:checked`);q.a=c?+c.value:0})};
+    const keep=()=>({t:$('lfTitle').value,b:$('lfBody').value,s:$('lfStage').value,mb:$('lfB').value,mc:$('lfC').value,mv:$('lfV').value});
+    const restore=v=>{$('lfTitle').value=v.t;$('lfBody').value=v.b;$('lfStage').value=v.s;$('lfB').value=v.mb;$('lfC').value=v.mc;$('lfV').value=v.mv};
+    $('addQ')?.addEventListener('click',()=>{sync();const v=keep();qs.push({q:'',o:['','',''],a:0});draw();restore(v)});
+    P.querySelectorAll('[data-delq]').forEach(b=>b.addEventListener('click',()=>{sync();const v=keep();qs.splice(+b.dataset.delq,1);draw();restore(v)}));
+    P.querySelectorAll('[data-addo]').forEach(b=>b.addEventListener('click',()=>{sync();const v=keep();qs[+b.dataset.addo].o.push('');draw();restore(v)}));
+    $('lfCancel').addEventListener('click',()=>openStage(k,l?.id));
+    $('lf').addEventListener('submit',async e=>{e.preventDefault();sync();const err=t=>{$('lfErr').textContent=t};
+      const title=$('lfTitle').value.trim(),body=$('lfBody').value.trim(),stage=$('lfStage').value;
+      if(title.length<3)return err('اكتب عنوان الدرس.');if(body.length<10)return err('اكتب نص الدرس.');
+      let mm=null;const mb=+$('lfB').value;if(mb){const mc=+$('lfC').value,mv=+$('lfV').value;const bk=await book(mb);if(!bk[mc-1]||!bk[mc-1][mv-1])return err('آية الحفظ غير موجودة، راجع الإصحاح ورقم الآية.');mm=[mb,mc,mv]}
+      const clean=qs.map(q=>({q:q.q.trim(),o:q.o.map(o=>o.trim()),a:q.a})).filter(q=>q.q||q.o.some(Boolean));
+      for(const [i,q] of clean.entries()){if(!q.q)return err('اكتب نص السؤال '+AR(i+1)+'.');const filled=q.o.filter(Boolean);if(filled.length<2)return err('السؤال '+AR(i+1)+' محتاج اختيارين على الأقل.');if(!q.o[q.a])return err('الإجابة الصحيحة في السؤال '+AR(i+1)+' فاضية.');const ai=q.a;q.a=q.o.slice(0,ai).filter(Boolean).length;q.o=filled}
+      const rec={id:l?.id||uid(),stage,title,body,memo:mm,qs:clean,date:l?.date||iso(new Date()),by:l?.by||ME.h,byName:l?.byName||ME.name};const {id:_lid,...body2}=rec;
+      if(l&&JSON.stringify(l.qs)!==JSON.stringify(clean)){for(const [aid,a] of Object.entries(C.answers))if(a.lesson===rec.id){delete C.answers[aid];F.deleteDoc(D('answers',aid)).catch(()=>{})}}
+      C.lessons[rec.id]={...JSON.parse(JSON.stringify(body2)),_id:rec.id};F.setDoc(D('lessons',rec.id),JSON.parse(JSON.stringify(body2))).catch(saveFail);toast(l?'تم حفظ التعديل':'تم نشر الدرس للمخدومين');openStage(stage,rec.id)});
+  };
+  draw();setBack(()=>openStage(k,l?.id),l?'تعديل الدرس':'درس جديد – '+st.n);window.scrollTo(0,0);
+}
+
+/* ---------- family ---------- */
+const GROUPS=[{n:'العزاب',l:'أ. مايكل موريس'},{n:'عائلات',l:'جينا وأوليفيا'},{n:'عائلات',l:'انجي ومهران'},{n:'عائلات',l:'ماريا وسامح'}];
+let vGrp='';
+const DEF_WEEKLY='«تعظّم نفسي الرب، وتبتهج روحي بالله مخلّصي». في أيام كيهك المباركة ندعوكم لحضور سهرات التسبحة مع أولادكم، ولنستعد معاً لعيد الميلاد المجيد بالصلاة والتناول.';
+function renderNews(){
+  const adm=isAdmin();document.querySelectorAll('#v-family .adm').forEach(e=>e.classList.toggle('hide',!adm));
+  const w=sget('weekly',null);$('weekly').textContent=w?w.t:DEF_WEEKLY;$('weeklyNote').textContent=w?('نُشرت يوم '+greg(parseIso(w.d))):'نص للتجربة؛ الأمين العام ينشر الرسالة كل أسبوع.';
+  const {all}=evList();
+  $('newsEvents').innerHTML=all.map(e=>evHtml(e).replace('</div></div>',`</div>${adm&&!e.fixed?`<div class="row"><button class="btn ghost sm" data-eve="${esc(e.id)}">تعديل</button><button class="btn ghost sm" data-evd="${esc(e.id)}">حذف</button></div>`:''}</div>`)).join('');
+  $('newsEvents').querySelectorAll('[data-evd]').forEach(b=>b.addEventListener('click',async()=>{const e=(events()||[]).find(x=>x.id===b.dataset.evd);if(!await ask('حذف موعد «'+e.t+'»؟'))return;sset('events',(events()||[]).filter(x=>x.id!==e.id));toast('تم حذف الموعد');renderNews()}));
+  $('newsEvents').querySelectorAll('[data-eve]').forEach(b=>b.addEventListener('click',()=>{const e=(events()||[]).find(x=>x.id===b.dataset.eve);evEditing=e.id;$('evDate').value=e.date;$('evTitle').value=e.t;$('evSub').value=e.s||'';$('evAdd').textContent='حفظ التعديل';$('evForm').classList.remove('hide');$('evTitle').focus()}));
+  const nts=sget('notes',[]);
+  $('notesList').innerHTML=nts.length?nts.map(n=>`<div class="nt"><div class="tx">${esc(n.t)}<div class="muted" style="font-size:13px">${esc(greg(parseIso(n.d)))}</div></div>${adm?`<div class="row"><button class="btn ghost sm" data-nte="${esc(n.id)}">تعديل</button><button class="btn ghost sm" data-ntd="${esc(n.id)}">حذف</button></div>`:''}</div>`).join(''):'<p class="muted" style="margin:0">مفيش ترتيبات للأسبوع ده لسه.</p>';
+  $('notesList').querySelectorAll('[data-ntd]').forEach(b=>b.addEventListener('click',async()=>{if(!await ask('حذف الترتيب ده؟'))return;sset('notes',sget('notes',[]).filter(x=>x.id!==b.dataset.ntd));renderNews()}));
+  $('notesList').querySelectorAll('[data-nte]').forEach(b=>b.addEventListener('click',()=>{const n=sget('notes',[]).find(x=>x.id===b.dataset.nte);ntEditing=n.id;$('ntText').value=n.t;$('ntSave').textContent='حفظ التعديل';$('ntForm').classList.remove('hide');$('ntText').focus()}));
+}
+let evEditing=null,ntEditing=null;
+const closeEv=()=>{evEditing=null;$('evForm').classList.add('hide');$('evDate').value='';$('evTitle').value='';$('evSub').value='';$('evAdd').textContent='إضافة الموعد'};
+const closeNt=()=>{ntEditing=null;$('ntForm').classList.add('hide');$('ntText').value='';$('ntSave').textContent='إضافة'};
+$('wEditBtn').addEventListener('click',()=>{const w=sget('weekly',null);$('admWeekly').value=w?w.t:'';$('wEdit').classList.remove('hide');$('admWeekly').focus()});
+$('wCancel').addEventListener('click',()=>$('wEdit').classList.add('hide'));
+$('evNew').addEventListener('click',()=>{closeEv();$('evForm').classList.remove('hide');$('evDate').focus()});
+$('evCancel').addEventListener('click',closeEv);
+$('ntNew').addEventListener('click',()=>{closeNt();$('ntForm').classList.remove('hide');$('ntText').focus()});
+$('ntCancel').addEventListener('click',closeNt);
+$('ntSave').addEventListener('click',()=>{if(!isAdmin())return;const t=$('ntText').value.trim();if(!t){toast('اكتب الترتيب الأول');return}const l=sget('notes',[]);if(ntEditing){const n=l.find(x=>x.id===ntEditing);n.t=t;n.d=iso(new Date())}else l.unshift({id:uid(),t,d:iso(new Date())});sset('notes',l);toast(ntEditing?'تم تعديل الترتيب':'اتضاف الترتيب، وبقى ظاهر للكل');closeNt();renderNews()});
+function renderFamily(){
+  renderNews();
+  $('groupsBox').classList.toggle('hide',!isStaff());
+  $('groups').innerHTML=GROUPS.map(g=>`<div class="card grp2"><span class="ic">${esc(g.l.replace(/^أ\. /,'')[0])}</span><div><b>${esc(g.n)} – ${esc(g.l)}</b><div class="muted">أمناء المجموعة</div></div></div>`).join('');
+  const can=isVisit();$('visitBox').classList.toggle('hide',!can);if(!can)return;
+  if(isAdmin()){$('vGroup').classList.remove('hide');if(!vGrp)vGrp=GRP[0].k;$('vGroup').innerHTML=GRP.map(g=>`<option value="${g.k}" ${g.k===vGrp?'selected':''}>${esc(g.n)}</option>`).join('')}
+  else{vGrp=ME.group;$('vGroup').classList.add('hide')}
+  if(!$('vDate').value)$('vDate').value=iso(lastMeeting());
+  renderVisit();
+}
+function groupPeople(g){const u=users();return [...Object.keys(u).filter(p=>u[p].status==='active'&&u[p].group===g&&u[p].role==='member').map(p=>({id:p,n:u[p].name,reg:1})),...sget('groster.'+g,[]).map(x=>({id:x.id,n:x.n,reg:0}))]}
+function renderVisit(){
+  const g=vGrp;$('vTitle').textContent='حضور المجموعة – '+grpName(g);if(!g){$('vList').innerHTML='<p class="err">حسابك مش متحدد له مجموعة، كلّم الأمين العام.</p>';return}
+  const d=$('vDate').value||iso(new Date());const A=sget('gatt.'+g,{});const day=A[d]||{};const ppl=groupPeople(g);const V=sget('gvisit.'+g,{});
+  const dates=Object.keys(A).filter(x=>x<=d).sort().reverse();
+  const stat=id=>{const rec=dates.map(x=>A[x][id]).filter(v=>v!==undefined);const last2=rec.slice(0,2);return {came:rec.filter(v=>v===1).length,tot:rec.length,need:last2.length===2&&last2.every(v=>v===0)}};
+  const pres=ppl.filter(x=>day[x.id]===1).length,abs=ppl.filter(x=>day[x.id]===0).length;
+  $('vSum').textContent=greg(parseIso(d))+' – حضر '+AR(pres)+'، غاب '+AR(abs)+'، لم يُسجّل '+AR(ppl.length-pres-abs);
+  $('vList').innerHTML=ppl.length?ppl.map(x=>{const st=stat(x.id);return `<div class="vrow"><div class="who"><b class="${st.need?'need':''}">${esc(x.n)}</b>${x.reg?'':' <span class="muted" style="font-size:13px">(غير مسجّل)</span>'}<div class="muted" style="font-size:14px">حضر ${AR(st.came)} من ${AR(st.tot)} اجتماع${V[x.id]?' – آخر افتقاد: '+esc(greg(parseIso(V[x.id]))):''}${st.need?' – <span class="need">محتاج افتقاد</span>':''}</div></div><div class="tg row"><button class="in" data-in="${esc(x.id)}" aria-pressed="${day[x.id]===1}">حضر</button><button class="out" data-out="${esc(x.id)}" aria-pressed="${day[x.id]===0}">غاب</button><button class="btn ghost sm" data-vis="${esc(x.id)}">افتقدته</button>${x.reg?'':`<button class="btn ghost sm" data-rm="${esc(x.id)}" aria-label="شيل ${esc(x.n)}">شيل</button>`}</div></div>`}).join(''):'<p class="muted">لسه مفيش حد في المجموعة. ضيف الأسماء من تحت، أو هيظهروا لوحدهم أول ما يسجّلوا.</p>';
+  const setA=(id,v)=>{const A=sget('gatt.'+g,{});A[d]=A[d]||{};if(A[d][id]===v)delete A[d][id];else A[d][id]=v;sset('gatt.'+g,A);renderVisit()};
+  $('vList').querySelectorAll('[data-in]').forEach(b=>b.addEventListener('click',()=>setA(b.dataset.in,1)));
+  $('vList').querySelectorAll('[data-out]').forEach(b=>b.addEventListener('click',()=>setA(b.dataset.out,0)));
+  $('vList').querySelectorAll('[data-vis]').forEach(b=>b.addEventListener('click',()=>{const V=sget('gvisit.'+g,{});V[b.dataset.vis]=iso(new Date());sset('gvisit.'+g,V);toast('اتسجّل الافتقاد النهارده');renderVisit()}));
+  $('vList').querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',async()=>{const r=sget('groster.'+g,[]);const x=r.find(y=>y.id===b.dataset.rm);if(!await ask('شيل '+x.n+' من المجموعة؟'))return;sset('groster.'+g,r.filter(y=>y.id!==x.id));renderVisit()}));
+}
+$('vGroup').addEventListener('change',e=>{vGrp=e.target.value;renderVisit()});
+$('vDate').addEventListener('change',renderVisit);
+$('vAdd').addEventListener('click',()=>{const n=$('vName').value.trim();if(n.length<3){toast('اكتب الاسم');return}const r=sget('groster.'+vGrp,[]);r.push({id:uid(),n});sset('groster.'+vGrp,r);$('vName').value='';renderVisit()});
+function noop(){
+}
+$('prayerForm').addEventListener('submit',e=>{e.preventDefault();const t=$('prayerText').value.trim();if(!t){toast('اكتب طلبك الأول');return}F.addDoc(F.collection(fdb,'prayers'),{t,at:iso(new Date()),by:ME.h,name:ME.name}).catch(saveFail);$('prayerForm').reset();toast('وصل طلبك للأمين العام، الرب يسمع')});
+
+/* ---------- settings & admin ---------- */
+$('notifOn').addEventListener('change',e=>{store.set('notifOn.'+ME.phone,e.target.checked);checkNotif()});
+function renderSettings(){
+  $('meName').textContent=ME.name;$('meRole').textContent=ROLES[ME.role]+(myScope(ME)?' – '+myScope(ME):'');$('mePhone').textContent=ME.phone;$('notifOn').checked=store.get('notifOn.'+ME.phone,true);
+  $('adminBox').classList.toggle('hide',!isAdmin());if(!isAdmin())return;
+  if(!$('admBook').options.length)$('admBook').innerHTML=BOOKS.map(b=>`<option value="${b.n}">${esc(b.name)}</option>`).join('');
+  $('admTime').value=cfg().sendTime;
+  renderAdmin();
+}
+function scopeOpts(role,x){if(role==='ss')return '<option value="">اختار الفصل</option>'+Object.entries(CLASSES).map(([k,v])=>`<option value="${k}" ${x.cls===k?'selected':''}>${v}</option>`).join('');if(role==='admin')return '';return (role==='member'?'<option value="">مجموعة الافتقاد: بدون</option>':'<option value="">اختار المجموعة</option>')+GRP.map(g=>`<option value="${g.k}" ${x.group===g.k?'selected':''}>${esc(g.n)}</option>`).join('')}
+function roleSel(p,x,t){return `<select data-${t}="${esc(p)}" data-kind="role" aria-label="صفة ${esc(x.name)}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${x.role===k?'selected':''}>${v}</option>`).join('')}</select><select data-${t}="${esc(p)}" data-kind="scope" aria-label="الفصل أو المجموعة" class="${x.role==='admin'?'hide':''}">${scopeOpts(x.role,x)}</select>`}
+function applySel(box,p,x,t){const q=k=>box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=${k}]`);x.role=q('role').value;const sc=q('scope').value;if(x.role==='ss'){x.cls=sc;x.group=''}else if(x.role!=='admin'){x.group=sc;x.cls=''}}
+function bindSel(box,t,onChange){box.querySelectorAll(`select[data-${t}]`).forEach(sel=>sel.addEventListener('change',()=>{const p=sel.dataset[t];if(sel.dataset.kind==='role'){const sc=box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=scope]`);sc.innerHTML=scopeOpts(sel.value,{});sc.classList.toggle('hide',sel.value==='admin')}onChange&&onChange(p)}))}
+function renderAdmin(){
+  const u=users();const ks=Object.keys(u);
+  const reqs=ks.filter(p=>u[p].status==='pending');$('reqCard').classList.toggle('hide',!reqs.length);
+  $('admReqs').innerHTML=reqs.map(p=>`<div class="urow"><div class="who"><b>${esc(u[p].name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(p)}</div><div class="muted">${esc(u[p].role==='member'?'حدّد مجموعة الافتقاد بتاعته (داخلي)':scopeTxt(u[p]))} – طلب يوم ${esc(greg(parseIso(u[p].created)))}</div><div style="color:#1f7a4a;font-weight:700">✓ الرقم موجود في قائمة الأسرة</div></div>${roleSel(p,u[p],'r')}<button class="btn sm" data-ok="${esc(p)}">موافقة</button><button class="btn ghost sm" data-no="${esc(p)}">رفض</button></div>`).join('');
+  bindSel($('admReqs'),'r',p=>{const u=users();applySel($('admReqs'),p,u[p],'r');saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||''})});
+  $('admReqs').querySelectorAll('[data-ok]').forEach(b=>b.addEventListener('click',()=>{const u=users();const p=b.dataset.ok;applySel($('admReqs'),p,u[p],'r');if(u[p].role==='ss'&&!u[p].cls){toast('اختار الفصل الأول');return}if(u[p].role==='visit'&&!u[p].group){toast('اختار المجموعة الأول');return}saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||'',status:'active'});toast('تمت الموافقة على '+u[p].name);renderAdmin()}));
+  $('admReqs').querySelectorAll('[data-no]').forEach(b=>b.addEventListener('click',async()=>{const u=users();if(!await ask('رفض طلب '+u[b.dataset.no].name+'؟ هيتمسح الطلب.'))return;removeUser(b.dataset.no);toast('تم رفض الطلب');renderAdmin()}));
+  const rst=Object.values(C.resets);$('rstCard').classList.toggle('hide',!rst.length);
+  $('admRst').innerHTML=rst.map(r=>{const x=u[r.phone];return `<div class="urow"><div class="who"><b>${esc(x?x.name:'رقم غير مسجّل')}</b><div class="muted" dir="ltr" style="text-align:right">${esc(r.phone)}</div><div class="muted">طلب يوم ${esc(greg(parseIso(r.at)))}</div></div>${x?`<button class="btn sm" data-rs="${esc(r._id)}">إلغاء القديم وإنشاء كود</button>`:''}<button class="btn ghost sm" data-rn="${esc(r._id)}">تجاهل</button></div>`}).join('');
+  $('admRst').querySelectorAll('[data-rs]').forEach(b=>b.addEventListener('click',async()=>{const r=C.resets[b.dataset.rs];const x=users()[r.phone];if(!await ask('إلغاء الرقم السري القديم لـ '+x.name+'؟ هيطلعلك كود تبعتهوله.'))return;
+    const h=b.dataset.rs;const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%900000+100000);const li=await loginInfo(h);
+    try{await F.setDoc(D('logins',h),{v:(li.v||1)+1,rc:await sha(h+':'+code)});await F.deleteDoc(D('resets',h));delete C.resets[h];
+      $('cfText').innerHTML='ابعت الكود ده لـ <b>'+esc(x.name)+'</b>:<br><b dir="ltr" style="font-size:30px;letter-spacing:.2em">'+code+'</b><br><span class="muted" style="font-size:15px;font-weight:400">يدخل على "عندي كود من الأمين العام" ويكتب رقمه والكود ويختار رقم سري جديد. الكود مش هيظهر تاني.</span>';
+      $('confirm').classList.remove('hide');$('cfNo').classList.add('hide');$('cfYes').textContent='تمام';$('cfYes').onclick=()=>{$('confirm').classList.add('hide');$('cfNo').classList.remove('hide');$('cfYes').textContent='نعم';$('cfYes').onclick=null};renderAdmin()}catch(e){saveFail(e)}}));
+  $('admRst').querySelectorAll('[data-rn]').forEach(b=>b.addEventListener('click',()=>{delete C.resets[b.dataset.rn];F.deleteDoc(D('resets',b.dataset.rn)).catch(saveFail);renderAdmin()}));
+  const act=ks.filter(p=>u[p].status==='active');
+  $('allowCount').textContent=C.allowN==null?'جاري العد…':'عدد الأرقام في قائمة الأسرة: '+AR(C.allowN);
+  const noG=act.filter(p=>u[p].role==='member'&&!u[p].group).length;
+  $('admCount').textContent='عدد المسجلين: '+AR(act.length)+' – خدام مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ss').length)+' – خدام افتقاد: '+AR(act.filter(p=>u[p].role==='visit').length)+' – مخدومين: '+AR(act.filter(p=>u[p].role==='member').length)+(noG?' – منهم '+AR(noG)+' من غير مجموعة افتقاد (حددها من الخانة اللي جنب اسمه)':'');
+  $('admUsers').innerHTML=act.map(p=>`<div class="urow"><div class="who"><b>${esc(u[p].name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(p)}</div></div>${p===ME.phone?'<span class="muted">الأمين العام</span>':roleSel(p,u[p],'p')+`<button class="btn ghost sm" data-del="${esc(p)}">حذف</button>`}</div>`).join('');
+  bindSel($('admUsers'),'p',p=>{const u=users();applySel($('admUsers'),p,u[p],'p');saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||''});toast((u[p].role==='ss'&&!u[p].cls)?'اختار الفصل من الخانة اللي جنبه':(u[p].role==='visit'&&!u[p].group)?'اختار المجموعة من الخانة اللي جنبه':'تم التعديل')});
+  $('admUsers').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',async()=>{const u=users();if(!await ask('حذف حساب '+u[b.dataset.del].name+'؟'))return;removeUser(b.dataset.del);toast('تم حذف الحساب');renderAdmin()}));
+  const pr=Object.values(C.prayers).map(x=>({...x,id:x._id})).sort((a,b)=>b.at.localeCompare(a.at));$('admPrayers').innerHTML=pr.length?pr.map(p=>`<div class="urow"><div class="who"><b>${esc(p.name||'')}</b> <span class="muted">${esc(greg(parseIso(p.at)))}</span><div>${esc(p.t)}</div></div><button class="btn ghost sm" data-pr="${esc(p.id||'')}">تم</button></div>`).join(''):'<p class="muted" style="margin:0">لا توجد طلبات.</p>';
+  $('admPrayers').querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{delete C.prayers[b.dataset.pr];F.deleteDoc(D('prayers',b.dataset.pr)).catch(saveFail);renderAdmin()}));
+}
+$('aaAdd').addEventListener('click',async()=>{const p=normPhone($('aaCc').value,$('aaPhone').value);if(!p){toast(phoneErr($('aaCc').value));return}const h=await hashOf(p);
+  try{if((await F.getDoc(D('allow',h))).exists()){toast('الرقم ده موجود في القائمة بالفعل');return}await F.setDoc(D('allow',h),{at:iso(new Date())});$('aaPhone').value='';toast('اتضاف الرقم، وصاحبه يقدر يسجّل دلوقتي');refreshAllowCount()}catch(e){saveFail(e)}});
+$('aaFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let list;try{list=JSON.parse(await f.text())}catch(x){toast('الملف ده مش ملف قائمة الأسرة');return}
+  if(!Array.isArray(list)||!list.every(x=>/^[0-9a-f]{64}$/.test(x))){toast('الملف ده مش ملف قائمة الأسرة');return}
+  if(!await ask('إضافة '+AR(list.length)+' رقم من ملف الأسرة للقائمة؟'))return;
+  try{for(let i=0;i<list.length;i+=400){const bt=F.writeBatch(fdb);list.slice(i,i+400).forEach(h=>bt.set(D('allow',h),{at:iso(new Date())}));await bt.commit()}toast('اتضافت أرقام ملف الأسرة');refreshAllowCount()}catch(x){saveFail(x)}e.target.value=''});
+$('admTime').addEventListener('change',e=>{if(!e.target.value)return;sset('cfg',{...cfg(),sendTime:e.target.value});toast('آية اليوم هتوصل الساعة '+fmtTime(e.target.value));checkNotif()});
+$('admSetV').addEventListener('click',async()=>{$('admErr').textContent='';const b=+$('admBook').value,c=+$('admCh').value,v=+$('admV').value;const bk=await book(b);if(!bk[c-1]||!bk[c-1][v-1]){$('admErr').textContent='الإصحاح أو الآية غير موجودة في السفر ده.';return}sset('votd.override',{date:iso(new Date()),ref:[b,c,v]});toast('تم اعتماد آية اليوم')});
+$('admAuto').addEventListener('click',()=>{sset('votd.override',null);toast('آية اليوم رجعت تلقائية')});
+$('admShare').addEventListener('click',async()=>{copy(verseMsg(await votd()))});
+$('admWeeklySave').addEventListener('click',()=>{if(!isAdmin())return;const t=$('admWeekly').value.trim();if(!t){toast('الرسالة فاضية');return}sset('weekly',{t,d:iso(new Date())});$('wEdit').classList.add('hide');toast('اتنشرت الرسالة الأسبوعية للكل');renderNews()});
+$('evAdd').addEventListener('click',()=>{if(!isAdmin())return;const d=$('evDate').value,t=$('evTitle').value.trim();if(!d||!t){toast('اكتب التاريخ وعنوان الموعد');return}if(d<iso(new Date())){toast('التاريخ ده عدّى');return}const e=events()||[];if(evEditing){const x=e.find(y=>y.id===evEditing);Object.assign(x,{date:d,t,s:$('evSub').value.trim()})}else e.push({id:uid(),date:d,t,s:$('evSub').value.trim()});sset('events',e);toast(evEditing?'تم تعديل الموعد':'اتضاف الموعد، وبقى ظاهر للكل');closeEv();renderNews()});
+
+/* ---------- boot ---------- */
+let booted=false;
+async function boot(){
+  if(!ME||ME.status!=='active'){booted=false;$('auth').classList.remove('hide');$('app').classList.add('hide');applyAuthLang();
+    if(ME){$('wName').textContent=ME.name;$('wRole').textContent=tr(ROLES[ME.role]);authShow('waitBox')}
+    else if(auth.currentUser&&!authBusy){F.signOut(auth)}
+    else if(!$('waitBox').classList.contains('hide')||AUTH_FORMS.every(f=>$(f).classList.contains('hide')))authShow('fLogin');
+    $('authLoading')?.remove();return}
+  $('auth').classList.add('hide');$('app').classList.remove('hide');authShow('fLogin');
+  if(!BOOKS.length){try{BOOKS=await getJ('books.json')}catch(e){toast('تعذر تحميل البيانات، أعد فتح التطبيق');return}$('sBook').innerHTML='<option value="0">كل الأسفار</option>'+BOOKS.map(b=>`<option value="${b.n}">${esc(b.name)}</option>`).join('')}
+  applyLook();if(!booted){booted=true;route()}
+}
+function softRefresh(){if(!booted||!ME)return;const v=(location.hash||'#home').slice(1);
+  if(v==='home'||v==='')renderHome();
+  else if(v==='family'&&$('wEdit').classList.contains('hide')&&$('evForm').classList.contains('hide')&&$('ntForm').classList.contains('hide'))renderFamily();
+  else if(v==='settings'&&isAdmin())renderAdmin();
+  else if(v==='school'&&!$('stageList').classList.contains('hide'))showStages();}
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
