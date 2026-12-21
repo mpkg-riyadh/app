@@ -430,8 +430,12 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
     <section id="adminBox" class="adm hide" style="margin-top:28px">
       <h2 style="font-size:24px">لوحة الأمين العام</h2>
       <div class="card" id="reqCard"><h3>طلبات التسجيل</h3><div id="admReqs"></div></div>
+      <div class="card" id="trkCard"><h3>متابعة التسجيل</h3><p class="muted" style="margin-top:0" id="trkSum"></p>
+        <div class="seg" id="trkSeg" role="group" aria-label="عرض"><button type="button" data-t="not" aria-pressed="true">لسه ماسجّلش</button><button type="button" data-t="wait" aria-pressed="false">مستني موافقة</button><button type="button" data-t="reg" aria-pressed="false">مسجّل</button></div>
+        <input id="trkQ" type="search" placeholder="بحث بالاسم" aria-label="بحث بالاسم" style="margin-bottom:10px"><div id="trkList"></div></div>
       <div class="card"><h3>قائمة أرقام الأسرة</h3><p class="muted" style="margin-top:0" id="allowCount"></p><p class="muted">التسجيل مقفول على أرقام ملف الأسرة. لو عضو جديد أو رقمه اتغير، ضيف رقمه هنا الأول:</p>
         <div class="phone"><select id="aaCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="aaPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" aria-label="رقم العضو الجديد"></div>
+        <input id="aaName" placeholder="اسم صاحب الرقم" aria-label="اسم صاحب الرقم" style="margin-top:8px">
         <button class="btn" id="aaAdd" style="margin-top:8px">إضافة الرقم لقائمة الأسرة</button>
         <label style="margin-top:14px;font-weight:400">استيراد ملف أرقام الأسرة المشفّر (مرة واحدة)<input type="file" id="aaFile" accept=".json,application/json"></label></div>
       <div class="card" id="rstCard"><h3>طلبات إلغاء الرقم السري</h3><div id="admRst"></div></div>
@@ -645,9 +649,9 @@ const failMsg=e=>{const c=e&&e.code||'';if(/network|unavailable/.test(c))return 
 const saveFail=e=>toast(failMsg(e));
 
 /* نسخة محلية من بيانات السيرفر، بتتحدث لوحدها */
-const C={me:null,users:{},pub:{},lessons:{},answers:{},classes:{},groups:{},prayers:{},resets:{},allowN:null};
+const C={me:null,allow:{},users:{},pub:{},lessons:{},answers:{},classes:{},groups:{},prayers:{},resets:{},allowN:null};
 let unsubs=[];
-function stopListeners(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];for(const k of ['users','pub','lessons','answers','classes','groups','prayers','resets'])C[k]={};C.allowN=null}
+function stopListeners(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];for(const k of ['allow','users','pub','lessons','answers','classes','groups','prayers','resets'])C[k]={};C.allowN=null}
 let refreshT=null;
 function dataChanged(){clearTimeout(refreshT);refreshT=setTimeout(()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest('#app')){a.addEventListener('blur',dataChanged,{once:true});return}softRefresh()},250)}
 function listenCol(q,key,map=x=>x){unsubs.push(F.onSnapshot(q,s=>{const o={};s.forEach(d=>{o[d.id]=map({...d.data(),_id:d.id})});C[key]=o;dataChanged()},()=>{}))}
@@ -657,7 +661,7 @@ function startListeners(){
   for(const id of ['weekly','events','notes','cfg','votd'])listenDoc(D('pub',id),v=>{C.pub[id]=v});
   listenCol(F.collection(fdb,'lessons'),'lessons');
   if(r==='admin'){listenCol(F.collection(fdb,'answers'),'answers');listenCol(F.collection(fdb,'users'),'users');listenCol(F.collection(fdb,'prayers'),'prayers');listenCol(F.collection(fdb,'resets'),'resets');
-    for(const k of Object.keys(CLASSES))listenDoc(D('classes',k),v=>{C.classes[k]=v||{}});for(const g of GRP)listenDoc(D('groups',g.k),v=>{C.groups[g.k]=v||{}});refreshAllowCount()}
+    for(const k of Object.keys(CLASSES))listenDoc(D('classes',k),v=>{C.classes[k]=v||{}});for(const g of GRP)listenDoc(D('groups',g.k),v=>{C.groups[g.k]=v||{}});listenCol(F.collection(fdb,'allow'),'allow',x=>{C.allowN=null;return x})}
   else{
     if(r==='ss'&&ME.cls){listenCol(F.query(F.collection(fdb,'answers'),F.where('stage','==',ME.cls)),'answers');listenDoc(D('classes',ME.cls),v=>{C.classes[ME.cls]=v||{}})}
     else listenCol(F.query(F.collection(fdb,'answers'),F.where('by','==',ME.h)),'answers');
@@ -1185,6 +1189,22 @@ function scopeOpts(role,x){if(role==='ss')return '<option value="">اختار ا
 function roleSel(p,x,t){return `<select data-${t}="${esc(p)}" data-kind="role" aria-label="صفة ${esc(x.name)}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${x.role===k?'selected':''}>${v}</option>`).join('')}</select><select data-${t}="${esc(p)}" data-kind="scope" aria-label="الفصل أو المجموعة" class="${x.role==='admin'?'hide':''}">${scopeOpts(x.role,x)}</select>`}
 function applySel(box,p,x,t){const q=k=>box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=${k}]`);x.role=q('role').value;const sc=q('scope').value;if(x.role==='ss'){x.cls=sc;x.group=''}else if(x.role!=='admin'){x.group=sc;x.cls=''}}
 function bindSel(box,t,onChange){box.querySelectorAll(`select[data-${t}]`).forEach(sel=>sel.addEventListener('change',()=>{const p=sel.dataset[t];if(sel.dataset.kind==='role'){const sc=box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=scope]`);sc.innerHTML=scopeOpts(sel.value,{});sc.classList.toggle('hide',sel.value==='admin')}onChange&&onChange(p)}))}
+let trkView='not';
+function trackPeople(){
+  const byH={};for(const x of Object.values(C.users))byH[x._id]=x;if(ME)byH[ME.h]=ME;
+  const P={};for(const a of Object.values(C.allow)){const k=a.k||a._id;const p=P[k]||(P[k]={n:a.n||'',f:a.f||'',hs:[],st:'not',u:null});p.hs.push(a._id);if(!p.n&&a.n)p.n=a.n;
+    const u=byH[a._id];if(u){const st=u.status==='active'?'reg':'wait';if(st==='reg'||p.st==='not'){p.st=st;p.u=u}}}
+  return Object.values(P)}
+function renderTrack(){
+  const ps=trackPeople();const n={not:0,wait:0,reg:0};ps.forEach(p=>n[p.st]++);
+  $('trkSum').textContent='من '+AR(ps.length)+' شخص في قائمة الأسرة: مسجّل '+AR(n.reg)+' – مستني موافقة '+AR(n.wait)+' – لسه ماسجّلش '+AR(n.not);
+  $('trkSeg').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t===trkView);b.textContent=b.textContent.replace(/ \(.*\)$/,'')+' ('+AR(n[b.dataset.t])+')'});
+  const q=($('trkQ').value||'').trim();
+  const list=ps.filter(p=>p.st===trkView&&(!q||(p.n+' '+p.f+' '+(p.u?.name||'')).includes(q))).sort((a,b)=>(a.n||'ي').localeCompare(b.n||'ي','ar'));
+  const RL={member:'مخدوم',ss:'خادم مدارس الأحد',visit:'خادم افتقاد',admin:'الأمين العام'};
+  $('trkList').innerHTML=list.length?list.map(p=>`<div class="urow"><div class="who"><b>${esc(p.n||p.u?.name||'رقم مضاف بدون اسم')}</b>${p.f?`<div class="muted">${esc(p.f)}</div>`:''}${p.u&&p.u.name!==p.n?`<div class="muted">سجّل باسم: ${esc(p.u.name)}</div>`:''}${p.u?`<div class="muted">${esc(RL[p.u.role]||'')}</div>`:''}</div></div>`).join(''):'<p class="muted">مفيش أسماء هنا.</p>'}
+$('trkSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{trkView=b.dataset.t;renderTrack()}));
+$('trkQ').addEventListener('input',()=>renderTrack());
 function renderAdmin(){
   const u=users();const ks=Object.keys(u);
   const reqs=ks.filter(p=>u[p].status==='pending');$('reqCard').classList.toggle('hide',!reqs.length);
@@ -1201,7 +1221,7 @@ function renderAdmin(){
       $('confirm').classList.remove('hide');$('cfNo').classList.add('hide');$('cfYes').textContent='تمام';$('cfYes').onclick=()=>{$('confirm').classList.add('hide');$('cfNo').classList.remove('hide');$('cfYes').textContent='نعم';$('cfYes').onclick=null};renderAdmin()}catch(e){saveFail(e)}}));
   $('admRst').querySelectorAll('[data-rn]').forEach(b=>b.addEventListener('click',()=>{delete C.resets[b.dataset.rn];F.deleteDoc(D('resets',b.dataset.rn)).catch(saveFail);renderAdmin()}));
   const act=ks.filter(p=>u[p].status==='active');
-  $('allowCount').textContent=C.allowN==null?'جاري العد…':'عدد الأرقام في قائمة الأسرة: '+AR(C.allowN);
+  $('allowCount').textContent='عدد الأرقام في قائمة الأسرة: '+AR(Object.keys(C.allow).length);renderTrack();
   const noG=act.filter(p=>u[p].role==='member'&&!u[p].group).length;
   $('admCount').textContent='عدد المسجلين: '+AR(act.length)+' – خدام مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ss').length)+' – خدام افتقاد: '+AR(act.filter(p=>u[p].role==='visit').length)+' – مخدومين: '+AR(act.filter(p=>u[p].role==='member').length)+(noG?' – منهم '+AR(noG)+' من غير مجموعة افتقاد (حددها من الخانة اللي جنب اسمه)':'');
   $('admUsers').innerHTML=act.map(p=>`<div class="urow"><div class="who"><b>${esc(u[p].name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(p)}</div></div>${p===ME.phone?'<span class="muted">الأمين العام</span>':roleSel(p,u[p],'p')+`<button class="btn ghost sm" data-del="${esc(p)}">حذف</button>`}</div>`).join('');
@@ -1211,11 +1231,12 @@ function renderAdmin(){
   $('admPrayers').querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{delete C.prayers[b.dataset.pr];F.deleteDoc(D('prayers',b.dataset.pr)).catch(saveFail);renderAdmin()}));
 }
 $('aaAdd').addEventListener('click',async()=>{const p=normPhone($('aaCc').value,$('aaPhone').value);if(!p){toast(phoneErr($('aaCc').value));return}const h=await hashOf(p);
-  try{if((await F.getDoc(D('allow',h))).exists()){toast('الرقم ده موجود في القائمة بالفعل');return}await F.setDoc(D('allow',h),{at:iso(new Date())});$('aaPhone').value='';toast('اتضاف الرقم، وصاحبه يقدر يسجّل دلوقتي');refreshAllowCount()}catch(e){saveFail(e)}});
+  try{if((await F.getDoc(D('allow',h))).exists()){toast('الرقم ده موجود في القائمة بالفعل');return}const nm=$('aaName').value.trim().slice(0,60);await F.setDoc(D('allow',h),nm?{at:iso(new Date()),n:nm}:{at:iso(new Date())});$('aaPhone').value='';$('aaName').value='';toast('اتضاف الرقم، وصاحبه يقدر يسجّل دلوقتي')}catch(e){saveFail(e)}});
 $('aaFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let list;try{list=JSON.parse(await f.text())}catch(x){toast('الملف ده مش ملف قائمة الأسرة');return}
-  if(!Array.isArray(list)||!list.every(x=>/^[0-9a-f]{64}$/.test(x))){toast('الملف ده مش ملف قائمة الأسرة');return}
+  list=Array.isArray(list)?list.map(x=>typeof x==='string'?{h:x}:x):null;
+  if(!list||!list.every(x=>x&&/^[0-9a-f]{64}$/.test(x.h||''))){toast('الملف ده مش ملف قائمة الأسرة');return}
   if(!await ask('إضافة '+AR(list.length)+' رقم من ملف الأسرة للقائمة؟'))return;
-  try{for(let i=0;i<list.length;i+=400){const bt=F.writeBatch(fdb);list.slice(i,i+400).forEach(h=>bt.set(D('allow',h),{at:iso(new Date())}));await bt.commit()}toast('اتضافت أرقام ملف الأسرة');refreshAllowCount()}catch(x){saveFail(x)}e.target.value=''});
+  try{for(let i=0;i<list.length;i+=400){const bt=F.writeBatch(fdb);list.slice(i,i+400).forEach(x=>{const d={at:iso(new Date())};if(x.n)d.n=String(x.n).slice(0,60);if(x.f)d.f=String(x.f).slice(0,80);if(x.k)d.k=String(x.k).slice(0,20);bt.set(D('allow',x.h),d)});await bt.commit()}toast('اتحدّثت قائمة الأسرة')}catch(x){saveFail(x)}e.target.value=''});
 $('admTime').addEventListener('change',e=>{if(!e.target.value)return;sset('cfg',{...cfg(),sendTime:e.target.value});toast('آية اليوم هتوصل الساعة '+fmtTime(e.target.value));checkNotif()});
 $('admSetV').addEventListener('click',async()=>{$('admErr').textContent='';const b=+$('admBook').value,c=+$('admCh').value,v=+$('admV').value;const bk=await book(b);if(!bk[c-1]||!bk[c-1][v-1]){$('admErr').textContent='الإصحاح أو الآية غير موجودة في السفر ده.';return}sset('votd.override',{date:iso(new Date()),ref:[b,c,v]});toast('تم اعتماد آية اليوم')});
 $('admAuto').addEventListener('click',()=>{sset('votd.override',null);toast('آية اليوم رجعت تلقائية')});
