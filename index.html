@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MBKG Riyadh"><title>MBKG Riyadh – مجموعة مارمينا والبابا كيرلس بالرياض</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MPKG Riyadh"><title>MPKG Riyadh – مجموعة مارمينا والبابا كيرلس بالرياض</title>
 <meta name="claude:search" content="تطبيق كنسي عربي لأسرة خدمة: الكتاب المقدس بالعربية والإنجليزية مع فهرس وبحث، وقراءات اليوم والسنكسار حسب التقويم القبطي، والأجبية والتسبحة، ومدارس الأحد بدروس يضيفها الخدام وأسئلة للمخدومين، وآية يومية بالعربية والإنجليزية، مع تسجيل بالاسم والموبايل وكود تأكيد وصلاحيات للأمين العام. واجهة موبايل بألوان خمرية وذهبية وصورة القديس مارمينا والبابا كيرلس.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
@@ -80,7 +80,7 @@ label{font-weight:700;display:grid;gap:6px}
 <section id="auth">
   <div class="hero">
     <img src="logo.webp" alt="شعار مجموعة مارمينا والبابا كيرلس بالرياض">
-    <h1>MBKG Riyadh</h1>
+    <h1>MPKG Riyadh</h1>
     <p>مجموعة مارمينا والبابا كيرلس بالرياض</p>
   </div>
   <div class="panel">
@@ -179,7 +179,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
 <div id="app" class="hide">
   <header class="top"><div class="wrap">
     <button id="backBtn" class="hide" aria-label="رجوع"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
-    <h1 id="title">MBKG Riyadh</h1>
+    <h1 id="title">MPKG Riyadh</h1>
     <button id="lookBtn" aria-label="الخط والخلفية">Aa</button>
     <button id="searchBtn" aria-label="بحث في الكتاب المقدس"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button id="settingsBtn" aria-label="حسابي"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
@@ -576,7 +576,7 @@ function occ(l){
 
 /* ---------- لغة شاشات الدخول ---------- */
 const EN={
-'MBKG Riyadh':'MBKG Riyadh','مجموعة مارمينا والبابا كيرلس بالرياض':'St. Mina & Pope Kyrillos Group – Riyadh','أسرة مارمينا والبابا كيرلس':'St. Mina & Pope Kyrillos Family',
+'MPKG Riyadh':'MPKG Riyadh','مجموعة مارمينا والبابا كيرلس بالرياض':'St. Mina & Pope Kyrillos Group – Riyadh','أسرة مارمينا والبابا كيرلس':'St. Mina & Pope Kyrillos Family',
 'تسجيل الدخول':'Sign in','رقم الموبايل':'Mobile number','(السعودية +966، مصر +20)':'(Saudi +966, Egypt +20)','الرقم السري':'PIN','دخول':'Sign in',
 'أول مرة؟ سجّل حساب جديد':'First time? Create an account','نسيت الرقم السري':'Forgot PIN',
 'حساب جديد':'New account','بعد التسجيل، طلبك بيروح للأمين العام، وأول ما يوافق تقدر تدخل.':'After you sign up, your request goes to the General Secretary. You can enter as soon as it is approved.',
@@ -800,7 +800,7 @@ F.onAuthStateChanged(auth,onAuth);
 
 /* ---------- router ---------- */
 const VIEWS=['home','bible','search','readings','prayers','school','family','settings'];
-const TITLES={home:'MBKG Riyadh',bible:'الكتاب المقدس',search:'البحث',readings:'القراءات والسنكسار',prayers:'الصلوات',school:'مدارس الأحد',family:'أخبار الأسرة',settings:'حسابي'};
+const TITLES={home:'MPKG Riyadh',bible:'الكتاب المقدس',search:'البحث',readings:'القراءات والسنكسار',prayers:'الصلوات',school:'مدارس الأحد',family:'أخبار الأسرة',settings:'حسابي'};
 let sub=null;
 function show(v){VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('title').textContent=TITLES[v];sub=null;$('backBtn').classList.add('hide')}
 function route(){
