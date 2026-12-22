@@ -1103,7 +1103,7 @@ const BOOKS_MENU=[
  {k:'syn',i:'📜',n:'السنكسار',d:'سير القديسين لكل يوم'},
  {k:'tsb',i:'🎶',n:'الإبصلمودية السنوية',d:'تسبحة نصف الليل وعشية الأحد'},
  {k:'tsbk',i:'⭐',n:'الإبصلمودية الكيهكية',d:'تسبحة شهر كيهك'},
- {k:'pas',i:'✝️',n:'دلال أسبوع الآلام',d:'',soon:1},
+ {k:'pas',i:'✝️',n:'دلال أسبوع الآلام',d:'البصخة المقدسة من أحد الشعانين حتى عيد القيامة'},
  {k:'sgd',i:'🙇',n:'صلاة السجدة',d:'',soon:1},
  {k:'qsm',i:'🍞',n:'صلوات القسمة',d:'',soon:1}];
 const KH=[{f:'basil',n:'القداس الباسيلي',d:'قداس الكلمة وقداس المؤمنين'},{f:'vespers',n:'رفع بخور عشية',d:'يُصلى عند الغروب'},{f:'matins',n:'رفع بخور باكر',d:'يُصلى صباحاً قبل القداس'}];
@@ -1112,6 +1112,7 @@ function openBook(k){lastBook=k;
   if(k==='kat'){rTab='read';location.hash='#readings';return}
   if(k==='syn'){rTab='syn';location.hash='#readings';return}
   const b=BOOKS_MENU.find(x=>x.k===k);if(b&&b.soon){toast('ده هيتضاف قريباً إن شاء الله');return}
+  if(k==='pas'){openPascha();return}
   pTab=k==='tsbk'?'tsb':k;showPrayers();setBack(()=>{pTab='menu';showPrayers()},k==='tsbk'?'الإبصلمودية الكيهكية':b.n);window.scrollTo(0,0)}
 const kiahk=()=>coptic(new Date()).m===4;
 function showPrayers(){
@@ -1158,6 +1159,35 @@ async function openHour(hid){
   $('prTop').addEventListener('click',()=>window.scrollTo(0,0));
   setBack(()=>openBook('agp'),HOURS_AR[hid]);window.scrollTo(0,0);
 }
+/* ---------- البصخة المقدسة ---------- */
+function easterDate(y){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),day=((d+e+114)%31)+1;const j=new Date(y,m-1,day);j.setDate(j.getDate()+13);return j}
+function paschaToday(){const now=new Date();const E=easterDate(now.getFullYear());const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());const diff=Math.round((E-t)/864e5);if(diff<0||diff>7)return -1;
+  const night=now.getHours()>=17;if(diff===0)return 13;if(diff===7)return night?1:0;const base=[null,12,10,8,6,4,2][diff];return night?(diff===1?13:base+1):base}
+let pasIdx=null;
+async function openPascha(){
+  const P=$('prPage');$('prMenu').classList.add('hide');P.classList.remove('hide');P.innerHTML='<p class="muted">جاري التحميل…</p>';
+  try{pasIdx=pasIdx||await getJ('pas/index.json')}catch(e){P.innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
+  const td=paschaToday();const _n=new Date();let E=easterDate(_n.getFullYear());if(_n-E>864e5)E=easterDate(_n.getFullYear()+1);
+  P.innerHTML=`<h2>دلال أسبوع الآلام</h2><p class="muted" style="margin-top:-6px">البصخة المقدسة – عيد القيامة القادم: ${greg(E)}</p>
+   <div class="books"><button data-o="1"><span class="bi">📋</span><span><b>ترتيب صلاة كل ساعة</b><span class="muted">تسبحة البصخة، الطلبات، والختام</span></span></button></div>
+   <h3 style="margin-top:18px">الأيام</h3><div class="hours" id="pasDays">${pasIdx.map((d,i)=>`<button data-d="${i}" class="${i===td?'now':''}"><b>${esc(d.n)}</b><span class="muted">${i===td?'⭐ النهارده – ':''}${AR(d.h.length)} ${d.h.length>2?'صلوات':'صلاة'}</span></button>`).join('')}</div>`;
+  P.querySelector('[data-o]').addEventListener('click',()=>openPasHour('order'));
+  P.querySelectorAll('#pasDays button').forEach(b=>b.addEventListener('click',()=>openPasDay(+b.dataset.d)));
+  setBack(()=>{pTab='menu';showPrayers()},'دلال أسبوع الآلام');window.scrollTo(0,0)}
+async function openPasDay(i){
+  const P=$('prPage');const d=pasIdx[i];
+  P.innerHTML=`<h2>${esc(d.n)}</h2><div class="books">${d.h.map((h,j)=>`<button data-h="${j}"><span class="bi">${/قداس/.test(h)?'⛪':/لقان/.test(h)?'💧':/ليلة|تسابيح/.test(h)?'🌙':/الرؤيا/.test(h)?'📜':'🕯️'}</span><span><b>${esc(h)}</b></span></button>`).join('')}</div>`;
+  P.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>openPasHour(i,+b.dataset.h)));
+  setBack(openPascha,d.n);window.scrollTo(0,0)}
+async function openPasHour(i,j){
+  const P=$('prPage');P.innerHTML='<p class="muted">جاري التحميل…</p>';
+  let h;try{h=i==='order'?await getJ('pas/order.json'):(await getJ('pas/'+pasIdx[i].k+'.json')).h[j]}catch(e){P.innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
+  let body='',jumps=[];for(const [x,it] of h.i.entries()){const id='ph'+x;if(h.i.length>3)jumps.push([id,it.t.replace(/^(من سفر |من |الإنجيل من |البولس من |المزمور )/,'').slice(0,26)]);body+=await itemHtml(it,id)}
+  P.innerHTML=`<h2>${esc(h.n)}</h2>${h.rb?`<p class="muted">${esc(h.rb)}</p>`:''}${i!=='order'?'<p class="muted" style="margin-top:-6px">تبدأ الساعة بتسبحة البصخة ١٢ مرة، وتُختم بالطلبة – شوف «ترتيب صلاة كل ساعة».</p>':''}${jumps.length>1?`<div class="jump">${jumps.map(([a,t])=>`<button data-j="${a}">${esc(t)}</button>`).join('')}</div>`:''}${body}
+   <p class="muted" style="margin-top:20px;font-size:12px">الترتيب والمزامير والطلبات من كتاب «دلال أسبوع الآلام» (FreeCopticBooks.com)، ونصوص القراءات من ترجمة فاندايك.</p><div class="pager"><button class="btn ghost" id="prTop">أعلى الصفحة</button></div>`;
+  P.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>$(b.dataset.j).scrollIntoView({block:'start'})));
+  $('prTop').addEventListener('click',()=>window.scrollTo(0,0));
+  setBack(i==='order'?openPascha:()=>openPasDay(i),h.n);window.scrollTo(0,0)}
 async function openKh(f){
   const P=$('prPage');$('khList').classList.add('hide');P.classList.remove('hide');P.innerHTML='<p class="muted">جاري التحميل…</p>';
   let d;try{d=await getJ('kh/'+f+'.json')}catch(e){P.innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
