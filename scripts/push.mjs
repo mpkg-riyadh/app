@@ -1,0 +1,81 @@
+// إرسال إشعارات MPKG Riyadh: آية اليوم في ميعاد الأمين العام، وتنبيه الأمين العام بالطلبات الجديدة.
+// بيشتغل من GitHub Actions كل كام دقيقة، ومفتاح الإرسال محفوظ كسرّ في GitHub (FIREBASE_SA) ومش موجود في الكود.
+import { readFileSync } from 'node:fs';
+import { initializeApp, cert } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
+import { getMessaging } from 'firebase-admin/messaging';
+
+const SA = process.env.FIREBASE_SA;
+if (!SA) { console.log('FIREBASE_SA secret is not set yet – nothing to do.'); process.exit(0); }
+initializeApp({ credential: cert(JSON.parse(SA)) });
+const db = getFirestore();
+const fcm = getMessaging();
+const APP = 'https://mpkg-riyadh.github.io/app/';
+const TZ = 'Asia/Riyadh';
+
+const VOTD = [[43,3,16],[19,23,1],[50,4,13],[20,3,5],[40,11,28],[23,41,10],[45,8,28],[19,46,1],[43,14,6],[24,29,11],[58,13,8],[40,6,33],[19,119,105],[62,4,8],[46,13,4],[43,15,5],[19,27,1],[47,12,9],[40,5,8],[50,4,6],[19,37,5],[60,5,7],[23,40,31],[43,11,25],[19,91,1],[51,3,14],[33,6,8],[49,2,8],[40,28,20],[42,1,37],[19,34,8]];
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  .formatToParts(new Date()).map(p => [p.type, p.value]));
+const today = `${parts.year}-${parts.month}-${parts.day}`;
+const nowMin = (+parts.hour) * 60 + (+parts.minute);
+const doy = Math.round((Date.UTC(+parts.year, +parts.month - 1, +parts.day) - Date.UTC(+parts.year, 0, 0)) / 864e5);
+
+const getV = async id => (await db.doc('pub/' + id).get()).data()?.v ?? null;
+const stateRef = db.doc('meta/push');
+const state = (await stateRef.get()).data() || {};
+
+// الأعضاء المفعّلين وأجهزتهم
+const users = {}; (await db.collection('users').get()).forEach(d => users[d.id] = d.data());
+const toks = []; (await db.collection('tokens').get()).forEach(d => { const u = users[d.data().h]; if (u && u.status === 'active') toks.push({ t: d.id, u }); });
+console.log(`today=${today} ${parts.hour}:${parts.minute} riyadh, active devices=${toks.length}`);
+
+async function send(list, data) {
+  let ok = 0;
+  for (let i = 0; i < list.length; i += 500) {
+    const chunk = list.slice(i, i + 500);
+    const r = await fcm.sendEachForMulticast({ tokens: chunk.map(x => x.t), data, webpush: { headers: { Urgency: 'high', TTL: '43200' } } });
+    ok += r.successCount;
+    await Promise.all(r.responses.map((x, j) => {
+      const code = x.error?.code || '';
+      if (/registration-token-not-registered|invalid-registration-token|invalid-argument/.test(code)) return db.doc('tokens/' + chunk[j].t).delete().catch(() => {});
+    }));
+  }
+  return ok;
+}
+
+const patch = {};
+
+// ١) آية اليوم
+const cfg = (await getV('cfg')) || {};
+const [h, m] = String(cfg.sendTime || '07:00').split(':').map(Number);
+if (state.verseDate !== today && nowMin >= h * 60 + m) {
+  const ov = await getV('votd');
+  const [b, c, v] = ov && ov.date === today ? ov.ref : VOTD[doy % VOTD.length];
+  const books = JSON.parse(readFileSync('books.json', 'utf8'));
+  const text = JSON.parse(readFileSync(`b/${b}.json`, 'utf8'))[c - 1][v - 1];
+  const ref = `${books[b - 1].name} ${AR(c)}: ${AR(v)}`;
+  const n = await send(toks, { title: 'آية اليوم 🙏', body: `${text}\n(${ref})`, link: APP + '#home', tag: 'votd' });
+  console.log(`verse sent to ${n}/${toks.length}: ${ref}`);
+  patch.verseDate = today;
+}
+
+// ٢) طلبات جديدة للأمين العام
+const pend = Object.entries(users).filter(([, u]) => u.status === 'pending');
+const resets = (await db.collection('resets').get()).docs;
+const prayers = (await db.collection('prayers').get()).docs;
+const seen = state.seen || { u: [], r: [], p: [] };
+const nu = pend.filter(([id]) => !seen.u.includes(id)), nr = resets.filter(d => !seen.r.includes(d.id)), np = prayers.filter(d => !seen.p.includes(d.id));
+const lines = [];
+if (nu.length) lines.push((nu.length === 1 ? 'طلب تسجيل جديد: ' : `${AR(nu.length)} طلبات تسجيل جديدة: `) + nu.map(([, u]) => u.name).join('، '));
+if (nr.length) lines.push((nr.length === 1 ? 'طلب إلغاء رقم سري' : `${AR(nr.length)} طلبات إلغاء رقم سري`));
+if (np.length) lines.push((np.length === 1 ? 'طلب صلاة جديد' : `${AR(np.length)} طلبات صلاة جديدة`) + ': ' + np.map(d => d.data().name || '').filter(Boolean).join('، '));
+if (lines.length) {
+  const admins = toks.filter(x => x.u.role === 'admin');
+  const n = await send(admins, { title: 'MPKG Riyadh – طلبات جديدة', body: lines.join('\n'), link: APP + '#settings', tag: 'requests' });
+  console.log(`admin alert sent to ${n}/${admins.length}: ${lines.join(' | ')}`);
+}
+patch.seen = { u: pend.map(([id]) => id), r: resets.map(d => d.id), p: prayers.map(d => d.id) };
+patch.lastRun = new Date().toISOString();
+await stateRef.set(patch, { merge: true });
