@@ -42,6 +42,12 @@ label{font-weight:700;display:grid;gap:6px}
 .tile b{display:block;font-size:17px}
 .vn{font-family:Cairo,sans-serif;font-size:.62em;color:var(--wine2);font-weight:800;margin-inline-end:6px;vertical-align:super}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* حركة الشعار: لفة دخول ناعمة، بعدها نبض نور هادي، ولفة تانية لما تلمسه */
+.seal{cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sealIn 1.4s cubic-bezier(.2,.8,.2,1) both,sealGlow 4s ease-in-out 1.4s infinite}
+.seal.spin{animation:sealSpin 1.1s cubic-bezier(.3,.7,.2,1),sealGlow 4s ease-in-out 1.1s infinite}
+@keyframes sealIn{0%{transform:rotate(-360deg) scale(.4);opacity:0}70%{opacity:1}100%{transform:rotate(0) scale(1);opacity:1}}
+@keyframes sealSpin{0%{transform:rotate(0) scale(1)}40%{transform:rotate(200deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes sealGlow{0%,100%{filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}50%{filter:drop-shadow(0 0 18px rgba(255,214,120,.85)) drop-shadow(0 4px 12px rgba(0,0,0,.3))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -79,7 +85,7 @@ label{font-weight:700;display:grid;gap:6px}
 </style>
 <section id="auth">
   <div class="hero">
-    <img src="logo.webp" alt="شعار مجموعة مارمينا والبابا كيرلس بالرياض">
+    <img src="logo.webp" class="seal" alt="شعار مجموعة مارمينا والبابا كيرلس بالرياض">
     <h1>MPKG Riyadh</h1>
     <p>مجموعة مارمينا والبابا كيرلس بالرياض</p>
   </div>
@@ -210,7 +216,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
   <main id="v-home" class="hide">
     <div class="welcome">
       <div class="wrap">
-        <div class="head"><img src="logo.webp" alt="شعار مجموعة مارمينا والبابا كيرلس بالرياض"><div><b id="hello"></b><span style="opacity:.9">مجموعة مارمينا والبابا كيرلس بالرياض</span></div></div>
+        <div class="head"><img src="logo.webp" class="seal" alt="شعار مجموعة مارمينا والبابا كيرلس بالرياض"><div><b id="hello"></b><span style="opacity:.9">مجموعة مارمينا والبابا كيرلس بالرياض</span></div></div>
         <div class="date"><span class="pill" id="copticToday"></span><span id="gregToday" style="opacity:.85"></span></div>
         <div id="pendingBanner" class="banner hide"></div>
         <div id="pushBanner" class="notif hide" style="background:#fff3c4"><span>🔔</span><span style="flex:1" id="pushBTxt">فعّل الإشعارات علشان توصلك آية اليوم على الموبايل</span><button class="btn sm" id="pushBOn" style="min-height:38px">فعّل</button><button id="pushBX" aria-label="إغلاق">×</button></div>
@@ -824,6 +830,7 @@ async function renderPush(){if(!ME)return;const st=await pushState();
   if(st==='on'&&!pushChecked){pushChecked=true;try{const t=await pushToken();if(t)await saveTok(t)}catch(e){}}}
 $('pushBtn').addEventListener('click',async()=>{if((await pushState())==='on'){if(await ask('إيقاف الإشعارات على الموبايل ده؟'))pushOff()}else pushOn()});
 $('pushBOn').addEventListener('click',()=>pushOn());
+document.querySelectorAll('img.seal').forEach(im=>im.addEventListener('click',()=>{im.classList.remove('spin');void im.offsetWidth;im.classList.add('spin')}));
 $('pushBX').addEventListener('click',()=>{store.set('push.bx.'+ME.h,iso(new Date()));$('pushBanner').classList.add('hide')});
 $('delAcc').addEventListener('click',async()=>{if(!await ask('حذف حسابك نهائياً من التطبيق؟ هتحتاج تسجّل من جديد.'))return;
   try{await F.deleteDoc(D('users',ME.h));await F.deleteUser(auth.currentUser);toast('تم حذف الحساب')}catch(x){toast(x.code==='auth/requires-recent-login'?'سجّل خروج وادخل تاني، وبعدها احذف الحساب.':failMsg(x))}});
