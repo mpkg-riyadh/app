@@ -89,10 +89,10 @@ nav.tabs a[aria-current=page] svg{animation:tabPop .45s cubic-bezier(.3,1.6,.5,1
 :root{--glass:light-dark(rgba(107,29,42,.07),rgba(255,255,255,.07));--glassEdge:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.2));--glassLine:light-dark(rgba(107,29,42,.16),rgba(255,255,255,.14));--glassDrop:light-dark(rgba(107,29,42,.18),rgba(0,0,0,.55))}
 .btn{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 48%,rgba(0,0,0,.08) 100%),var(--wine);border:1px solid rgba(255,255,255,.28);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.28),0 6px 14px -4px rgba(107,29,42,.55),0 2px 3px rgba(0,0,0,.18);text-shadow:0 1px 1px rgba(0,0,0,.3)}
-.btn.ghost,.tile,.seg button,.quick a{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+.btn.ghost,.tile,.seg button,.quick a,.hours button,.books button{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
   border:1px solid var(--glassLine);box-shadow:inset 0 1px 0 var(--glassEdge),inset 0 -2px 5px rgba(0,0,0,.06),0 6px 16px -6px var(--glassDrop),0 1px 2px rgba(0,0,0,.08);color:var(--ink);text-shadow:none}
 .seg button[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 50%,rgba(0,0,0,.08)),var(--wine);color:#fff;border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.25),0 5px 12px -4px rgba(107,29,42,.5)}
-.btn:active,.tile:active,.seg button:active,.quick a:active{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 6px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.15)}
+.btn:active,.tile:active,.seg button:active,.quick a:active,.hours button:active,.books button:active{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 6px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.15)}
 .btn:disabled{filter:grayscale(.4) opacity(.6)}
 .quick a{transition:transform .12s ease,box-shadow .12s ease}
 .quick a:hover{transform:translateY(-1px)}
@@ -274,7 +274,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
     <div class="wrap">
       <div class="quick">
         <a href="#readings"><b>قراءات اليوم</b><span class="muted" id="homeReadHint">عشية وباكر والقداس</span></a>
-        <a href="#prayers"><b>الأجبية</b><span class="muted" id="homeHour">صلوات السواعي</span></a>
+        <a href="#prayers" id="homeAgp"><b>الأجبية</b><span class="muted" id="homeHour">صلوات السواعي</span></a>
         <a href="#bible" id="continueRead"><b>الكتاب المقدس</b><span class="muted" id="lastRead">ابدأ القراءة</span></a>
         <a href="#readings" id="homeSyn"><b>سنكسار اليوم</b><span class="muted" id="homeSynHint">سير القديسين</span></a>
         <a href="#school"><b>مدارس الأحد</b><span class="muted" id="homeLesson">درس الأسبوع وأسئلته</span></a>
@@ -378,14 +378,24 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
   .pr h3.pt{font-size:20px;color:var(--wine2);margin:26px 0 8px;border-bottom:2px solid var(--gold);padding-bottom:4px}
   .pr .scripture p{margin:0 0 8px}
   .pr .resp{color:var(--wine2);font-weight:700}
+  .pr .spk{display:inline-block;font-size:13px;font-weight:800;color:var(--gold2,#a77d0f);margin-inline-end:6px}
+  .pr .rbl{color:var(--mute);font-size:calc(var(--fs) - 4px);font-style:italic}
+  .books{display:grid;gap:12px;margin-top:6px}
+  .books button{display:flex;align-items:center;gap:14px;width:100%;text-align:start;min-height:74px;padding:12px 16px;border-radius:18px;color:var(--ink)}
+  .books button .bi{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.05) 55%,rgba(0,0,0,.1)),var(--wine);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 10px -3px rgba(107,29,42,.5)}
+  .books button b{display:block;font-size:18px;color:var(--wine2)}
+  .books button .muted{font-size:14px}
+  .books button.soon{opacity:.55}
+  .books button.soon b::after{content:"  قريباً";font-size:12px;font-weight:700;color:var(--gold2,#a77d0f)}
   .pr .grp{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:4px 14px 14px;margin-top:18px}
   .jump{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
   .jump button{flex:none;min-height:38px;border-radius:99px;border:1px solid var(--line);background:var(--bg);padding:4px 12px;font-size:14px;font-weight:700}
   </style>
   <main id="v-prayers" class="hide"><div class="wrap view">
-    <div class="seg" role="group" aria-label="الصلوات"><button data-p="agp" aria-pressed="true">الأجبية</button><button data-p="tsb" aria-pressed="false" id="tsbTab">التسبحة</button></div>
-    <div id="agpList"><h2>الأجبية</h2><p class="muted" style="margin-top:-8px">صلوات السواعي. الساعة المناسبة للوقت الحالي محددة بإطار ذهبي.</p><div class="hours" id="hours"></div></div>
+    <div id="prMenu"><h2>الكتب الكنسية</h2><p class="muted" style="margin-top:-8px">كل صلوات الكنيسة في مكان واحد</p><div class="books" id="booksList"></div></div>
+    <div id="agpList" class="hide"><h2>الأجبية</h2><p class="muted" style="margin-top:-8px">صلوات السواعي. الساعة المناسبة للوقت الحالي محددة بإطار ذهبي.</p><div class="hours" id="hours"></div></div>
     <div id="tsbList" class="hide"><h2 id="tsbH">التسبحة</h2><p class="muted" style="margin-top:-8px">اختر اليوم</p><div class="hours" id="tsbDays"></div><p class="sample" id="kiahkNote"></p></div>
+    <div id="khList" class="hide"><h2>الخولاجي المقدس</h2><p class="muted" style="margin-top:-8px">القداس الإلهي ورفع البخور</p><div class="hours" id="khItems"></div></div>
     <div id="prPage" class="pr hide"></div>
   </div></main>
 
@@ -907,13 +917,13 @@ F.onAuthStateChanged(auth,onAuth);
 
 /* ---------- router ---------- */
 const VIEWS=['home','bible','search','readings','prayers','school','family','settings'];
-const TITLES={home:'MPKG Riyadh',bible:'الكتاب المقدس',search:'البحث',readings:'القراءات والسنكسار',prayers:'الصلوات',school:'مدارس الأحد',family:'أخبار الأسرة',settings:'حسابي'};
+const TITLES={home:'MPKG Riyadh',bible:'الكتاب المقدس',search:'البحث',readings:'القراءات والسنكسار',prayers:'الكتب الكنسية',school:'مدارس الأحد',family:'أخبار الأسرة',settings:'حسابي'};
 let sub=null;
 function show(v){VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));const vv=$('v-'+v);if(show.last!==v){vv.classList.remove('enter');void vv.offsetWidth;vv.classList.add('enter');show.last=v}document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('title').textContent=TITLES[v];sub=null;$('backBtn').classList.add('hide')}
 function route(){
   if(!ME)return;
   const h=(location.hash||'#home').slice(1);const v=VIEWS.includes(h)?h:'home';show(v);
-  ({bible:showBooks,readings:showReadings,prayers:showPrayers,school:showStages,home:renderHome,family:renderFamily,settings:renderSettings})[v]?.();
+  ({bible:showBooks,readings:showReadings,prayers:()=>{if(nextP){const k=nextP;nextP=null;openBook(k)}else{pTab='menu';showPrayers()}},school:showStages,home:renderHome,family:renderFamily,settings:renderSettings})[v]?.();
   window.scrollTo(0,0);
 }
 function setBack(fn,title){sub=fn;$('backBtn').classList.remove('hide');if(title)$('title').textContent=title}
@@ -1083,29 +1093,52 @@ const HOURS=['prime','terce','sext','none','vespers','compline','midnight'];
 const HOURS_AR={prime:'باكر',terce:'الساعة الثالثة',sext:'الساعة السادسة',none:'الساعة التاسعة',vespers:'الغروب',compline:'النوم',midnight:'نصف الليل'};
 const HOURS_T={prime:'٦ صباحاً',terce:'٩ صباحاً',sext:'١٢ ظهراً',none:'٣ عصراً',vespers:'٥ مساءً',compline:'٦ مساءً',midnight:'١٢ ليلاً'};
 function nowHour(){const h=new Date().getHours();return h<4?'midnight':h<9?'prime':h<12?'terce':h<15?'sext':h<17?'none':h<18?'vespers':h<22?'compline':'midnight'}
-let pTab='agp';
-document.querySelectorAll('#v-prayers .seg button').forEach(b=>b.addEventListener('click',()=>{pTab=b.dataset.p;showPrayers()}));
+let pTab='menu',nextP=null;
+$('homeAgp').addEventListener('click',()=>{nextP='agp'});
+document.addEventListener('click',e=>{if(e.target.closest('[data-rd]'))rTab='read'},true);
+const BOOKS_MENU=[
+ {k:'kh',i:'⛪',n:'الخولاجي المقدس',d:'القداس الباسيلي، ورفع بخور عشية وباكر'},
+ {k:'agp',i:'🕯️',n:'الأجبية',d:'صلوات السواعي السبع'},
+ {k:'kat',i:'📖',n:'القطمارس',d:'قراءات اليوم: عشية وباكر والقداس'},
+ {k:'syn',i:'📜',n:'السنكسار',d:'سير القديسين لكل يوم'},
+ {k:'tsb',i:'🎶',n:'الإبصلمودية السنوية',d:'تسبحة نصف الليل وعشية الأحد'},
+ {k:'tsbk',i:'⭐',n:'الإبصلمودية الكيهكية',d:'تسبحة شهر كيهك'},
+ {k:'pas',i:'✝️',n:'دلال أسبوع الآلام',d:'',soon:1},
+ {k:'sgd',i:'🙇',n:'صلاة السجدة',d:'',soon:1},
+ {k:'qsm',i:'🍞',n:'صلوات القسمة',d:'',soon:1}];
+const KH=[{f:'basil',n:'القداس الباسيلي',d:'قداس الكلمة وقداس المؤمنين'},{f:'vespers',n:'رفع بخور عشية',d:'يُصلى عند الغروب'},{f:'matins',n:'رفع بخور باكر',d:'يُصلى صباحاً قبل القداس'}];
+let lastBook='agp';
+function openBook(k){lastBook=k;
+  if(k==='kat'){rTab='read';location.hash='#readings';return}
+  if(k==='syn'){rTab='syn';location.hash='#readings';return}
+  const b=BOOKS_MENU.find(x=>x.k===k);if(b&&b.soon){toast('ده هيتضاف قريباً إن شاء الله');return}
+  pTab=k==='tsbk'?'tsb':k;showPrayers();setBack(()=>{pTab='menu';showPrayers()},k==='tsbk'?'الإبصلمودية الكيهكية':b.n);window.scrollTo(0,0)}
 const kiahk=()=>coptic(new Date()).m===4;
 function showPrayers(){
-  document.querySelectorAll('#v-prayers .seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===pTab));
-  $('tsbTab').textContent=kiahk()?'تسبحة كيهك':'التسبحة';
-  $('prPage').classList.add('hide');$('agpList').classList.toggle('hide',pTab!=='agp');$('tsbList').classList.toggle('hide',pTab!=='tsb');$('title').textContent='الصلوات';
+  $('prPage').classList.add('hide');$('prMenu').classList.toggle('hide',pTab!=='menu');$('agpList').classList.toggle('hide',pTab!=='agp');$('tsbList').classList.toggle('hide',pTab!=='tsb');$('khList').classList.toggle('hide',pTab!=='kh');
+  if(pTab==='menu'){$('title').textContent='الكتب الكنسية';sub=null;$('backBtn').classList.add('hide')}
+  $('booksList').innerHTML=BOOKS_MENU.map(b=>`<button data-k="${b.k}" class="${b.soon?'soon':''}"><span class="bi">${b.i}</span><span><b>${b.n}</b>${b.d?`<span class="muted">${b.d}</span>`:''}</span></button>`).join('');
+  $('booksList').querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>openBook(x.dataset.k)));
+  $('khItems').innerHTML=KH.map(x=>`<button data-f="${x.f}"><b>${x.n}</b><span class="muted">${x.d}</span></button>`).join('');
+  $('khItems').querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>openKh(x.dataset.f)));
   const nh=nowHour();
   $('hours').innerHTML=HOURS.map(h=>`<button data-h="${h}" class="${h===nh?'now':''}"><b>${HOURS_AR[h]}</b><span class="muted">${HOURS_T[h]}</span></button>`).join('');
   $('hours').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openHour(b.dataset.h)));
   const td=new Date().getDay();
-  $('tsbH').textContent=kiahk()?'تسبحة كيهك':'التسبحة';
+  $('tsbH').textContent=kiahk()?'تسبحة كيهك':'الإبصلمودية السنوية';
   $('tsbDays').innerHTML=[0,1,2,3,4,5,6].map(d=>`<button data-d="${d}" class="${d===td?'now':''}"><b>${d===6?'عشية الأحد':'ليلة '+WD[d]}</b><span class="muted">${d===6?'تُصلى مساء السبت':'تسبحة نصف الليل'}</span></button>`).join('');
   $('tsbDays').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openTsb(+b.dataset.d)));
-  $('kiahkNote').textContent=kiahk()?'نحن في شهر كيهك: هنا التسبحة السنوية الثابتة التي تُصلّى أيضاً في سهرات كيهك. الإبصاليات والذكصولوجيات الكيهكية الإضافية سنضيفها في تحديث قادم.':'';
+  $('tsbH').textContent=lastBook==='tsbk'?'الإبصلمودية الكيهكية':'الإبصلمودية السنوية';
+  $('kiahkNote').textContent=lastBook==='tsbk'?'هنا التسبحة الثابتة اللي بتتصلّى في سهرات كيهك. الإبصاليات والذكصولوجيات الكيهكية الخاصة هتتضاف لما نلاقي نص موثوق مسموح بنشره.':'';
 }
-function lineHtml(x){return typeof x==='string'?`<p>${esc(x).replace(/\n/g,'<br>')}</p>`:`<p class="${x.r?'resp':''}">${esc(x.t).replace(/\n/g,'<br>')}</p>`}
+function lineHtml(x){if(typeof x==='string')return `<p>${esc(x).replace(/\n/g,'<br>')}</p>`;if(x.rb)return `<p class="rbl">${esc(x.t)}</p>`;return `<p class="${x.r?'resp':''}">${x.s?`<span class="spk">${esc(x.s)}:</span>`:''}${esc(x.t).replace(/\n/g,'<br>')}</p>`}
 async function itemHtml(it,id){
   let h=`<h3 class="pt" id="${id}">${esc(it.t)}</h3>`;
   if(it.rb)h+=`<p class="muted">${esc(it.rb)}</p>`;
   if(it.v)h+=`<div class="scripture">${it.v.map(([n,t])=>`<p><span class="vn">${AR(n)}</span>${esc(t)}</p>`).join('')}</div>`;
   if(it.g&&it.g[0]){const [b,c,v1,v2]=it.g;const bk=await book(b);const ch=bk[c-1]||[];const z=v2||ch.length;
     h+=`<p class="muted">من إنجيل ${esc(BOOKS[b-1].name)} ${AR(c)}: ${AR(v1||1)}-${AR(z)}</p><div class="scripture">${ch.slice((v1||1)-1,z).map((t,i)=>`<p><span class="vn">${AR((v1||1)+i)}</span>${esc(t)}</p>`).join('')}</div>`}
+  if(it.rd)h+=`<a class="btn ghost sm" href="#readings" data-rd="1">افتح قراءات اليوم</a>`;
   if(it.c)h+=`<div class="scripture">${it.c.map(lineHtml).join('')}</div>`;
   return h;
 }
@@ -1123,7 +1156,16 @@ async function openHour(hid){
   P.innerHTML=`<h2>صلاة ${esc(HOURS_AR[hid])}</h2>${d.in?`<div class="card scripture" style="font-size:calc(var(--fs) - 2px)">${esc(d.in)}</div>`:''}<div class="jump">${jumps.map(([i,t])=>`<button data-j="${i}">${esc(t)}</button>`).join('')}</div>${body}<div class="pager"><button class="btn ghost" id="prTop">أعلى الصفحة</button></div>`;
   P.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>$(b.dataset.j).scrollIntoView({block:'start'})));
   $('prTop').addEventListener('click',()=>window.scrollTo(0,0));
-  setBack(showPrayers,HOURS_AR[hid]);window.scrollTo(0,0);
+  setBack(()=>openBook('agp'),HOURS_AR[hid]);window.scrollTo(0,0);
+}
+async function openKh(f){
+  const P=$('prPage');$('khList').classList.add('hide');P.classList.remove('hide');P.innerHTML='<p class="muted">جاري التحميل…</p>';
+  let d;try{d=await getJ('kh/'+f+'.json')}catch(e){P.innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
+  let body='',jumps=[];for(const [i,it] of d.i.entries()){const id='k'+i;if(/creed|reconciliation|anaphora|institution|epiclesis|fraction|confession|gospel$|thanksgiving$|trisagion|seven-litanies|commemoration|conclusion|verses-of-cymbals|litany-departed|absolution-to-the-son/.test(it.k))jumps.push([id,it.t]);body+=await itemHtml(it,id)}
+  P.innerHTML=`<h2>${esc(d.n)}</h2><p class="muted">${esc(d.ds)}</p><div class="jump">${jumps.map(([i,t])=>`<button data-j="${i}">${esc(t)}</button>`).join('')}</div>${body}<p class="muted" style="margin-top:20px;font-size:12px">النص من مشروع coptic.io المفتوح (رخصة MIT).</p><div class="pager"><button class="btn ghost" id="prTop">أعلى الصفحة</button></div>`;
+  P.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>$(b.dataset.j).scrollIntoView({block:'start'})));
+  $('prTop').addEventListener('click',()=>window.scrollTo(0,0));
+  setBack(()=>{pTab='kh';showPrayers();setBack(()=>{pTab='menu';showPrayers()},'الخولاجي المقدس')},KH.find(x=>x.f===f).n);window.scrollTo(0,0);
 }
 async function openTsb(dno){
   const P=$('prPage');$('tsbList').classList.add('hide');P.classList.remove('hide');P.innerHTML='<p class="muted">جاري التحميل…</p>';
@@ -1132,7 +1174,7 @@ async function openTsb(dno){
   P.innerHTML=`<h2>${esc(d.n)}</h2><p class="muted">${esc(d.ds)}</p><div class="jump">${jumps.map(([i,t])=>`<button data-j="${i}">${esc(t)}</button>`).join('')}</div>${body}<div class="pager"><button class="btn ghost" id="prTop">أعلى الصفحة</button></div>`;
   P.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>$(b.dataset.j).scrollIntoView({block:'start'})));
   $('prTop').addEventListener('click',()=>window.scrollTo(0,0));
-  setBack(showPrayers,kiahk()?'تسبحة كيهك':'التسبحة');window.scrollTo(0,0);
+  setBack(()=>openBook(lastBook==='tsbk'?'tsbk':'tsb'),lastBook==='tsbk'?'الإبصلمودية الكيهكية':'الإبصلمودية السنوية');window.scrollTo(0,0);
 }
 
 /* ---------- sunday school ---------- */
