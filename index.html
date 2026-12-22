@@ -63,7 +63,7 @@ label{font-weight:700;display:grid;gap:6px}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 /* الأزرار والتبويبات */
 .btn,button,nav.tabs a,.tile{transition:transform .12s ease,filter .12s ease}
-.btn:active,button:active,.tile:active{transform:scale(.95)}
+button:active{transform:scale(.95)}
 nav.tabs a[aria-current=page] svg{animation:tabPop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tabPop{0%{transform:scale(.7) translateY(4px)}100%{transform:none}}
 /* آية اليوم: لمعة ذهبية بتعدّي على الكارت */
@@ -83,6 +83,19 @@ nav.tabs a[aria-current=page] svg{animation:tabPop .45s cubic-bezier(.3,1.6,.5,1
 .streak{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:99px;background:rgba(255,214,120,.18);border:1px solid rgba(255,214,120,.5);color:#ffe7ad;font-weight:700;font-size:14px}
 .streak b{display:inline-block;animation:tabPop .6s cubic-bezier(.3,1.6,.5,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* ===== أزرار زجاجية مجسّمة ===== */
+:root{--glass:light-dark(rgba(107,29,42,.07),rgba(255,255,255,.07));--glassEdge:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.2));--glassLine:light-dark(rgba(107,29,42,.16),rgba(255,255,255,.14));--glassDrop:light-dark(rgba(107,29,42,.18),rgba(0,0,0,.55))}
+.btn{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 48%,rgba(0,0,0,.08) 100%),var(--wine);border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.28),0 6px 14px -4px rgba(107,29,42,.55),0 2px 3px rgba(0,0,0,.18);text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.btn.ghost,.tile,.seg button,.quick a{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  border:1px solid var(--glassLine);box-shadow:inset 0 1px 0 var(--glassEdge),inset 0 -2px 5px rgba(0,0,0,.06),0 6px 16px -6px var(--glassDrop),0 1px 2px rgba(0,0,0,.08);color:var(--ink);text-shadow:none}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 50%,rgba(0,0,0,.08)),var(--wine);color:#fff;border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.25),0 5px 12px -4px rgba(107,29,42,.5)}
+.btn:active,.tile:active,.seg button:active,.quick a:active{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 6px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.15)}
+.btn:disabled{filter:grayscale(.4) opacity(.6)}
+.quick a{transition:transform .12s ease,box-shadow .12s ease}
+.quick a:hover{transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -934,7 +947,7 @@ function renderStreak(){const k='streak.'+ME.h,t=iso(new Date());let st=store.ge
   el.innerHTML=st.n>1?`🔥 <b>${AR(st.n)}</b> أيام ورا بعض مع آية اليوم`:'🌱 أول يوم في سلسلتك مع آية اليوم – ارجع بكرة!'}
 async function renderHome(){
   const now=new Date();const cp=coptic(now);$('copticToday').textContent=cp.text;$('gregToday').textContent=greg(now);
-  const hr=now.getHours();$('hello').textContent=(hr<12?'صباح الخير ☀️ ':hr<17?'سلام ونعمة 🌿 ':'مساء الخير 🌙 ')+'يا '+ME.name.split(' ')[0];renderStreak();
+  const hr=now.getHours();$('hello').textContent=(hr>=4&&hr<12?'صباح الخير ☀️':'مساء الخير 🌙')+' – سلام ونعمة يا '+ME.name.split(' ')[0];renderStreak();
   checkNotif();
   try{const v=await votd();if($('votdText').textContent!==v.text){$('votdText').classList.remove('fadein');void $('votdText').offsetWidth;$('votdText').classList.add('fadein')}$('votdText').textContent=v.text;$('votdEn').textContent=v.en?`“${v.en}” (${v.eref})`:'';$('votdRef').textContent=v.ref}catch(e){}
   const lr=store.get('last',null);if(lr&&BOOKS[lr[0]-1])$('lastRead').textContent='أكمل: '+BOOKS[lr[0]-1].name+' '+AR(lr[1]);
