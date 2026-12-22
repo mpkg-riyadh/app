@@ -1,0 +1,18 @@
+name: إشعارات MPKG Riyadh
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+concurrency: { group: push, cancel-in-progress: false }
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --prefix scripts --no-audit --no-fund --silent
+      - run: node scripts/push.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
