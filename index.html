@@ -1104,7 +1104,7 @@ const BOOKS_MENU=[
  {k:'tsb',i:'🎶',n:'الإبصلمودية السنوية',d:'تسبحة نصف الليل وعشية الأحد'},
  {k:'tsbk',i:'⭐',n:'الإبصلمودية الكيهكية',d:'تسبحة شهر كيهك'},
  {k:'pas',i:'✝️',n:'دلال أسبوع الآلام',d:'البصخة المقدسة من أحد الشعانين حتى عيد القيامة'},
- {k:'sgd',i:'🙇',n:'صلاة السجدة',d:'',soon:1},
+ {k:'sgd',i:'🙇',n:'صلاة السجدة',d:'السجدات الثلاث في عشية عيد العنصرة'},
  {k:'qsm',i:'🍞',n:'صلوات القسمة',d:'',soon:1}];
 const KH=[{f:'basil',n:'القداس الباسيلي',d:'قداس الكلمة وقداس المؤمنين'},{f:'vespers',n:'رفع بخور عشية',d:'يُصلى عند الغروب'},{f:'matins',n:'رفع بخور باكر',d:'يُصلى صباحاً قبل القداس'}];
 let lastBook='agp';
@@ -1113,6 +1113,7 @@ function openBook(k){lastBook=k;
   if(k==='syn'){rTab='syn';location.hash='#readings';return}
   const b=BOOKS_MENU.find(x=>x.k===k);if(b&&b.soon){toast('ده هيتضاف قريباً إن شاء الله');return}
   if(k==='pas'){openPascha();return}
+  if(k==='sgd'){openSagda();return}
   pTab=k==='tsbk'?'tsb':k;showPrayers();setBack(()=>{pTab='menu';showPrayers()},k==='tsbk'?'الإبصلمودية الكيهكية':b.n);window.scrollTo(0,0)}
 const kiahk=()=>coptic(new Date()).m===4;
 function showPrayers(){
@@ -1188,6 +1189,26 @@ async function openPasHour(i,j){
   P.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>$(b.dataset.j).scrollIntoView({block:'start'})));
   $('prTop').addEventListener('click',()=>window.scrollTo(0,0));
   setBack(i==='order'?openPascha:()=>openPasDay(i),h.n);window.scrollTo(0,0)}
+/* ---------- صلاة السجدة ---------- */
+let sagIdx=null;
+async function openSagda(){
+  const P=$('prPage');$('prMenu').classList.add('hide');P.classList.remove('hide');P.innerHTML='<p class="muted">جاري التحميل…</p>';
+  try{sagIdx=sagIdx||await getJ('sag/index.json')}catch(e){P.innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
+  const _n=new Date();let W=easterDate(_n.getFullYear());W.setDate(W.getDate()+49);if(_n-W>864e5){W=easterDate(_n.getFullYear()+1);W.setDate(W.getDate()+49)}
+  P.innerHTML=`<h2>صلاة السجدة</h2><p class="muted" style="margin-top:-6px">${esc(sagIdx.d)} – عيد العنصرة القادم: ${greg(W)}</p>
+   <div class="books">${sagIdx.k.map((k,i)=>`<button data-s="${i}"><span class="bi">🙇</span><span><b>${esc(k.n)}</b><span class="muted">${esc(k.d)}</span></span></button>`).join('')}</div>`;
+  P.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>openSagK(+b.dataset.s)));
+  setBack(()=>{pTab='menu';showPrayers()},'صلاة السجدة');window.scrollTo(0,0)}
+async function openSagK(i){
+  const P=$('prPage');P.innerHTML='<p class="muted">جاري التحميل…</p>';
+  let d;try{d=await getJ('sag/k'+(i+1)+'.json')}catch(e){P.innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
+  let body='',jumps=[];for(const [x,it] of d.i.entries()){const id='sg'+x;if(/^(النبوة|البولس|الإنجيل|أوشية|الأواشي|الطلبة|الذكصولوجيات|قانون|صلاة الشكر|الختام)/.test(it.t))jumps.push([id,it.t.replace(/ من .*$/,'').replace(/ \(.*$/,'')]);body+=await itemHtml(it,id)}
+  P.innerHTML=`<h2>${esc(d.n)}</h2><p class="muted" style="margin-top:-6px">${esc(d.d)}</p><div class="jump">${jumps.map(([a,t])=>`<button data-j="${a}">${esc(t)}</button>`).join('')}</div>${body}
+   <p class="muted" style="margin-top:20px;font-size:12px">الترتيب والصلوات من كتاب صلاة السجدة (المعنى العربي)، ونصوص القراءات والمزمور الخمسين من ترجمة فاندايك.</p><div class="pager">${i<2?`<button class="btn" id="sgNext">${esc(sagIdx.k[i+1].n)} ←</button>`:''}<button class="btn ghost" id="prTop">أعلى الصفحة</button></div>`;
+  P.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>$(b.dataset.j).scrollIntoView({block:'start'})));
+  $('prTop').addEventListener('click',()=>window.scrollTo(0,0));
+  if(i<2)$('sgNext').addEventListener('click',()=>openSagK(i+1));
+  setBack(openSagda,d.n);window.scrollTo(0,0)}
 async function openKh(f){
   const P=$('prPage');$('khList').classList.add('hide');P.classList.remove('hide');P.innerHTML='<p class="muted">جاري التحميل…</p>';
   let d;try{d=await getJ('kh/'+f+'.json')}catch(e){P.innerHTML='<p class="err">تعذر التحميل، حاول مرة أخرى.</p>';return}
