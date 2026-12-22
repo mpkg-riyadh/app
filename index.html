@@ -161,6 +161,7 @@ nav.tabs a[aria-current=page] svg{animation:tabPop .45s cubic-bezier(.3,1.6,.5,1
           <label><input type="radio" name="rRole" value="ss">خادم مدارس الأحد</label>
           <label><input type="radio" name="rRole" value="visit">خادم افتقاد</label>
           <label><input type="radio" name="rRole" value="mt">خادم الاجتماع</label>
+          <label><input type="radio" name="rRole" value="ch">خادم الترانيم والكورال</label>
           <label><input type="radio" name="rRole" value="admin">الأمين العام</label>
         </div>
       </fieldset>
@@ -268,7 +269,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
         <div id="pendingBanner" class="banner hide"></div>
         <div id="pushBanner" class="notif hide" style="background:#fff3c4"><span>🔔</span><span style="flex:1" id="pushBTxt">فعّل الإشعارات علشان توصلك آية اليوم على الموبايل</span><button class="btn sm" id="pushBOn" style="min-height:38px">فعّل</button><button id="pushBX" aria-label="إغلاق">×</button></div>
         <div id="notif" class="notif hide" role="status"><span>🔔</span><span id="notifTxt">وصلت آية اليوم</span><button id="notifX" aria-label="إغلاق">×</button></div>
-        <div class="verse-card"><div style="color:#f1d9de">آية اليوم</div><div class="scripture" id="votdText"></div><div class="en" id="votdEn"></div><div class="ref" id="votdRef"></div><div class="row" style="margin-top:10px"><button id="votdCopy">نسخ</button><button id="votdOpen">افتح الإصحاح</button></div></div>
+        <div class="verse-card"><div style="color:#f1d9de">آية اليوم</div><div class="scripture" id="votdText" data-nt></div><div class="en" id="votdEn"></div><div class="ref" id="votdRef"></div><div class="row" style="margin-top:10px"><button id="votdCopy">نسخ</button><button id="votdOpen">افتح الإصحاح</button></div></div>
       </div>
     </div>
     <div class="wrap">
@@ -310,7 +311,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
     <div id="bibleReader" class="reader hide">
       <h2 id="rdTitle"></h2>
       <div class="langseg" role="group" aria-label="لغة النص"><button data-l="ar">العربية</button><button data-l="en">English</button><button data-l="both">الاثنين معاً</button></div>
-      <div class="scripture" id="rdText"></div>
+      <div class="scripture" id="rdText" data-nt></div>
       <div class="pager"><button class="btn ghost" id="prevCh">الإصحاح السابق</button><button class="btn ghost" id="nextCh">الإصحاح التالي</button></div>
     </div>
   </div></main>
@@ -337,7 +338,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
     </div>
     <div id="sProg" class="hide"><div class="prog"><i id="sBar"></i></div><div class="muted" id="sProgTxt"></div></div>
     <div id="sCount" class="muted"></div>
-    <div id="sRes"></div>
+    <div id="sRes" data-nt></div>
   </div></main>
 
   <style>
@@ -365,8 +366,8 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
       <input type="date" id="rdDate" aria-label="اختر اليوم">
       <button class="btn ghost" id="dNext" aria-label="اليوم التالي">‹</button>
     </div>
-    <div id="rdBody"></div>
-    <div id="synBody" class="hide"></div>
+    <div id="rdBody" data-nt></div>
+    <div id="synBody" data-nt class="hide"></div>
     <p class="sample" style="margin-top:20px" id="rdNote"></p>
   </div></main>
 
@@ -437,13 +438,25 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
   .news .nh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.news .nh h3{margin:0}
   .news .ed{display:grid;gap:8px;margin-top:10px}
   .nt{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.nt .tx{flex:1;min-width:180px;white-space:pre-line;font-size:17px}
+  html[lang=en] [data-nt],html[lang=en] [data-nt] *{unicode-bidi:plaintext;text-align:start}
+  html[lang=en] #prPage{unicode-bidi:plaintext}
+  html[lang=en] #votdText{display:none}
+  .chh{margin:18px 0 8px;font-size:17px;color:var(--accent,#6b1c28)}
+  .chat{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;padding:4px}
+  .msg{max-width:85%;padding:8px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+  .msg.me{align-self:flex-end;background:rgba(201,162,39,.18);border-color:rgba(201,162,39,.45)}
+  .msg .mb{font-size:12px;color:var(--muted,#777);margin-bottom:2px;display:flex;gap:8px;justify-content:space-between}
+  .msg .mb button,.hr button.x{background:none;border:0;color:inherit;cursor:pointer;font-size:12px;padding:0}
+  .hr{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+  .hr.done b{text-decoration:line-through;opacity:.6}
+  #sugOld{margin-top:12px}#sugOld summary{cursor:pointer;color:var(--muted,#777)}
   .grp2 .ic{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#2a1a00;display:grid;place-items:center;font-weight:800;flex:none}
   </style>
   <main id="v-family" class="hide"><div class="wrap view">
     <h2>أخبار الأسرة</h2>
     <div class="card news">
       <div class="nh"><h3>الرسالة الأسبوعية</h3><button class="btn ghost sm adm hide" id="wEditBtn">تعديل</button></div>
-      <p class="scripture" style="font-size:calc(var(--fs) - 2px);margin:0;white-space:pre-line" id="weekly"></p><p class="sample" id="weeklyNote"></p>
+      <p class="scripture" style="font-size:calc(var(--fs) - 2px);margin:0;white-space:pre-line" id="weekly" data-nt></p><p class="sample" id="weeklyNote"></p>
       <div id="wEdit" class="hide ed"><textarea id="admWeekly" rows="6" aria-label="نص الرسالة الأسبوعية"></textarea><div class="row"><button class="btn" id="admWeeklySave">نشر الرسالة</button><button class="btn ghost" id="wCancel">إلغاء</button></div></div>
     </div>
     <div class="card news" style="margin-top:12px" id="mtCard">
@@ -453,6 +466,20 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
       <div id="mtEdit" class="hide ed" style="margin-top:10px"><input id="mtTopic" placeholder="موضوع الاجتماع" aria-label="موضوع الاجتماع" maxlength="200">
         <textarea id="mtOrder" rows="6" placeholder="ترتيب الاجتماع، كل بند في سطر&#10;مثال:&#10;٧:٠٠ ترانيم&#10;٧:١٥ صلاة&#10;٧:٢٠ كلمة الاجتماع" aria-label="ترتيب الاجتماع" maxlength="3000"></textarea>
         <div class="row"><button class="btn" id="mtSave">نشر للأسرة</button><button class="btn ghost" id="mtCancel">إلغاء</button><button class="btn ghost" id="mtClear">مسح</button></div></div>
+    </div>
+    <div class="card news" style="margin-top:12px" id="chCard">
+      <div class="nh"><h3>🎵 خدمة الترانيم والكورال</h3></div>
+      <p class="muted" style="margin:0" id="hrHint">عايز ترنيمة معينة؟ اطلبها وهتوصل لخدام الترانيم والكورال.</p>
+      <form id="hrForm" class="ed" style="margin-top:10px" autocomplete="off"><input id="hrTitle" placeholder="اسم الترنيمة" aria-label="اسم الترنيمة" maxlength="150"><input id="hrNote" placeholder="ملاحظة (اختياري): المناسبة أو جزء من كلماتها" aria-label="ملاحظة" maxlength="300"><div class="row"><button class="btn">اطلب الترنيمة</button></div></form>
+      <div id="hrMine"></div>
+      <div id="chServ" class="hide">
+        <h4 class="chh">طلبات الترانيم من الأسرة</h4><div id="hrList"></div>
+        <h4 class="chh">ترانيم الأسبوع المقترحة</h4><p class="muted" style="margin:0" id="sugWeek"></p><div id="sugList"></div>
+        <form id="sugForm" class="ed" autocomplete="off"><div class="row"><input id="sugT" placeholder="اسم الترنيمة المقترحة" aria-label="اسم الترنيمة المقترحة" maxlength="150" style="flex:2 1 180px"><input id="sugL" placeholder="لينك (اختياري)" aria-label="لينك الترنيمة" maxlength="300" dir="ltr" style="flex:1 1 140px"></div><div class="row"><button class="btn sm">إضافة الاقتراح</button></div></form>
+        <details id="sugOld"><summary>اقتراحات الأسابيع اللي فاتت</summary><div id="sugOldList"></div></details>
+        <h4 class="chh">كلام خدام الترانيم</h4><div id="chatList" data-nt class="chat"></div>
+        <form id="chatForm" class="row" autocomplete="off" style="margin-top:8px"><input id="chatT" placeholder="اكتب رسالة لخدام الترانيم" aria-label="رسالة لخدام الترانيم" maxlength="1000" style="flex:1 1 200px"><button class="btn sm">إرسال</button></form>
+      </div>
     </div>
     <div class="card news" style="margin-top:12px">
       <div class="nh"><h3>المواعيد</h3><button class="btn ghost sm adm hide" id="evNew">+ موعد</button></div>
@@ -497,6 +524,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
   <main id="v-settings" class="hide"><div class="wrap view">
     <h2>حسابي</h2>
     <div class="card"><b id="meName" style="font-size:19px"></b><div class="muted" id="meRole"></div><div class="muted" id="mePhone" dir="ltr" style="text-align:right"></div></div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">🌐 لغة التطبيق</h3><div class="seg" id="appLang" role="group" aria-label="اللغة / Language"><button type="button" data-al="ar" aria-pressed="true">العربية</button><button type="button" data-al="en" aria-pressed="false">English</button></div><p class="muted" style="margin:8px 0 0">الإشعارات هتوصلك بنفس لغة التطبيق.</p></div>
     <div class="row" style="margin-top:14px"><button class="btn ghost" id="lookBtn2">الخط وحجمه ولون الخلفية</button></div>
     <div class="card" style="margin-top:14px"><h3 style="margin-top:0">🔔 الإشعارات على الموبايل</h3><p class="muted" id="pushTxt" style="margin-top:0"></p><button class="btn" id="pushBtn">فعّل الإشعارات</button></div>
     <label style="display:flex;gap:10px;align-items:center;font-weight:400;margin-top:14px"><input type="checkbox" id="notifOn" style="width:24px;min-height:24px;height:24px"> إظهار آية اليوم جوه التطبيق</label>
@@ -689,28 +717,687 @@ const EN={
 'الرقم ده مش مسجّل. اضغط "سجّل حساب جديد".':'This number is not registered. Tap "Create an account".',
 'الرقم السري ٦ أرقام.':'The PIN is 6 digits.','محاولات كتير غلط. استنى ٥ دقايق.':'Too many wrong attempts. Wait 5 minutes.',
 'لسه في انتظار موافقة الأمين العام':'Still waiting for the General Secretary’s approval','تم حفظ الرقم السري الجديد':'New PIN saved',
-'وصل طلبك للأمين العام. لما يوافق، ادخل برقم موبايلك واختار رقم سري جديد.':'Your request reached the General Secretary. Once approved, sign in with your number and choose a new PIN.'
+'وصل طلبك للأمين العام. لما يوافق، ادخل برقم موبايلك واختار رقم سري جديد.':'Your request reached the General Secretary. Once approved, sign in with your number and choose a new PIN.',
+"(تظهر للخدام فقط)":"(visible to servants only)",
+"(غير مسجّل)":"(not registered)",
+"(يظهر أول ٣٠٠، اختر سفراً لتضييق البحث)":"(showing the first 300 – choose a book to narrow the search)",
+"+ إضافة درس جديد":"+ Add a new lesson",
+"+ إضافة سؤال":"+ Add a question",
+"+ اختيار":"+ Option",
+"+ ترتيب":"+ Arrangement",
+"+ موضوع الاجتماع":"+ Meeting topic",
+"+ موعد":"+ Event",
+". ابعتله دعوة من موبايلك:":". Send them an invitation from your phone:",
+". تقدر تتفرج على باقي الفصول، والتعديل في فصلك بس.":". You can view the other classes, but edit only yours.",
+"MPKG Riyadh – مجموعة مارمينا والبابا كيرلس بالرياض":"MPKG Riyadh – St. Mina & Pope Kyrillos Group, Riyadh",
+"وبعد موافقة الأمين العام هتدخل على طول.":"Once the General Secretary approves, you can sign in right away.",
+"، غاب":", absent",
+"، لم يُسجّل":", not recorded",
+"، ويوصلك إشعار بأي طلب جديد.":", and you get a notification for any new request.",
+"؟ هيتمسح الطلب.":"? The request will be deleted.",
+"؟ هيطلعلك كود تبعتهوله.":"? You will get a code to send them.",
+"آية":"Verse",
+"آية الحفظ":"Memory verse",
+"آية الحفظ غير موجودة، راجع الإصحاح ورقم الآية.":"Memory verse not found – check the chapter and verse number.",
+"آية اليوم":"Verse of the day",
+"آية اليوم رجعت تلقائية":"Verse of the day is automatic again",
+"آية اليوم هتوصل الساعة":"The verse of the day will arrive at",
+"أ+":"A+",
+"أ-":"A−",
+"الاثنين":"Monday",
+"الثلاثاء":"Tuesday",
+"الأربعاء":"Wednesday",
+"الخميس":"Thursday",
+"الجمعة":"Friday",
+"السبت":"Saturday",
+"يناير":"January",
+"فبراير":"February",
+"مارس":"March",
+"أبريل":"April",
+"مايو":"May",
+"يونيو":"June",
+"يوليو":"July",
+"أغسطس":"August",
+"سبتمبر":"September",
+"أكتوبر":"October",
+"نوفمبر":"November",
+"ديسمبر":"December",
+"توت":"Thout",
+"بابه":"Paopi",
+"هاتور":"Hathor",
+"كيهك":"Koiak",
+"طوبة":"Tobi",
+"أمشير":"Meshir",
+"برمهات":"Paremhat",
+"برمودة":"Parmouti",
+"بشنس":"Pashons",
+"بؤونة":"Paoni",
+"أبيب":"Epip",
+"مسرى":"Mesori",
+"النسيء":"Nasie",
+"أحد الشعانين":"Palm Sunday",
+"أحد توما":"Thomas Sunday",
+"أربعاء صوم نينوى":"Wednesday of Nineveh Fast",
+"ثلاثاء صوم نينوى":"Tuesday of Nineveh Fast",
+"صوم نينوى":"Fast of Nineveh",
+"فصح يونان":"Jonah’s Passover",
+"برامون الغطاس":"Paramoun of Theophany",
+"برامون الميلاد":"Paramoun of the Nativity",
+"ثاني أيام عيد الغطاس":"Second day of Theophany",
+"الجمعة العظيمة":"Good Friday",
+"خميس العهد":"Covenant Thursday",
+"سبت الفرح":"Joyous Saturday",
+"سبت لعازر":"Lazarus Saturday",
+"الصوم الكبير":"Great Lent",
+"من الصوم الكبير":"of Great Lent",
+"الخماسين المقدسة":"Holy Fifty Days",
+"صوم الميلاد":"Nativity Fast",
+"عيد البشارة":"Feast of the Annunciation",
+"عيد الختان":"Feast of the Circumcision",
+"عيد الصعود":"Feast of the Ascension",
+"عيد الصليب":"Feast of the Cross",
+"عيد العنصرة":"Pentecost",
+"عيد الغطاس المجيد":"Feast of Theophany",
+"عيد الغطاس – قداس اللقان":"Theophany – Liturgy of the Water (Lakkan)",
+"عيد القيامة المجيد":"Glorious Feast of the Resurrection",
+"عيد الميلاد المجيد":"Glorious Feast of the Nativity",
+"عيد النيروز":"Feast of Nayrouz",
+"عرس قانا الجليل":"Wedding at Cana of Galilee",
+"دخول السيد المسيح الهيكل":"Entrance of the Lord into the Temple",
+"دخول المسيح أرض مصر":"Entry of Christ into Egypt",
+"أحدث درس:":"Latest lesson:",
+"أخبار الأسرة":"Family news",
+"أزيلت من المحفوظات":"Removed from saved",
+"أسئلة الدرس":"Lesson questions",
+"أعلى الصفحة":"Top of page",
+"أكمل:":"Complete:",
+"أمناء المجموعة":"Group leaders",
+"أميري":"Royal",
+"أيام ورا بعض مع آية اليوم":"days in a row with the verse of the day",
+"أيام ورا بعض مع آية اليوم! ربنا يباركك":"days in a row with the verse of the day! God bless you",
+"إجابات المخدومين (":"Answers (",
+"إزالة من المحفوظات":"Remove from saved",
+"إصحاح":"Chapter",
+"إضافة":"Add",
+"إضافة الرقم لقائمة الأسرة":"Add the number to the family list",
+"إضافة الموعد":"Add event",
+"إضافة للفصل":"Add to class",
+"إضافة للمجموعة":"Add to group",
+"إظهار آية اليوم جوه التطبيق":"Show the verse of the day inside the app",
+"إغلاق":"Close",
+"إلغاء الرقم السري القديم لـ":"Cancel the old PIN of",
+"إلغاء القديم وإنشاء كود":"Cancel old PIN and create a code",
+"إنت أمين خدمة مدارس الأحد: تقدر تفتح أي فصل، وتضيف وتعدّل الدروس، وتتابع الإجابات والحضور والغياب.":"You are the Sunday School Head: you can open any class, add and edit lessons, and follow answers and attendance.",
+"إيقاف الإشعارات":"Turn off notifications",
+"إيقاف الإشعارات على الموبايل ده؟":"Turn off notifications on this phone?",
+"ابحث":"Search",
+"ابدأ القراءة":"Start reading",
+"ابعت الكود ده لـ":"Send this code to",
+"ابعت دعوة واتساب":"Send WhatsApp invite",
+"ابعت رسالة SMS":"Send SMS",
+"اتحدّثت قائمة الأسرة":"Family list updated",
+"اتسجّل الافتقاد النهارده":"Visit recorded today",
+"اتضاف":"Added",
+"اتضاف الترتيب، وبقى ظاهر للكل":"Arrangement added and visible to all",
+"اتضاف الرقم، وصاحبه يقدر يسجّل دلوقتي":"Number added – its owner can register now",
+"اتضاف الموعد، وبقى ظاهر للكل":"Event added and visible to all",
+"اتقفلت الإشعارات":"Notifications turned off",
+"اتنشر موضوع الاجتماع للأسرة":"Meeting topic published to the family",
+"اتنشرت الرسالة الأسبوعية للكل":"Weekly message published to all",
+"اجتماع الأسرة ومدارس الأحد":"Family meeting and Sunday School",
+"اختار الفصل الأول":"Choose the class first",
+"اختار الفصل من الخانة اللي جنبه":"Choose the class from the box next to it",
+"اختار المجموعة الأول":"Choose the group first",
+"اختار المجموعة من الخانة اللي جنبه":"Choose the group from the box next to it",
+"اختر المرحلة":"Choose a stage",
+"اختر المرحلة لإضافة درس أو متابعة الإجابات والحضور":"Choose a stage to add a lesson or follow answers and attendance",
+"اختر اليوم":"Choose day",
+"استيراد ملف أرقام الأسرة المشفّر (مرة واحدة)":"Import the encrypted family numbers file (once)",
+"اسم الطفل":"Child’s name",
+"اسم صاحب الرقم":"Number owner’s name",
+"اعتمادها لليوم":"Set for today",
+"اعرض النص":"Show text",
+"افتح أخبار الأسرة":"Open family news",
+"افتح الإصحاح":"Open chapter",
+"افتح قراءات اليوم":"Open today’s readings",
+"افتقدته":"Visited",
+"اكتب اسم الطفل":"Write the child’s name",
+"اكتب الاسم":"Write the name",
+"اكتب التاريخ وعنوان الموعد":"Write the date and event title",
+"اكتب الترتيب الأول":"Write the arrangement first",
+"اكتب الدرس كما ستشرحه":"Write the lesson as you will teach it",
+"اكتب السؤال والاختيارات، واختار الإجابة الصحيحة بالدائرة.":"Write the question and options, and mark the correct answer with the circle.",
+"اكتب الموضوع أو الترتيب":"Write the topic or the order",
+"اكتب حرفين على الأقل":"Type at least two letters",
+"اكتب طلبك الأول":"Write your request first",
+"اكتب طلبك، ويصل للأمين العام فقط":"Write your request – only the General Secretary sees it",
+"اكتب عنوان الدرس.":"Write the lesson title.",
+"اكتب نص الدرس.":"Write the lesson text.",
+"اكتب نص السؤال":"Write the question text",
+"الآية بتتغير تلقائياً كل يوم. لتحديد آية بنفسك لليوم:":"The verse changes automatically every day. To choose today’s verse yourself:",
+"الأجبية":"Agpeya",
+"الأسئلة":"Questions",
+"الأسبوع":"Week",
+"الأقسام":"Sections",
+"الأيام":"Days",
+"الإبصلمودية السنوية":"Annual Psalmody",
+"الإبصلمودية الكيهكية":"Kiahk Psalmody",
+"الإجابة الصحيحة":"Correct answer",
+"الإجابة الصحيحة في السؤال":"Correct answer in question",
+"الإشعارات مقفولة من إعدادات الموبايل للتطبيق ده.":"Notifications are blocked in this phone’s settings for this app.",
+"الإشعارات مقفولة من إعدادات الموبايل للتطبيق ده. افتحها من الإعدادات وجرّب تاني.":"Notifications are blocked in this phone’s settings for this app. Allow them in Settings and try again.",
+"الإصحاح أو الآية غير موجودة في السفر ده.":"That chapter or verse doesn’t exist in this book.",
+"الإصحاح التالي":"Next chapter",
+"الإصحاح السابق":"Previous chapter",
+"الإنجيل":"Gospel",
+"الاثنين معاً":"Both",
+"الاجتماع الجاي:":"Next meeting:",
+"البحث":"Search",
+"البحث في الكتاب المقدس":"Search the Bible",
+"بحث في الكتاب المقدس":"Search the Bible",
+"البصخة المقدسة من أحد الشعانين حتى عيد القيامة":"Holy Pascha from Palm Sunday to Easter",
+"البصخة المقدسة – عيد القيامة القادم:":"Holy Pascha – next Easter:",
+"التاريخ ده عدّى":"That date has passed",
+"التسبحة":"Midnight Praise",
+"الترتيب والصلوات من كتاب صلاة السجدة (المعنى العربي)، ونصوص القراءات والمزمور الخمسين من ترجمة فاندايك.":"Order and prayers from the Kneeling Prayers book (Arabic meaning); readings and Psalm 50 from the Van Dyke translation.",
+"الترتيب والمزامير والطلبات من كتاب «دلال أسبوع الآلام» (FreeCopticBooks.com)، ونصوص القراءات من ترجمة فاندايك.":"Order, psalms and litanies from “Dalal of Holy Week” (FreeCopticBooks.com); readings from the Van Dyke translation.",
+"التسجيل مقفول على أرقام ملف الأسرة. لو عضو جديد أو رقمه اتغير، ضيف رقمه هنا الأول:":"Registration is limited to numbers in the family file. For a new member or a changed number, add it here first:",
+"الثاني":"2nd",
+"الثالث":"3rd",
+"الرابع":"4th",
+"الخامس":"5th",
+"السادس":"6th",
+"السابع":"7th",
+"الثامن":"8th",
+"الخط والخلفية":"Font & background",
+"الخط وحجمه ولون الخلفية":"Font, size and background",
+"الخولاجي المقدس":"Holy Euchologion (Kholagy)",
+"الدرس ده ظاهر للمخدومين. تقدر تضيف درس الأسبوع الجديد، أو تسيبه زي ما هو.":"This lesson is visible to members. You can add this week’s new lesson or leave it as is.",
+"الرئيسية":"Home",
+"الرسالة الأسبوعية":"Weekly message",
+"الرسالة الأسبوعية والمواعيد وترتيبات الأسبوع بتتعدل من قسم الأسرة نفسه، وبتظهر للكل.":"The weekly message, events and weekly arrangements are edited in the Family section and shown to everyone.",
+"الرسالة فاضية":"The message is empty",
+"الرقم ده مش مسجّل، أو الرقم السري غلط. باقي":"This number isn’t registered, or the PIN is wrong. Remaining:",
+"الرقم ده موجود في القائمة بالفعل":"This number is already in the list",
+"السؤال":"Question",
+"الساعة الآن:":"Hour now:",
+"الساعة الثالثة":"Third Hour",
+"الساعة السادسة":"Sixth Hour",
+"الساعة التاسعة":"Ninth Hour",
+"الغروب":"Sunset (Eleventh Hour)",
+"النوم":"Compline (Twelfth Hour)",
+"نصف الليل":"Midnight",
+"باكر":"Prime (Morning)",
+"الحجاب":"Veil",
+"السجدات الثلاث في عشية عيد العنصرة":"The three kneelings on the eve of Pentecost",
+"السنكسار":"Synaxarium",
+"الصلوات":"Prayers",
+"العربية":"العربية",
+"العهد":"Testament",
+"العهد الجديد":"New Testament",
+"العهد القديم":"Old Testament",
+"الفصل أو المجموعة":"Class or group",
+"القداس الإلهي ورفع البخور":"Divine Liturgy and Raising of Incense",
+"القداس الباسيلي":"Liturgy of St. Basil",
+"القداس الباسيلي، ورفع بخور عشية وباكر":"Liturgy of St. Basil, and Vespers & Matins incense",
+"القراءات":"Readings",
+"القراءات والسنكسار":"Readings & Synaxarium",
+"القسم":"Section",
+"القطمارس":"Katameros",
+"الكتاب":"Bible",
+"الكتاب المقدس":"Holy Bible",
+"الكتاب كله":"Whole Bible",
+"الكتب الكنسية":"Church books",
+"اللغة / Language":"Language / اللغة",
+"اللي بيسجّل في التطبيق ويختار المجموعة دي بيظهر هنا لوحده. الاسم الأحمر غاب آخر اجتماعين ومحتاج افتقاد.":"Whoever registers and picks this group appears here automatically. A red name missed the last two meetings and needs a visit.",
+"المحفوظات":"Saved",
+"المرحلة":"Stage",
+"المزامير":"Psalms",
+"المزمور":"Psalm",
+"المسجلين والصلاحيات":"Members & permissions",
+"الملف ده مش ملف قائمة الأسرة":"This isn’t the family list file",
+"المواعيد":"Events",
+"المواعيد القادمة":"Upcoming events",
+"المواعيد والرسالة الأسبوعية":"Events & weekly message",
+"الموبايل أو المتصفح ده مش بيدعم الإشعارات.":"This phone or browser doesn’t support notifications.",
+"الموبايل أو المتصفح ده مش بيدعم الإشعارات. جرّب من كروم أو حدّث النظام.":"This phone or browser doesn’t support notifications. Try Chrome or update the system.",
+"الموضوع:":"Topic:",
+"النسخ غير متاح هنا، حدد النص يدوياً":"Copying isn’t available here – select the text manually",
+"النص":"Text",
+"النص العربي: ترجمة سميث وفاندايك (١٨٦٥). النص الإنجليزي: ترجمة الملك جيمس. الترجمتان ملك عام، ولا تشملان الأسفار القانونية الثانية.":"Arabic text: Smith–Van Dyke translation (1865). English text: King James Version. Both are public domain and don’t include the deuterocanonical books.",
+"النص من مشروع coptic.io المفتوح (رخصة MIT).":"Text from the open coptic.io project (MIT license).",
+"اليوم التالي":"Next day",
+"اليوم السابق":"Previous day",
+"بالإنجليزية":"English",
+"بالعربية":"Arabic",
+"بحث بالاسم":"Search by name",
+"بدون":"None",
+"بعد تعريبها. نصوص الأجبية والتسبحة والسنكسار من مشروع Coptic.IO المفتوح.":"after Arabization. Agpeya, Psalmody and Synaxarium texts from the open Coptic.IO project.",
+"تأكيد":"Confirm",
+"تاريخ الموعد":"Event date",
+"تبدأ الساعة بتسبحة البصخة ١٢ مرة، وتُختم بالطلبة – شوف «ترتيب صلاة كل ساعة».":"Each hour starts with the Pascha praise 12 times and ends with the litany – see “Order of each hour”.",
+"تجاهل":"Dismiss",
+"ترتيب الاجتماع":"Meeting order",
+"ترتيب الاجتماع:":"Meeting order:",
+"ترتيب الاجتماع، كل بند في سطر\nمثال:\n٧:٠٠ ترانيم\n٧:١٥ صلاة\n٧:٢٠ كلمة الاجتماع":"Meeting order, one item per line\nExample:\n7:00 Hymns\n7:15 Prayer\n7:20 Sermon",
+"ترتيب صلاة كل ساعة":"Order of each hour",
+"ترتيبات الأسبوع":"Weekly arrangements",
+"تسبحة البصخة، الطلبات، والختام":"Pascha praise, litanies and conclusion",
+"تسبحة شهر كيهك":"Kiahk month praise",
+"تسبحة كيهك":"Kiahk Praise",
+"تسبحة نصف الليل":"Midnight Praise",
+"تسبحة نصف الليل وعشية الأحد":"Midnight Praise and Sunday eve",
+"تسجيل الخروج":"Sign out",
+"تسجيل الخروج من التطبيق؟":"Sign out of the app?",
+"تسليم الإجابات":"Submit answers",
+"تصغير الخط":"Smaller font",
+"تعديل":"Edit",
+"تعديل الدرس":"Edit lesson",
+"تعذر التحميل، حاول مرة أخرى.":"Couldn’t load – please try again.",
+"تعذر تحميل البيانات، أعد فتح التطبيق":"Couldn’t load data – reopen the app",
+"تعذر تحميل النص. تأكد من الاتصال وحاول مرة أخرى.":"Couldn’t load the text. Check your connection and try again.",
+"تفاصيل (المكان أو الوقت)":"Details (place or time)",
+"تفاصيل الموعد":"Event details",
+"تكبير الخط":"Larger font",
+"تلقائي":"Automatic",
+"تم اعتماد آية اليوم":"Verse of the day set",
+"تم التعديل":"Updated",
+"تم النسخ":"Copied",
+"تم تعديل الترتيب":"Arrangement updated",
+"تم تعديل الموعد":"Event updated",
+"تم حذف الحساب":"Account deleted",
+"تم حذف الدرس":"Lesson deleted",
+"تم حذف الموعد":"Event deleted",
+"تم حفظ التعديل":"Changes saved",
+"تم رفض الطلب":"Request rejected",
+"تم نشر الدرس للمخدومين":"Lesson published to members",
+"تمام":"OK",
+"تمت الموافقة على":"Approved:",
+"تُصلى مساء السبت":"Prayed on Saturday evening",
+"جاري التحميل…":"Loading…",
+"جاري تحميل الأسفار للبحث… (مرة واحدة بس)":"Loading books for search… (only once)",
+"جاوب على كل الأسئلة الأول.":"Answer all the questions first.",
+"حاضر:":"Present:",
+"حجم الخط":"Font size",
+"حديث":"Modern",
+"حدّد مجموعة الافتقاد بتاعته (داخلي)":"Set their visitation group (internal)",
+"حذف":"Delete",
+"حذف الترتيب ده؟":"Delete this arrangement?",
+"حذف الدرس":"Delete lesson",
+"حذف السؤال":"Delete question",
+"حذف حساب":"Delete account of",
+"حذف حسابك نهائياً من التطبيق؟ هتحتاج تسجّل من جديد.":"Permanently delete your account? You’ll need to register again.",
+"حذف حسابي":"Delete my account",
+"حذف درس «":"Delete lesson “",
+"حذف موعد «":"Delete event “",
+"حسابك مش متحدد له مجموعة، كلّم الأمين العام.":"Your account has no group – contact the General Secretary.",
+"حسابي":"My account",
+"حصلت مشكلة في تفعيل الإشعارات، جرّب تاني.":"Something went wrong turning on notifications – try again.",
+"حضر":"Present",
+"حضور الفصل –":"Class attendance –",
+"حضور المجموعة":"Group attendance",
+"حضور المجموعة –":"Group attendance –",
+"حفظ التعديل":"Save changes",
+"حفظ في المحفوظات":"Save",
+"حُفظت الآية":"Verse saved",
+"خدمة الاجتماع":"Meeting service",
+"خيارات الآية":"Verse options",
+"درس الأسبوع وأسئلته":"This week’s lesson and questions",
+"درس الأسبوع:":"This week’s lesson:",
+"درس جديد":"New lesson",
+"درس جديد –":"New lesson –",
+"درس للتجربة، يختفي أول ما الخادم يضيف درس للمرحلة.":"Sample lesson – it disappears once a servant adds a lesson for this stage.",
+"دروس سابقة":"Previous lessons",
+"دقيقة.":"minutes.",
+"دلال أسبوع الآلام":"Dalal of Holy Week (Pascha)",
+"ده هيتضاف قريباً إن شاء الله":"This will be added soon, God willing",
+"رجوع للتلقائي":"Back to automatic",
+"رفض":"Reject",
+"رفض طلب":"Reject request of",
+"رفع بخور باكر":"Matins Raising of Incense",
+"رفع بخور عشية":"Vespers Raising of Incense",
+"رقم العضو الجديد":"New member’s number",
+"رقم غير مسجّل":"Unregistered number",
+"رقم مضاف بدون اسم":"Number added without a name",
+"رقم من ملف الأسرة للقائمة؟":"numbers from the family file to the list?",
+"رمادي":"Grey",
+"سجّل خروج وادخل تاني، وبعدها احذف الحساب.":"Sign out and back in, then delete the account.",
+"سفر":"Book",
+"سفر معين":"A specific book",
+"سلام ونعمة":"Grace and peace",
+"سنكسار اليوم":"Today’s Synaxarium",
+"سنكسار يوم":"Synaxarium of",
+"سير القديسين":"Lives of the saints",
+"سير القديسين لكل يوم":"Lives of the saints for each day",
+"شخص في قائمة الأسرة: مسجّل":"people in the family list: registered",
+"شعار مجموعة مارمينا والبابا كيرلس بالرياض":"St. Mina & Pope Kyrillos Group logo",
+"شيل":"Remove",
+"صباح الخير ☀️":"Good morning ☀️",
+"مساء الخير 🌙":"Good evening 🌙",
+"صلاة":"Prayer",
+"صلاة السجدة":"Kneeling Prayers",
+"صلوات":"Prayers",
+"صلوات السواعي":"Agpeya hours",
+"صلوات السواعي السبع":"The seven canonical hours",
+"صلوات السواعي. الساعة المناسبة للوقت الحالي محددة بإطار ذهبي.":"Canonical hours. The hour for the current time has a gold frame.",
+"صلوات القسمة":"Fraction prayers",
+"ضيف أسماء أولاد الفصل علشان تسجّل حضورهم.":"Add the class children’s names to record attendance.",
+"ضيف اسم أسرة أو شخص مش مسجّل في التطبيق":"Add a family or person not registered in the app",
+"طلب صلاة":"Prayer request",
+"طلب يوم":"requested on",
+"طلبات إلغاء الرقم السري":"PIN reset requests",
+"طلبات التسجيل":"Registration requests",
+"طلبات الصلاة":"Prayer requests",
+"عدد الأرقام في قائمة الأسرة:":"Numbers in the family list:",
+"عدد المسجلين:":"Registered:",
+"عدد النتائج:":"Results:",
+"عرض":"View",
+"عشية الأحد":"Sunday eve",
+"عشية وباكر والقداس":"Vespers, Matins and Liturgy",
+"على الآيفون لازم الأول تثبّت التطبيق: افتحه من Safari ← زر المشاركة ← \"إضافة إلى الشاشة الرئيسية\"، وبعدين افتحه من الأيقونة وفعّل الإشعارات من هناك.":"On iPhone you first need to install the app: open it in Safari → Share → “Add to Home Screen”, then open it from the icon and turn on notifications there.",
+"على الآيفون: ثبّت التطبيق الأول من Safari (زر المشاركة ← إضافة إلى الشاشة الرئيسية)، وافتحه من الأيقونة وفعّل الإشعارات من هنا.":"On iPhone: install the app from Safari first (Share → Add to Home Screen), open it from the icon and turn on notifications here.",
+"عن التطبيق":"About the app",
+"عنوان الدرس":"Lesson title",
+"عنوان الموعد":"Event title",
+"غاب":"Absent",
+"فاضية.":"is empty.",
+"فصل:":"Class:",
+"فصلك:":"Your class:",
+"فصلي":"My class",
+"فعّل":"Turn on",
+"فعّل الإشعارات":"Turn on notifications",
+"فعّل الإشعارات علشان توصلك آية اليوم على الموبايل":"Turn on notifications to get the verse of the day on your phone",
+"فعّلها علشان آية اليوم توصلك على الموبايل حتى والتطبيق مقفول":"Turn them on to get the verse of the day even when the app is closed",
+"قائمة أرقام الأسرة":"Family numbers list",
+"قداس الكلمة وقداس المؤمنين":"Liturgy of the Word and of the Faithful",
+"قراءات اليوم":"Today’s readings",
+"قراءات اليوم: عشية وباكر والقداس":"Today’s readings: Vespers, Matins and Liturgy",
+"قراءات هذا اليوم غير متاحة في هذه النسخة.":"Readings for this day aren’t available in this version.",
+"كل الأسفار":"All books",
+"كل جمعة الساعة ٧:٠٠ مساءً":"Every Friday at 7:00 PM",
+"كل صلوات الكنيسة في مكان واحد":"All the church prayers in one place",
+"كل فصول مدارس الأحد":"All Sunday School classes",
+"كلمة أو جزء من آية":"A word or part of a verse",
+"كلمة البحث":"Search term",
+"لا توجد سيرة مسجلة لهذا اليوم.":"No saint’s life recorded for this day.",
+"لا توجد طلبات.":"No requests.",
+"لا توجد مواعيد قادمة.":"No upcoming events.",
+"لا توجد نتائج. جرّب كلمة أقصر.":"No results. Try a shorter word.",
+"لا يوجد درس بعد":"No lesson yet",
+"لا يوجد درس لهذه المرحلة بعد.":"No lesson for this stage yet.",
+"لسه ماسجّلش":"Not registered yet",
+"لسه مفيش حد في المجموعة. ضيف الأسماء من تحت، أو هيظهروا لوحدهم أول ما يسجّلوا.":"No one in the group yet. Add names below, or they’ll appear once they register.",
+"لسه مفيش درس منك للفصل ده، والظاهر درس تجريبي. ضيف درس الأسبوع.":"You haven’t added a lesson for this class yet – a sample is shown. Add this week’s lesson.",
+"لسه موضوع الاجتماع ماتنشرش.":"The meeting topic hasn’t been published yet.",
+"لغة البحث":"Search language",
+"لغة النص":"Text language",
+"لم تحفظ آيات بعد. اضغط على أي آية أثناء القراءة لحفظها.":"No saved verses yet. Tap any verse while reading to save it.",
+"لم يجب أحد بعد.":"No one has answered yet.",
+"لم يُحدد الفصل":"Class not set",
+"لوحة الأمين العام":"General Secretary panel",
+"لون الخلفية":"Background colour",
+"ليلة":"Eve",
+"ليلي":"Night",
+"ماتفعّلتش الإشعارات":"Notifications weren’t turned on",
+"متابعة التسجيل":"Registration tracking",
+"مثال: خدمة الترتيب الأسبوع ده لأسرة ماريا وسامح":"Example: this week’s hospitality is by Maria & Sameh’s family",
+"مثال: ميلاد يسوع في بيت لحم":"Example: Jesus’ birth in Bethlehem",
+"مجموعات الافتقاد":"Visitation groups",
+"مجموعة الافتقاد: بدون":"Visitation group: none",
+"محاولات كتير غلط. جرّب تاني بعد":"Too many wrong attempts. Try again in",
+"محاولات.":"attempts.",
+"محتاج اختيارين على الأقل.":"At least two options are needed.",
+"محتاج افتقاد":"Needs a visit",
+"مراجع القراءات متاحة من ١ ديسمبر ٢٠٢٦ حتى نهاية ٢٠٢٨، والنص من ترجمة فاندايك.":"Reading references are available from 1 December 2026 to the end of 2028; text from the Van Dyke translation.",
+"مراجع القطمارس من Light and Logos (andraws.net) بترخيص":"Katameros references from Light and Logos (andraws.net) under licence",
+"مستني موافقة":"Awaiting approval",
+"مسح":"Clear",
+"مسح موضوع وترتيب الاجتماع؟":"Clear the meeting topic and order?",
+"مفعّلة: آية اليوم هتوصلك على الموبايل كل يوم.":"On: you’ll get the verse of the day on your phone every day.",
+"مفعّلة: هتوصلك آية اليوم، وإشعار بأي طلب تسجيل أو طلب صلاة أو طلب إلغاء رقم سري.":"On: you’ll get the verse of the day, and a notification for any registration, prayer or PIN-reset request.",
+"مفيش أسماء هنا.":"No names here.",
+"مفيش ترتيبات للأسبوع ده لسه.":"No arrangements for this week yet.",
+"من إنجيل":"From the Gospel of",
+"من الفصل؟":"from the class?",
+"من المجموعة؟":"from the group?",
+"من غير مجموعة افتقاد (حددها من الخانة اللي جنب اسمه)":"without a visitation group (set it in the box next to their name)",
+"موضوع الاجتماع":"Meeting topic",
+"نتيجتك":"Your score",
+"نتيجتك:":"Your score:",
+"نسخ":"Copy",
+"نسخ الآية":"Copy verse",
+"نسخ تقليدي":"Traditional script",
+"نسخ رسالة الآية للواتساب":"Copy verse message for WhatsApp",
+"نشر الدرس":"Publish lesson",
+"نشر الرسالة":"Publish message",
+"نشر للأسرة":"Publish to family",
+"نص الترتيب":"Arrangement text",
+"نص الدرس":"Lesson text",
+"نص الرسالة الأسبوعية":"Weekly message text",
+"نص السؤال":"Question text",
+"نص للتجربة؛ الأمين العام ينشر الرسالة كل أسبوع.":"Sample text – the General Secretary publishes the message weekly.",
+"نطاق البحث":"Search scope",
+"نعم":"Yes",
+"نوع الخط":"Font",
+"نُشرت يوم":"Published on",
+"هذا السفر ضمن الأسفار القانونية الثانية، وغير موجود في ترجمة فاندايك.":"This book is deuterocanonical and isn’t in the Van Dyke translation.",
+"هنا التسبحة الثابتة اللي بتتصلّى في سهرات كيهك. الإبصاليات والذكصولوجيات الكيهكية الخاصة هتتضاف لما نلاقي نص موثوق مسموح بنشره.":"This is the fixed Psalmody prayed in the Kiahk vigils. The special Kiahk psalis and doxologies will be added once we find a reliable text we may publish.",
+"واضح ومريح":"Clear & comfortable",
+"ورقي":"Paper",
+"وصل طلبك للأمين العام، الرب يسمع":"Your request reached the General Secretary – the Lord hears",
+"وصلت آية اليوم":"The verse of the day has arrived",
+"وصلت آية اليوم الساعة":"The verse of the day arrived at",
+"وقت وصول آية اليوم للمسجلين":"Time the verse of the day is sent",
+"أبيض":"White",
+"يدخل على \"عندي كود من الأمين العام\" ويكتب رقمه والكود ويختار رقم سري جديد. الكود مش هيظهر تاني.":"They tap “I have a code from the General Secretary”, enter their number and the code, and choose a new PIN. The code won’t be shown again.",
+"يوم الاجتماع (الجمعة)":"Meeting day (Friday)",
+"يُصلى صباحاً قبل القداس":"Prayed in the morning before the Liturgy",
+"يُصلى عند الغروب":"Prayed at sunset",
+"١٠ – ١١ سنة":"10 – 11 years",
+"١٢ – ١٤ سنة":"12 – 14 years",
+"١٥ – ١٧ سنة":"15 – 17 years",
+"١٨ سنة فأكثر":"18 years and over",
+"٣ – ٥ سنوات":"3 – 5 years",
+"٦ – ٧ سنوات":"6 – 7 years",
+"٨ – ٩ سنوات":"8 – 9 years",
+"١٢ ظهراً":"12 noon",
+"١٢ ليلاً":"12 midnight",
+"٣ عصراً":"3 PM",
+"٥ مساءً":"5 PM",
+"٦ صباحاً":"6 AM",
+"٦ مساءً":"6 PM",
+"٩ صباحاً":"9 AM",
+"٤٠ يوماً":"40 days",
+"٤٣ يوماً":"43 days",
+"٥٥ يوماً":"55 days",
+"– آخر افتقاد:":"– last visit:",
+"– أمين خدمة مدارس الأحد:":"– Sunday School Head:",
+"– الإصحاح":"– Chapter",
+"– الساعة ٧:٠٠ مساءً":"– 7:00 PM",
+"– حضر":"– present",
+"– خدام افتقاد:":"– Visitation servants:",
+"– خدام الاجتماع:":"– Meeting servants:",
+"– خدام مدارس الأحد:":"– Sunday School servants:",
+"– سلام ونعمة يا":"– Grace and peace,",
+"– طلب يوم":"– requested on",
+"– عيد العنصرة القادم:":"– next Pentecost:",
+"– لسه ماسجّلش":"– not registered yet",
+"– مخدومين:":"– Members:",
+"– مستني موافقة":"– awaiting approval",
+"– منهم":"– of whom",
+"⛪ الاجتماع":"⛪ Meeting",
+"✓ الرقم موجود في قائمة الأسرة":"✓ The number is in the family list",
+"✝️ آية اليوم –":"✝️ Verse of the day –",
+"⭐ النهارده –":"⭐ Today –",
+"🌱 أول يوم في سلسلتك مع آية اليوم – ارجع بكرة!":"🌱 Day one of your verse streak – come back tomorrow!",
+"🎉 برافو!":"🎉 Well done!",
+"🔔 اتفعّلت الإشعارات":"🔔 Notifications on",
+"🔔 الإشعارات على الموبايل":"🔔 Phone notifications",
+"🔔 وصلت آية اليوم":"🔔 The verse of the day has arrived",
+"نشره:":"Posted by:",
+"خادم الترانيم والكورال":"Hymns & choir servant",
+"خدمة الترانيم والكورال":"Hymns & choir service",
+"🎵 خدمة الترانيم والكورال":"🎵 Hymns & Choir Service",
+"عايز ترنيمة معينة؟ اطلبها وهتوصل لخدام الترانيم والكورال.":"Want a particular hymn? Request it and it will reach the hymns & choir servants.",
+"اسم الترنيمة":"Hymn name",
+"ملاحظة (اختياري): المناسبة أو جزء من كلماتها":"Note (optional): the occasion or some of its words",
+"ملاحظة":"Note",
+"اطلب الترنيمة":"Request hymn",
+"طلبات الترانيم من الأسرة":"Hymn requests from the family",
+"ترانيم الأسبوع المقترحة":"Suggested hymns this week",
+"اسم الترنيمة المقترحة":"Suggested hymn name",
+"لينك (اختياري)":"Link (optional)",
+"لينك الترنيمة":"Hymn link",
+"إضافة الاقتراح":"Add suggestion",
+"اقتراحات الأسابيع اللي فاتت":"Previous weeks’ suggestions",
+"كلام خدام الترانيم":"Hymn servants’ chat",
+"اكتب رسالة لخدام الترانيم":"Write to the hymn servants",
+"رسالة لخدام الترانيم":"Message to hymn servants",
+"طلباتك":"Your requests",
+"✓ خدام الترانيم شافوا طلبك":"✓ The hymn servants have seen your request",
+"⏳ وصل لخدام الترانيم":"⏳ Sent to the hymn servants",
+"حذف الطلب":"Delete request",
+"✓ تم":"✓ Done",
+"🔗 اسمعها":"🔗 Listen",
+"لسه مفيش اقتراحات للأسبوع ده.":"No suggestions for this week yet.",
+"حذف الرسالة":"Delete message",
+"ابدأوا الكلام هنا: اقتراحات، بروفات، توزيع الترانيم…":"Start talking here: suggestions, rehearsals, assigning hymns…",
+"حذف طلب الترنيمة؟":"Delete the hymn request?",
+"حذف؟":"Delete?",
+"اكتب اسم الترنيمة":"Write the hymn name",
+"وصل طلبك لخدام الترانيم والكورال 🎵":"Your request reached the hymns & choir servants 🎵",
+"اللينك لازم يبدأ بـ https://":"The link must start with https://",
+"اتضاف الاقتراح":"Suggestion added",
+"– خدام الترانيم والكورال:":"– Hymns & choir servants:",
+"🌐 لغة التطبيق":"🌐 App language",
+"الإشعارات هتوصلك بنفس لغة التطبيق.":"Notifications will reach you in the app’s language.",
+"اتغيّرت لغة التطبيق":"App language changed",
+"التكوين":"Genesis",
+"الخروج":"Exodus",
+"اللاويين":"Leviticus",
+"العدد":"Numbers",
+"التثنية":"Deuteronomy",
+"يشوع":"Joshua",
+"القضاة":"Judges",
+"راعوث":"Ruth",
+"صموئيل الأول":"1 Samuel",
+"صموئيل الثاني":"2 Samuel",
+"الملوك الأول":"1 Kings",
+"الملوك الثاني":"2 Kings",
+"أخبار الأيام الأول":"1 Chronicles",
+"أخبار الأيام الثاني":"2 Chronicles",
+"عزرا":"Ezra",
+"نحميا":"Nehemiah",
+"أستير":"Esther",
+"أيوب":"Job",
+"الأمثال":"Proverbs",
+"الجامعة":"Ecclesiastes",
+"نشيد الأنشاد":"Song of Songs",
+"إشعياء":"Isaiah",
+"إرميا":"Jeremiah",
+"مراثي إرميا":"Lamentations",
+"حزقيال":"Ezekiel",
+"دانيال":"Daniel",
+"هوشع":"Hosea",
+"يوئيل":"Joel",
+"عاموس":"Amos",
+"عوبديا":"Obadiah",
+"يونان":"Jonah",
+"ميخا":"Micah",
+"ناحوم":"Nahum",
+"حبقوق":"Habakkuk",
+"صفنيا":"Zephaniah",
+"حجي":"Haggai",
+"زكريا":"Zechariah",
+"ملاخي":"Malachi",
+"متى":"Matthew",
+"مرقس":"Mark",
+"لوقا":"Luke",
+"يوحنا":"John",
+"أعمال الرسل":"Acts",
+"رومية":"Romans",
+"كورنثوس الأولى":"1 Corinthians",
+"كورنثوس الثانية":"2 Corinthians",
+"غلاطية":"Galatians",
+"أفسس":"Ephesians",
+"فيلبي":"Philippians",
+"كولوسي":"Colossians",
+"تسالونيكي الأولى":"1 Thessalonians",
+"تسالونيكي الثانية":"2 Thessalonians",
+"تيموثاوس الأولى":"1 Timothy",
+"تيموثاوس الثانية":"2 Timothy",
+"تيطس":"Titus",
+"فليمون":"Philemon",
+"العبرانيين":"Hebrews",
+"يعقوب":"James",
+"بطرس الأولى":"1 Peter",
+"بطرس الثانية":"2 Peter",
+"يوحنا الأولى":"1 John",
+"يوحنا الثانية":"2 John",
+"يوحنا الثالثة":"3 John",
+"يهوذا":"Jude",
+"رؤيا يوحنا":"Revelation",
+"أ":"A",
+"أ. مايكل موريس":"Mr. Michael Morris",
+"جينا وأوليفيا":"Gina & Olivia",
+"انجي ومهران":"Angie & Mehran",
+"ماريا وسامح":"Maria & Sameh",
+"العزاب":"Singles",
+"عائلات":"Families",
+"أحد":"Sunday",
+"الأحد":"Sunday",
+"إرسال الطلب":"Send request",
+"إلغاء":"Cancel",
+"اجتماع":"Meeting",
+"اختار الفصل":"Choose class",
+"الأسرة":"Family",
+"الأول":"1st",
+"الرقم":"Number",
+"المجموعة":"Group",
+"تم":"Done",
+"رجوع":"Back",
+"ص":"AM",
+"م":"PM",
+"مدارس الأحد":"Sunday School",
+"مسجّل":"Registered",
+"من":"of",
+"موافقة":"Approve",
+"إرسال":"Send"
 };
 const ENRX=[[/^الرقم السري غلط\. باقي (.+) محاولات\.$/,m=>'Wrong PIN. '+toLat(m[1])+' attempts left.'],[/^محاولات كتير غلط\. جرّب تاني بعد (.+) دقيقة\.$/,m=>'Too many wrong attempts. Try again in '+toLat(m[1])+' minutes.']];
 const toLat=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
 let ALANG=store.get('authLang','ar');
-function tr(a){if(ALANG!=='en')return a;if(EN[a])return EN[a];for(const [r,f] of ENRX){const m=a.match(r);if(m)return f(m)}return a}
-const ORIG=new WeakMap();
-function applyAuthLang(){
-  const root=$('auth');root.setAttribute('dir',ALANG==='en'?'ltr':'rtl');root.setAttribute('lang',ALANG);
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
-  while(n=w.nextNode()){if(!ORIG.has(n))ORIG.set(n,n.nodeValue);const o=ORIG.get(n);const t=o.trim();if(!t)continue;n.nodeValue=ALANG==='en'&&EN[t]?o.replace(t,EN[t]):o}
-  root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{for(const at of ['placeholder','aria-label']){if(!e.hasAttribute(at))continue;const k='o'+at.replace('-','');if(!e.dataset[k])e.dataset[k]=e.getAttribute(at);const o=e.dataset[k];e.setAttribute(at,ALANG==='en'?(EN[o]||o):o)}});
-  document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.al===ALANG));
-}
-document.querySelectorAll('#langSeg button').forEach(b=>b.addEventListener('click',()=>{ALANG=b.dataset.al;store.set('authLang',ALANG);if(ALANG==='en'&&!store.get('lang',null)){store.set('lang','both');lang='both'}applyAuthLang();document.querySelectorAll('#auth .err').forEach(e=>{e.textContent=''})}));
+const ORIG=new WeakMap(),WRT=new WeakMap();
+const PW_ONE=new Set(["أحد", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر", "توت", "بابه", "هاتور", "كيهك", "طوبة", "أمشير", "برمهات", "برمودة", "بشنس", "بؤونة", "أبيب", "مسرى", "النسيء", "اجتماع", "إصحاح", "آية", "التكوين", "الخروج", "اللاويين", "العدد", "التثنية", "يشوع", "القضاة", "راعوث", "صموئيل الأول", "صموئيل الثاني", "الملوك الأول", "الملوك الثاني", "أخبار الأيام الأول", "أخبار الأيام الثاني", "عزرا", "نحميا", "أستير", "أيوب", "المزامير", "الأمثال", "الجامعة", "نشيد الأنشاد", "إشعياء", "إرميا", "مراثي إرميا", "حزقيال", "دانيال", "هوشع", "يوئيل", "عاموس", "عوبديا", "يونان", "ميخا", "ناحوم", "حبقوق", "صفنيا", "حجي", "زكريا", "ملاخي", "متى", "مرقس", "لوقا", "يوحنا", "أعمال الرسل", "رومية", "كورنثوس الأولى", "كورنثوس الثانية", "غلاطية", "أفسس", "فيلبي", "كولوسي", "تسالونيكي الأولى", "تسالونيكي الثانية", "تيموثاوس الأولى", "تيموثاوس الثانية", "تيطس", "فليمون", "العبرانيين", "يعقوب", "بطرس الأولى", "بطرس الثانية", "يوحنا الأولى", "يوحنا الثانية", "يوحنا الثالثة", "يهوذا", "رؤيا يوحنا"]);
+let PWRX=null;
+function pwRx(){if(PWRX)return PWRX;const ks=Object.keys(EN).filter(k=>/[\u0621-\u064A]/.test(k)&&k.length>=3&&(k.includes(' ')||PW_ONE.has(k))).sort((a,b)=>b.length-a.length);PWRX=new RegExp('(?<![\\u0621-\\u064A])('+ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\u0621-\\u064A])','g');return PWRX}
+function trT(t,el){if(EN[t])return EN[t];for(const [r,f] of ENRX){const m=t.match(r);if(m)return f(m)}
+  if(el&&el.closest&&el.closest('[data-nt]'))return t;if(t.length>240)return t;
+  let v=t.replace(pwRx(),k=>EN[k]).replace(/([٠-٩\d]+:[٠-٩\d]+) ?(ص|م)(?![\u0621-\u064A])/g,(m,a,b)=>a+(b==='ص'?' AM':' PM'));return toLat(v)}
+function tr(a){if(ALANG!=='en')return a;const t=String(a).trim();return t?String(a).replace(t,trT(t)):a}
+function trNode(n){const cur=n.nodeValue;if(WRT.get(n)===cur)return;ORIG.set(n,cur);WRT.delete(n);if(ALANG!=='en')return;const t=cur.trim();if(!t||!/[\u0600-\u06FF]/.test(t))return;const p=n.parentElement;if(!p||p.closest('script,style,textarea'))return;const x=trT(t,p);if(x!==t){const v=cur.replace(t,x);WRT.set(n,v);n.nodeValue=v}}
+const TATTRS=['placeholder','aria-label','title'];
+function trAttr(e,at){const v=e.getAttribute(at);if(v==null)return;const k='o'+at.replace('-','');if(e.dataset['w'+k]===v)return;e.dataset[k]=v;delete e.dataset['w'+k];if(ALANG!=='en'||!/[\u0600-\u06FF]/.test(v))return;const x=trT(v.trim(),e);if(x!==v.trim()){e.dataset['w'+k]=x;e.setAttribute(at,x)}}
+function trWalk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trNode(n);if(root.nodeType===1){TATTRS.forEach(a=>trAttr(root,a));root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>TATTRS.forEach(a=>trAttr(e,a)))}}
+function trRestore(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(WRT.has(n)&&WRT.get(n)===n.nodeValue&&ORIG.has(n)){const o=ORIG.get(n);WRT.delete(n);n.nodeValue=o}}
+  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>TATTRS.forEach(at=>{const k='o'+at.replace('-','');if(e.dataset['w'+k]&&e.getAttribute(at)===e.dataset['w'+k]){delete e.dataset['w'+k];e.setAttribute(at,e.dataset[k])}}))}
+const trMO=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trAttr(m.target,m.attributeName);else m.addedNodes.forEach(n=>{if(n.nodeType===3)trNode(n);else if(n.nodeType===1)trWalk(n)})}});
+function setAppLang(l,quiet){const ch=l!==ALANG;ALANG=l;store.set('authLang',l);const H=document.documentElement;H.lang=l;H.dir=l==='en'?'ltr':'rtl';
+  if(l==='en')trWalk(document.body);else trRestore();
+  document.querySelectorAll('#langSeg button,#appLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.al===l));
+  if(ch&&!quiet&&typeof ME!=='undefined'&&ME&&store.get('push.tok.'+ME.h,'')&&typeof saveTok==='function')saveTok(store.get('push.tok.'+ME.h,'')).catch(()=>{})}
+function applyAuthLang(){setAppLang(ALANG,true)}
+document.querySelectorAll('#appLang button').forEach(b=>b.addEventListener('click',()=>{setAppLang(b.dataset.al);toast('اتغيّرت لغة التطبيق')}));
+trMO.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TATTRS});
+setAppLang(ALANG,true);
+document.querySelectorAll('#langSeg button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.al==='en'&&!store.get('lang',null)){store.set('lang','both');lang='both'}setAppLang(b.dataset.al);document.querySelectorAll('#auth .err').forEach(e=>{e.textContent=''})}));
 
 /* ---------- accounts & roles ---------- */
-const ROLES={member:'مخدوم',ssh:'أمين خدمة مدارس الأحد',ss:'خادم مدارس الأحد',visit:'خادم افتقاد',mt:'خادم الاجتماع',admin:'الأمين العام'};
+const ROLES={member:'مخدوم',ssh:'أمين خدمة مدارس الأحد',ss:'خادم مدارس الأحد',visit:'خادم افتقاد',mt:'خادم الاجتماع',ch:'خادم الترانيم والكورال',admin:'الأمين العام'};
 const GRP=[{k:'single',n:'العزاب – أ. مايكل موريس'},{k:'gina',n:'عائلات – جينا وأوليفيا'},{k:'angie',n:'عائلات – انجي ومهران'},{k:'maria',n:'عائلات – ماريا وسامح'}];
 const grpName=k=>GRP.find(g=>g.k===k)?.n||'';
 const CLASSES={h:'حضانة',p1:'أولى وتانية ابتدائي',p3:'تالتة ورابعة ابتدائي',p5:'خامسة وسادسة ابتدائي',e:'إعدادي',s:'ثانوي',u:'جامعة وخريجين'};
-const scopeTxt=x=>x.role==='mt'?'خدمة الاجتماع':x.role==='ssh'?'كل فصول مدارس الأحد':x.role==='ss'?(x.cls?'فصل: '+CLASSES[x.cls]:'لم يُحدد الفصل'):(x.group?grpName(x.group):'');
+const scopeTxt=x=>x.role==='mt'?'خدمة الاجتماع':x.role==='ch'?'خدمة الترانيم والكورال':x.role==='ssh'?'كل فصول مدارس الأحد':x.role==='ss'?(x.cls?'فصل: '+CLASSES[x.cls]:'لم يُحدد الفصل'):(x.group?grpName(x.group):'');
 const myScope=x=>x.role==='member'?'':scopeTxt(x);
 const ADMIN_PHONE='+966565706664';
 
@@ -731,7 +1418,7 @@ const saveFail=e=>toast(failMsg(e));
 /* نسخة محلية من بيانات السيرفر، بتتحدث لوحدها */
 const C={me:null,allow:{},users:{},pub:{},lessons:{},answers:{},classes:{},groups:{},prayers:{},resets:{},allowN:null};
 let unsubs=[];
-function stopListeners(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];for(const k of ['allow','users','pub','lessons','answers','classes','groups','prayers','resets'])C[k]={};C.allowN=null}
+function stopListeners(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];for(const k of ['allow','users','pub','lessons','answers','classes','groups','prayers','resets','hymns','choir'])C[k]={};C.allowN=null}
 let refreshT=null;
 function dataChanged(){clearTimeout(refreshT);refreshT=setTimeout(()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest('#app')){a.addEventListener('blur',dataChanged,{once:true});return}softRefresh()},250)}
 function listenCol(q,key,map=x=>x){unsubs.push(F.onSnapshot(q,s=>{const o={};s.forEach(d=>{o[d.id]=map({...d.data(),_id:d.id})});C[key]=o;dataChanged()},()=>{}))}
@@ -740,6 +1427,7 @@ function startListeners(){
   stopListeners();const r=ME.role;
   for(const id of ['weekly','events','notes','cfg','votd','meeting'])listenDoc(D('pub',id),v=>{C.pub[id]=v});
   listenCol(F.collection(fdb,'lessons'),'lessons');
+  if(isChoir()){listenCol(F.collection(fdb,'hymnReq'),'hymns');listenCol(F.collection(fdb,'choir'),'choir')}else listenCol(F.query(F.collection(fdb,'hymnReq'),F.where('by','==',ME.h)),'hymns');
   if(r==='admin'){listenCol(F.collection(fdb,'answers'),'answers');listenCol(F.collection(fdb,'users'),'users');listenCol(F.collection(fdb,'prayers'),'prayers');listenCol(F.collection(fdb,'resets'),'resets');
     for(const k of Object.keys(CLASSES))listenDoc(D('classes',k),v=>{C.classes[k]=v||{}});for(const g of GRP)listenDoc(D('groups',g.k),v=>{C.groups[g.k]=v||{}});listenCol(F.collection(fdb,'allow'),'allow',x=>{C.allowN=null;return x})}
   else{
@@ -869,7 +1557,7 @@ let fbMsg=null,pushChecked=false;
 async function pushOk(){try{return 'serviceWorker' in navigator&&'Notification' in window&&'PushManager' in window&&await F.isSupported()}catch(e){return false}}
 async function pushState(){if(!ME)return 'off';if(!await pushOk())return IS_IOS&&!STANDALONE?'ios':'no';if(Notification.permission==='denied')return 'denied';return Notification.permission==='granted'&&store.get('push.on.'+ME.h,false)?'on':'off'}
 async function pushToken(){const reg=await navigator.serviceWorker.ready;fbMsg=fbMsg||F.getMessaging(fbApp);return F.getToken(fbMsg,{vapidKey:VAPID,serviceWorkerRegistration:reg})}
-async function saveTok(t){const old=store.get('push.tok.'+ME.h,'');if(old&&old!==t){try{await F.deleteDoc(D('tokens',old))}catch(e){}}await F.setDoc(D('tokens',t),{h:ME.h,role:ME.role,at:iso(new Date())});store.set('push.tok.'+ME.h,t)}
+async function saveTok(t){const old=store.get('push.tok.'+ME.h,'');if(old&&old!==t){try{await F.deleteDoc(D('tokens',old))}catch(e){}}try{await F.setDoc(D('tokens',t),{h:ME.h,role:ME.role,at:iso(new Date()),l:ALANG==='en'?'en':'ar'})}catch(e){await F.setDoc(D('tokens',t),{h:ME.h,role:ME.role,at:iso(new Date())})};store.set('push.tok.'+ME.h,t)}
 async function pushOn(){
   const st=await pushState();
   if(st==='ios'){await ask('على الآيفون لازم الأول تثبّت التطبيق: افتحه من Safari ← زر المشاركة ← "إضافة إلى الشاشة الرئيسية"، وبعدين افتحه من الأيقونة وفعّل الإشعارات من هناك.');return}
@@ -1133,7 +1821,7 @@ function showPrayers(){
   $('tsbH').textContent=lastBook==='tsbk'?'الإبصلمودية الكيهكية':'الإبصلمودية السنوية';
   $('kiahkNote').textContent=lastBook==='tsbk'?'هنا التسبحة الثابتة اللي بتتصلّى في سهرات كيهك. الإبصاليات والذكصولوجيات الكيهكية الخاصة هتتضاف لما نلاقي نص موثوق مسموح بنشره.':'';
 }
-function lineHtml(x){if(typeof x==='string')return `<p>${esc(x).replace(/\n/g,'<br>')}</p>`;if(x.rb)return `<p class="rbl">${esc(x.t)}</p>`;return `<p class="${x.r?'resp':''}">${x.s?`<span class="spk">${esc(x.s)}:</span>`:''}${esc(x.t).replace(/\n/g,'<br>')}</p>`}
+function lineHtml(x){if(typeof x==='string')return `<p data-nt>${esc(x).replace(/\n/g,'<br>')}</p>`;if(x.rb)return `<p class="rbl" data-nt>${esc(x.t)}</p>`;return `<p data-nt class="${x.r?'resp':''}">${x.s?`<span class="spk">${esc(x.s)}:</span>`:''}${esc(x.t).replace(/\n/g,'<br>')}</p>`}
 async function itemHtml(it,id){
   let h=`<h3 class="pt" id="${id}">${esc(it.t)}</h3>`;
   if(it.rb)h+=`<p class="muted">${esc(it.rb)}</p>`;
@@ -1332,8 +2020,42 @@ $('mtCancel').addEventListener('click',()=>{$('mtEdit').classList.add('hide');re
 $('mtSave').addEventListener('click',()=>{if(!canMeet())return;const topic=$('mtTopic').value.trim().slice(0,200),order=$('mtOrder').value.trim().slice(0,3000);if(!topic&&!order){toast('اكتب الموضوع أو الترتيب');return}
   const m=sget('meeting',null);const date=m&&m.date>=iso(new Date())?m.date:iso(nextMeeting());sset('meeting',{date,topic,order,by:ME.name,d:iso(new Date())});$('mtEdit').classList.add('hide');toast('اتنشر موضوع الاجتماع للأسرة');renderMeeting()});
 $('mtClear').addEventListener('click',async()=>{if(!await ask('مسح موضوع وترتيب الاجتماع؟'))return;sset('meeting',null);$('mtEdit').classList.add('hide');renderMeeting()});
+/* ---------- خدمة الترانيم والكورال ---------- */
+const isChoir=()=>!!ME&&ME.status==='active'&&(ME.role==='admin'||ME.role==='ch');
+const nowTs=()=>new Date().toISOString();
+const shortDt=ts=>{const d=new Date(ts);return greg(d)+' '+AR(String(d.getHours()%12||12))+':'+AR(String(d.getMinutes()).padStart(2,'0'))+(d.getHours()<12?' ص':' م')};
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+function renderChoir(){
+  if(!ME)return;const ch=isChoir();$('chServ').classList.toggle('hide',!ch);
+  const H=Object.values(C.hymns||{}).sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+  const mine=H.filter(x=>x.by===ME.h);
+  $('hrMine').innerHTML=!ch&&mine.length?`<h4 class="chh">طلباتك</h4>`+mine.map(x=>`<div class="hr ${x.done?'done':''}"><div><b>${esc(x.t)}</b>${x.note?`<div class="muted">${esc(x.note)}</div>`:''}<div class="muted" style="font-size:13px">${x.done?'✓ خدام الترانيم شافوا طلبك':'⏳ وصل لخدام الترانيم'}</div></div><button class="x" data-hrd="${esc(x._id)}" aria-label="حذف الطلب">✕</button></div>`).join(''):'';
+  if(ch){
+    $('hrList').innerHTML=H.length?H.map(x=>`<div class="hr ${x.done?'done':''}"><div><b>${esc(x.t)}</b>${x.note?`<div class="muted">${esc(x.note)}</div>`:''}<div class="muted" style="font-size:13px">${esc(x.name||'')} – ${shortDt(x.at)}</div></div><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" data-hrk="${esc(x._id)}">${x.done?'رجوع':'✓ تم'}</button><button class="btn ghost sm" data-hrd="${esc(x._id)}">حذف</button></div></div>`).join(''):'<p class="muted">لا توجد طلبات.</p>';
+    const all=Object.values(C.choir||{});const wk=iso(nextMeeting());
+    const S=all.filter(x=>x.k==='sug').sort((a,b)=>(a.at||'').localeCompare(b.at||''));
+    const sugHtml=x=>`<div class="hr"><div><b>${esc(x.t)}</b>${safeUrl(x.link)?` <a href="${esc(x.link)}" target="_blank" rel="noopener">🔗 اسمعها</a>`:''}<div class="muted" style="font-size:13px">${esc(x.name||'')}</div></div>${x.by===ME.h||isAdmin()?`<button class="x" data-chd="${esc(x._id)}" aria-label="حذف">✕</button>`:''}</div>`;
+    $('sugWeek').textContent='اجتماع '+greg(parseIso(wk));
+    const cur=S.filter(x=>x.w===wk),old=S.filter(x=>x.w<wk).reverse().slice(0,40);
+    $('sugList').innerHTML=cur.length?cur.map(sugHtml).join(''):'<p class="muted">لسه مفيش اقتراحات للأسبوع ده.</p>';
+    $('sugOld').classList.toggle('hide',!old.length);
+    let lw='';$('sugOldList').innerHTML=old.map(x=>{const h=x.w!==lw?`<p class="muted" style="margin:10px 0 0"><b>اجتماع ${greg(parseIso(x.w))}</b></p>`:'';lw=x.w;return h+sugHtml(x)}).join('');
+    const M=all.filter(x=>x.k==='msg').sort((a,b)=>(a.at||'').localeCompare(b.at||'')).slice(-80);
+    const box=$('chatList');const atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<40;
+    box.innerHTML=M.length?M.map(x=>`<div class="msg ${x.by===ME.h?'me':''}"><div class="mb"><span>${esc(x.name||'')} – ${shortDt(x.at)}</span>${x.by===ME.h||isAdmin()?`<button data-chd="${esc(x._id)}" aria-label="حذف الرسالة">✕</button>`:''}</div><div style="white-space:pre-line">${esc(x.t)}</div></div>`).join(''):'<p class="muted">ابدأوا الكلام هنا: اقتراحات، بروفات، توزيع الترانيم…</p>';
+    if(atEnd||!box.dataset.seen){box.scrollTop=box.scrollHeight;box.dataset.seen=1}
+  }
+  document.querySelectorAll('#chCard [data-hrd]').forEach(b=>b.addEventListener('click',async()=>{if(!await ask('حذف طلب الترنيمة؟'))return;delete C.hymns[b.dataset.hrd];F.deleteDoc(D('hymnReq',b.dataset.hrd)).catch(saveFail);renderChoir()}));
+  document.querySelectorAll('#chCard [data-hrk]').forEach(b=>b.addEventListener('click',()=>{const x=C.hymns[b.dataset.hrk];if(!x)return;x.done=!x.done;F.updateDoc(D('hymnReq',x._id),{done:x.done}).catch(saveFail);renderChoir()}));
+  document.querySelectorAll('#chCard [data-chd]').forEach(b=>b.addEventListener('click',async()=>{if(!await ask('حذف؟'))return;delete C.choir[b.dataset.chd];F.deleteDoc(D('choir',b.dataset.chd)).catch(saveFail);renderChoir()}));
+}
+$('hrForm').addEventListener('submit',e=>{e.preventDefault();const t=$('hrTitle').value.trim().slice(0,150),note=$('hrNote').value.trim().slice(0,300);if(t.length<2){toast('اكتب اسم الترنيمة');return}
+  const r=F.doc(F.collection(fdb,'hymnReq'));const d={t,note,by:ME.h,name:ME.name,at:nowTs()};C.hymns[r.id]={...d,_id:r.id};F.setDoc(r,d).catch(saveFail);$('hrForm').reset();fx('pray',12);toast('وصل طلبك لخدام الترانيم والكورال 🎵');renderChoir()});
+function chAdd(d){const r=F.doc(F.collection(fdb,'choir'));d={...d,by:ME.h,name:ME.name,at:nowTs()};C.choir[r.id]={...d,_id:r.id};F.setDoc(r,d).catch(saveFail);renderChoir()}
+$('sugForm').addEventListener('submit',e=>{e.preventDefault();if(!isChoir())return;const t=$('sugT').value.trim().slice(0,150),link=$('sugL').value.trim().slice(0,300);if(t.length<2){toast('اكتب اسم الترنيمة');return}if(link&&!safeUrl(link)){toast('اللينك لازم يبدأ بـ https://');return}chAdd({k:'sug',t,w:iso(nextMeeting()),link});$('sugForm').reset();toast('اتضاف الاقتراح')});
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();if(!isChoir())return;const t=$('chatT').value.trim().slice(0,1000);if(!t)return;chAdd({k:'msg',t,w:'',link:''});$('chatT').value='';const b=$('chatList');setTimeout(()=>b.scrollTop=b.scrollHeight,30)});
 function renderNews(){
-  renderMeeting();
+  renderMeeting();renderChoir();
   const adm=isAdmin();document.querySelectorAll('#v-family .adm').forEach(e=>e.classList.toggle('hide',!adm));
   const w=sget('weekly',null);$('weekly').textContent=w?w.t:DEF_WEEKLY;$('weeklyNote').textContent=w?('نُشرت يوم '+greg(parseIso(w.d))):'نص للتجربة؛ الأمين العام ينشر الرسالة كل أسبوع.';
   const {all}=evList();
@@ -1396,10 +2118,10 @@ function renderSettings(){
   $('admTime').value=cfg().sendTime;
   renderAdmin();
 }
-function scopeOpts(role,x){if(role==='ss')return '<option value="">اختار الفصل</option>'+Object.entries(CLASSES).map(([k,v])=>`<option value="${k}" ${x.cls===k?'selected':''}>${v}</option>`).join('');if(role==='admin'||role==='ssh'||role==='mt')return '';return (role==='member'?'<option value="">مجموعة الافتقاد: بدون</option>':'<option value="">اختار المجموعة</option>')+GRP.map(g=>`<option value="${g.k}" ${x.group===g.k?'selected':''}>${esc(g.n)}</option>`).join('')}
-function roleSel(p,x,t){return `<select data-${t}="${esc(p)}" data-kind="role" aria-label="صفة ${esc(x.name)}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${x.role===k?'selected':''}>${v}</option>`).join('')}</select><select data-${t}="${esc(p)}" data-kind="scope" aria-label="الفصل أو المجموعة" class="${['admin','ssh','mt'].includes(x.role)?'hide':''}">${scopeOpts(x.role,x)}</select>`}
-function applySel(box,p,x,t){const q=k=>box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=${k}]`);x.role=q('role').value;const sc=q('scope').value;if(x.role==='ss'){x.cls=sc;x.group=''}else if(x.role==='ssh'||x.role==='mt'){x.cls='';x.group=''}else if(x.role!=='admin'){x.group=sc;x.cls=''}}
-function bindSel(box,t,onChange){box.querySelectorAll(`select[data-${t}]`).forEach(sel=>sel.addEventListener('change',()=>{const p=sel.dataset[t];if(sel.dataset.kind==='role'){const sc=box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=scope]`);sc.innerHTML=scopeOpts(sel.value,{});sc.classList.toggle('hide',['admin','ssh','mt'].includes(sel.value))}onChange&&onChange(p)}))}
+function scopeOpts(role,x){if(role==='ss')return '<option value="">اختار الفصل</option>'+Object.entries(CLASSES).map(([k,v])=>`<option value="${k}" ${x.cls===k?'selected':''}>${v}</option>`).join('');if(role==='admin'||role==='ssh'||role==='mt'||role==='ch')return '';return (role==='member'?'<option value="">مجموعة الافتقاد: بدون</option>':'<option value="">اختار المجموعة</option>')+GRP.map(g=>`<option value="${g.k}" ${x.group===g.k?'selected':''}>${esc(g.n)}</option>`).join('')}
+function roleSel(p,x,t){return `<select data-${t}="${esc(p)}" data-kind="role" aria-label="صفة ${esc(x.name)}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${x.role===k?'selected':''}>${v}</option>`).join('')}</select><select data-${t}="${esc(p)}" data-kind="scope" aria-label="الفصل أو المجموعة" class="${['admin','ssh','mt','ch'].includes(x.role)?'hide':''}">${scopeOpts(x.role,x)}</select>`}
+function applySel(box,p,x,t){const q=k=>box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=${k}]`);x.role=q('role').value;const sc=q('scope').value;if(x.role==='ss'){x.cls=sc;x.group=''}else if(x.role==='ssh'||x.role==='mt'||x.role==='ch'){x.cls='';x.group=''}else if(x.role!=='admin'){x.group=sc;x.cls=''}}
+function bindSel(box,t,onChange){box.querySelectorAll(`select[data-${t}]`).forEach(sel=>sel.addEventListener('change',()=>{const p=sel.dataset[t];if(sel.dataset.kind==='role'){const sc=box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=scope]`);sc.innerHTML=scopeOpts(sel.value,{});sc.classList.toggle('hide',['admin','ssh','mt','ch'].includes(sel.value))}onChange&&onChange(p)}))}
 let trkView='not';
 function trackPeople(){
   const byH={};for(const x of Object.values(C.users))byH[x._id]=x;if(ME)byH[ME.h]=ME;
@@ -1434,7 +2156,7 @@ function renderAdmin(){
   const act=ks.filter(p=>u[p].status==='active');
   $('allowCount').textContent='عدد الأرقام في قائمة الأسرة: '+AR(Object.keys(C.allow).length);renderTrack();
   const noG=act.filter(p=>u[p].role==='member'&&!u[p].group).length;
-  $('admCount').textContent='عدد المسجلين: '+AR(act.length)+(act.some(p=>u[p].role==='mt')?' – خدام الاجتماع: '+AR(act.filter(p=>u[p].role==='mt').length):'')+(act.some(p=>u[p].role==='ssh')?' – أمين خدمة مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ssh').length):'')+' – خدام مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ss').length)+' – خدام افتقاد: '+AR(act.filter(p=>u[p].role==='visit').length)+' – مخدومين: '+AR(act.filter(p=>u[p].role==='member').length)+(noG?' – منهم '+AR(noG)+' من غير مجموعة افتقاد (حددها من الخانة اللي جنب اسمه)':'');
+  $('admCount').textContent='عدد المسجلين: '+AR(act.length)+(act.some(p=>u[p].role==='mt')?' – خدام الاجتماع: '+AR(act.filter(p=>u[p].role==='mt').length):'')+(act.some(p=>u[p].role==='ch')?' – خدام الترانيم والكورال: '+AR(act.filter(p=>u[p].role==='ch').length):'')+(act.some(p=>u[p].role==='ssh')?' – أمين خدمة مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ssh').length):'')+' – خدام مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ss').length)+' – خدام افتقاد: '+AR(act.filter(p=>u[p].role==='visit').length)+' – مخدومين: '+AR(act.filter(p=>u[p].role==='member').length)+(noG?' – منهم '+AR(noG)+' من غير مجموعة افتقاد (حددها من الخانة اللي جنب اسمه)':'');
   $('admUsers').innerHTML=act.map(p=>`<div class="urow"><div class="who"><b>${esc(u[p].name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(p)}</div></div>${p===ME.phone?'<span class="muted">الأمين العام</span>':roleSel(p,u[p],'p')+`<button class="btn ghost sm" data-del="${esc(p)}">حذف</button>`}</div>`).join('');
   bindSel($('admUsers'),'p',p=>{const u=users();applySel($('admUsers'),p,u[p],'p');saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||''});toast((u[p].role==='ss'&&!u[p].cls)?'اختار الفصل من الخانة اللي جنبه':(u[p].role==='visit'&&!u[p].group)?'اختار المجموعة من الخانة اللي جنبه':'تم التعديل')});
   $('admUsers').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',async()=>{const u=users();if(!await ask('حذف حساب '+u[b.dataset.del].name+'؟'))return;removeUser(b.dataset.del);toast('تم حذف الحساب');renderAdmin()}));
