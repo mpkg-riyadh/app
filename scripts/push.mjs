@@ -30,7 +30,7 @@ const state = (await stateRef.get()).data() || {};
 
 // الأعضاء المفعّلين وأجهزتهم
 const users = {}; (await db.collection('users').get()).forEach(d => users[d.id] = d.data());
-const toks = []; (await db.collection('tokens').get()).forEach(d => { const u = users[d.data().h]; if (u && u.status === 'active') toks.push({ t: d.id, u, h: d.data().h, l: d.data().l === 'en' ? 'en' : 'ar' }); });
+const toks = []; (await db.collection('tokens').get()).forEach(d => { const u = users[d.data().h]; if (u && u.status === 'active') toks.push({ t: d.id, u, h: d.data().h, l: d.data().l === 'en' ? 'en' : 'ar', m: d.data().m === true }); });
 console.log(`today=${today} ${parts.hour}:${parts.minute} riyadh, active devices=${toks.length}`);
 
 // يبعت لكل لغة رسالتها: msg = { ar: {...}, en: {...} }
@@ -150,6 +150,37 @@ else {
         en: { title: `💬 ${CLS_EN[c] || c}` + (L.length > 1 ? ` – ${L.length} new messages` : ''), body: last.join('\n'), link: APP + '#school', tag: 'cc-' + c },
       });
       console.log(`class chat ${c}: ${L.length} msgs → ${n}/${to.length}`);
+    }
+  }
+}
+
+// ٨) شات مارمينا والبابا كيرلس: إشعار مجمّع لكل غير الأطفال (إلا اللي كاتم)، والإعلانات توصل للكل
+if (!state.gAt) patch.gAt = new Date().toISOString();
+else {
+  const msgs = (await db.collection('gchat').where('at', '>', state.gAt).get()).docs.map(d => d.data())
+    .sort((a, b) => a.at.localeCompare(b.at));
+  if (msgs.length) {
+    patch.gAt = msgs[msgs.length - 1].at;
+    const what = (x, l) => x.t ? x.t : x.th ? (l === 'en' ? '📷 Photo' : '📷 صورة') : x.loc ? (l === 'en' ? '📍 Location' : '📍 موقع') : '';
+    const line = (x, l) => `${x.name}: ${what(x, l)}`.slice(0, 160);
+    const chatters = toks.filter(x => x.u.role !== 'kid');
+    const anns = msgs.filter(x => x.ann === true), rest = msgs.filter(x => x.ann !== true);
+    for (const a of anns) {
+      const to = chatters.filter(x => x.h !== a.by);
+      const n = await sendL(to, {
+        ar: { title: '📣 إعلان في شات مارمينا', body: line(a, 'ar'), link: APP + '#chat', tag: 'gann-' + a.at },
+        en: { title: '📣 Announcement in Marmina chat', body: line(a, 'en'), link: APP + '#chat', tag: 'gann-' + a.at },
+      });
+      console.log(`chat announcement → ${n}/${to.length}`);
+    }
+    if (rest.length) {
+      const senders = new Set(rest.map(x => x.by));
+      const to = chatters.filter(x => !x.m && !(senders.size === 1 && senders.has(x.h)));
+      const n = await sendL(to, {
+        ar: { title: '💬 ' + (rest.length > 1 ? `${AR(rest.length)} رسايل جديدة في شات مارمينا` : 'رسالة جديدة في شات مارمينا'), body: rest.slice(-3).map(x => line(x, 'ar')).join('\n'), link: APP + '#chat', tag: 'gchat' },
+        en: { title: '💬 ' + (rest.length > 1 ? `${rest.length} new messages in Marmina chat` : 'New message in Marmina chat'), body: rest.slice(-3).map(x => line(x, 'en')).join('\n'), link: APP + '#chat', tag: 'gchat' },
+      });
+      console.log(`general chat: ${rest.length} msgs → ${n}/${to.length}`);
     }
   }
 }
