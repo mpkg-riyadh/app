@@ -441,6 +441,8 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
   html[lang=en] [data-nt],html[lang=en] [data-nt] *{unicode-bidi:plaintext;text-align:start}
   html[lang=en] #prPage{unicode-bidi:plaintext}
   html[lang=en] #votdText{display:none}
+  .loglist{max-height:460px;overflow:auto}.loglist .lg{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.loglist .lg span{display:block;font-size:12px;color:var(--muted,#777)}
+  .perms{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;width:100%}.perms label{display:flex;gap:8px;align-items:center;font-weight:400;margin:0}.perms input{width:auto;margin:0}
   .chh{margin:18px 0 8px;font-size:17px;color:var(--accent,#6b1c28)}
   .chat{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;padding:4px}
   .msg{max-width:85%;padding:8px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);align-self:flex-start}
@@ -531,19 +533,19 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
     <div class="row" style="margin-top:16px"><button class="btn ghost" id="logout">تسجيل الخروج</button><button class="btn ghost" id="delAcc">حذف حسابي</button></div>
 
     <section id="adminBox" class="adm hide" style="margin-top:28px">
-      <h2 style="font-size:24px">لوحة الأمين العام</h2>
+      <h2 style="font-size:24px" id="admTitle">لوحة الأمين العام</h2>
       <div class="card" id="reqCard"><h3>طلبات التسجيل</h3><div id="admReqs"></div></div>
       <div class="card" id="trkCard"><h3>متابعة التسجيل</h3><p class="muted" style="margin-top:0" id="trkSum"></p>
         <div class="seg" id="trkSeg" role="group" aria-label="عرض"><button type="button" data-t="not" aria-pressed="true">لسه ماسجّلش</button><button type="button" data-t="wait" aria-pressed="false">مستني موافقة</button><button type="button" data-t="reg" aria-pressed="false">مسجّل</button></div>
         <input id="trkQ" type="search" placeholder="بحث بالاسم" aria-label="بحث بالاسم" style="margin-bottom:10px"><div id="trkList"></div></div>
-      <div class="card"><h3>قائمة أرقام الأسرة</h3><p class="muted" style="margin-top:0" id="allowCount"></p><p class="muted">التسجيل مقفول على أرقام ملف الأسرة. لو عضو جديد أو رقمه اتغير، ضيف رقمه هنا الأول:</p>
-        <div class="phone"><select id="aaCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="aaPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" aria-label="رقم العضو الجديد"></div>
+      <div class="card" id="allowCard"><h3>قائمة أرقام الأسرة</h3><p class="muted" style="margin-top:0" id="allowCount"></p><p class="muted">التسجيل مقفول على أرقام ملف الأسرة. لو عضو جديد أو رقمه اتغير، ضيف رقمه هنا الأول:</p>
+        <div id="aaBox"><div class="phone"><select id="aaCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="aaPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" aria-label="رقم العضو الجديد"></div>
         <input id="aaName" placeholder="اسم صاحب الرقم" aria-label="اسم صاحب الرقم" style="margin-top:8px">
         <button class="btn" id="aaAdd" style="margin-top:8px">إضافة الرقم لقائمة الأسرة</button>
         <div id="aaInvite" class="hide" style="margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px"><p style="margin:0 0 8px" id="aaInvTxt"></p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" id="aaWa" target="_blank" rel="noopener">ابعت دعوة واتساب</a><a class="btn ghost sm" id="aaSms">ابعت رسالة SMS</a></div></div>
-        <label style="margin-top:14px;font-weight:400">استيراد ملف أرقام الأسرة المشفّر (مرة واحدة)<input type="file" id="aaFile" accept=".json,application/json"></label></div>
+        </div><label id="aaFileWrap" style="margin-top:14px;font-weight:400">استيراد ملف أرقام الأسرة المشفّر (مرة واحدة)<input type="file" id="aaFile" accept=".json,application/json"></label></div>
       <div class="card" id="rstCard"><h3>طلبات إلغاء الرقم السري</h3><div id="admRst"></div></div>
-      <div class="card">
+      <div class="card" id="votdAdm">
         <h3>آية اليوم</h3>
         <label>وقت وصول آية اليوم للمسجلين<input type="time" id="admTime" style="width:auto"></label>
         <p class="muted" style="margin:10px 0 6px">الآية بتتغير تلقائياً كل يوم. لتحديد آية بنفسك لليوم:</p>
@@ -557,9 +559,14 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
         <p class="muted" style="margin-top:0" id="admCount"></p>
         <div id="admUsers"></div>
       </div>
-      <div class="card">
+      <div class="card" id="prAdm">
         <h3>طلبات الصلاة</h3>
         <div id="admPrayers"></div>
+      </div>
+      <div class="card" id="logCard">
+        <h3>سجل النشاط</h3>
+        <p class="muted" style="margin-top:0">كل التعديلات المهمة في التطبيق: مين عمل إيه وإمتى. ظاهر ليك انت بس.</p>
+        <div id="logList" class="loglist"></div>
       </div>
     </section>
 
@@ -1393,7 +1400,9 @@ setAppLang(ALANG,true);
 document.querySelectorAll('#langSeg button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.al==='en'&&!store.get('lang',null)){store.set('lang','both');lang='both'}setAppLang(b.dataset.al);document.querySelectorAll('#auth .err').forEach(e=>{e.textContent=''})}));
 
 /* ---------- accounts & roles ---------- */
-const ROLES={member:'مخدوم',ssh:'أمين خدمة مدارس الأحد',ss:'خادم مدارس الأحد',visit:'خادم افتقاد',mt:'خادم الاجتماع',ch:'خادم الترانيم والكورال',admin:'الأمين العام'};
+const ROLES={member:'مخدوم',ssh:'أمين خدمة مدارس الأحد',ss:'خادم مدارس الأحد',visit:'خادم افتقاد',mt:'خادم الاجتماع',ch:'خادم الترانيم والكورال',sec:'الأمين العام',admin:'المسؤول (مدير التطبيق)'};
+const PERMS={reg:'الموافقة على طلبات التسجيل',allow:'إضافة أرقام لقائمة الأسرة',news:'الأخبار والمواعيد وآية اليوم',svc:'المشاركة في الاجتماع والترانيم ومدارس الأحد والافتقاد',pray:'الاطلاع على طلبات الصلاة',roles:'تغيير صفات الأعضاء وإلغاء الرقم السري'};
+const PERM_DEF=['reg','allow','news','svc','pray'];
 const GRP=[{k:'single',n:'العزاب – أ. مايكل موريس'},{k:'gina',n:'عائلات – جينا وأوليفيا'},{k:'angie',n:'عائلات – انجي ومهران'},{k:'maria',n:'عائلات – ماريا وسامح'}];
 const grpName=k=>GRP.find(g=>g.k===k)?.n||'';
 const CLASSES={h:'حضانة',p1:'أولى وتانية ابتدائي',p3:'تالتة ورابعة ابتدائي',p5:'خامسة وسادسة ابتدائي',e:'إعدادي',s:'ثانوي',u:'جامعة وخريجين'};
@@ -1418,7 +1427,7 @@ const saveFail=e=>toast(failMsg(e));
 /* نسخة محلية من بيانات السيرفر، بتتحدث لوحدها */
 const C={me:null,allow:{},users:{},pub:{},lessons:{},answers:{},classes:{},groups:{},prayers:{},resets:{},allowN:null};
 let unsubs=[];
-function stopListeners(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];for(const k of ['allow','users','pub','lessons','answers','classes','groups','prayers','resets','hymns','choir'])C[k]={};C.allowN=null}
+function stopListeners(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];for(const k of ['allow','users','pub','lessons','answers','classes','groups','prayers','resets','hymns','choir','log'])C[k]={};C.allowN=null}
 let refreshT=null;
 function dataChanged(){clearTimeout(refreshT);refreshT=setTimeout(()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest('#app')){a.addEventListener('blur',dataChanged,{once:true});return}softRefresh()},250)}
 function listenCol(q,key,map=x=>x){unsubs.push(F.onSnapshot(q,s=>{const o={};s.forEach(d=>{o[d.id]=map({...d.data(),_id:d.id})});C[key]=o;dataChanged()},()=>{}))}
@@ -1428,7 +1437,7 @@ function startListeners(){
   for(const id of ['weekly','events','notes','cfg','votd','meeting'])listenDoc(D('pub',id),v=>{C.pub[id]=v});
   listenCol(F.collection(fdb,'lessons'),'lessons');
   if(isChoir()){listenCol(F.collection(fdb,'hymnReq'),'hymns');listenCol(F.collection(fdb,'choir'),'choir')}else listenCol(F.query(F.collection(fdb,'hymnReq'),F.where('by','==',ME.h)),'hymns');
-  if(r==='admin'){listenCol(F.collection(fdb,'answers'),'answers');listenCol(F.collection(fdb,'users'),'users');listenCol(F.collection(fdb,'prayers'),'prayers');listenCol(F.collection(fdb,'resets'),'resets');
+  if(seeAll()){listenCol(F.collection(fdb,'answers'),'answers');listenCol(F.collection(fdb,'users'),'users');if(hasPerm('pray'))listenCol(F.collection(fdb,'prayers'),'prayers');listenCol(F.collection(fdb,'resets'),'resets');if(isOwner())listenCol(F.collection(fdb,'log'),'log');
     for(const k of Object.keys(CLASSES))listenDoc(D('classes',k),v=>{C.classes[k]=v||{}});for(const g of GRP)listenDoc(D('groups',g.k),v=>{C.groups[g.k]=v||{}});listenCol(F.collection(fdb,'allow'),'allow',x=>{C.allowN=null;return x})}
   else{
     if(r==='ssh'){listenCol(F.collection(fdb,'answers'),'answers');for(const k of Object.keys(CLASSES))listenDoc(D('classes',k),v=>{C.classes[k]=v||{}})}
@@ -1467,10 +1476,15 @@ async function saveUser(p,patch){const h=hOfPhone(p);if(!h)return;const k=Object
 async function removeUser(p){const h=hOfPhone(p);if(!h)return;delete C.users[h];try{await F.deleteDoc(D('users',h))}catch(e){saveFail(e)}}
 
 let ME=null;
-const isStaff=()=>!!ME&&ME.status==='active'&&(ME.role==='ss'||ME.role==='visit'||ME.role==='admin');
-const isSS=k=>!!ME&&ME.status==='active'&&(ME.role==='admin'||ME.role==='ssh'||(ME.role==='ss'&&(!k||ME.cls===k)));
-const isVisit=()=>!!ME&&ME.status==='active'&&(ME.role==='admin'||ME.role==='visit');
-const isAdmin=()=>!!ME&&ME.status==='active'&&ME.role==='admin';
+const isOwner=()=>!!ME&&ME.status==='active'&&ME.role==='admin';
+const isSec=()=>!!ME&&ME.status==='active'&&ME.role==='sec';
+const seeAll=()=>isOwner()||isSec();
+const hasPerm=p=>isOwner()||(isSec()&&(ME.pm||[]).includes(p));
+const isAdmin=isOwner;
+const isStaff=()=>!!ME&&ME.status==='active'&&(ME.role==='ss'||ME.role==='visit'||seeAll());
+const isSS=k=>!!ME&&ME.status==='active'&&(hasPerm('svc')||ME.role==='ssh'||(ME.role==='ss'&&(!k||ME.cls===k)));
+const isVisit=()=>!!ME&&ME.status==='active'&&(hasPerm('svc')||ME.role==='visit');
+async function logAct(a){if(!ME)return;try{await F.addDoc(F.collection(fdb,'log'),{a:String(a).slice(0,300),by:ME.h,name:ME.name,at:new Date().toISOString()})}catch(e){}}
 const digits=v=>v.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
 function normPhone(cc,raw){let d=digits(raw);if(d.startsWith('00'))d=d.slice(2);if(d.startsWith(cc))d=d.slice(cc.length);d=d.replace(/^0+/,'');const len={966:9,20:10,971:9,965:8,974:8}[cc];if(d.length!==len)return null;if(cc==='966'&&!d.startsWith('5'))return null;if(cc==='20'&&!d.startsWith('1'))return null;return '+'+cc+d}
 const phoneErr=cc=>cc==='966'?'رقم الموبايل السعودي لازم يبدأ بـ 05 ويكون ١٠ أرقام.':'رقم الموبايل غير صحيح، راجع عدد الأرقام.';
@@ -1570,8 +1584,8 @@ async function pushOn(){
 async function pushOff(quiet){if(!ME)return;const t=store.get('push.tok.'+ME.h,'');try{if(t)await F.deleteDoc(D('tokens',t))}catch(e){}try{if(t)await F.deleteToken(fbMsg||F.getMessaging(fbApp))}catch(e){}
   store.del('push.tok.'+ME.h);store.set('push.on.'+ME.h,false);if(!quiet){toast('اتقفلت الإشعارات');renderPush()}}
 async function renderPush(){if(!ME)return;const st=await pushState();
-  const T={on:ME.role==='admin'?'مفعّلة: هتوصلك آية اليوم، وإشعار بأي طلب تسجيل أو طلب صلاة أو طلب إلغاء رقم سري.':'مفعّلة: آية اليوم هتوصلك على الموبايل كل يوم.',
-    off:'فعّلها علشان آية اليوم توصلك على الموبايل حتى والتطبيق مقفول'+(ME.role==='admin'?'، ويوصلك إشعار بأي طلب جديد.':'.'),
+  const T={on:seeAll()?'مفعّلة: هتوصلك آية اليوم، وإشعار بأي طلب تسجيل أو طلب صلاة أو طلب إلغاء رقم سري.':'مفعّلة: آية اليوم هتوصلك على الموبايل كل يوم.',
+    off:'فعّلها علشان آية اليوم توصلك على الموبايل حتى والتطبيق مقفول'+(seeAll()?'، ويوصلك إشعار بأي طلب جديد.':'.'),
     ios:'على الآيفون: ثبّت التطبيق الأول من Safari (زر المشاركة ← إضافة إلى الشاشة الرئيسية)، وافتحه من الأيقونة وفعّل الإشعارات من هنا.',
     no:'الموبايل أو المتصفح ده مش بيدعم الإشعارات.',denied:'الإشعارات مقفولة من إعدادات الموبايل للتطبيق ده.'};
   $('pushTxt').textContent=T[st];$('pushBtn').textContent=st==='on'?'إيقاف الإشعارات':'فعّل الإشعارات';$('pushBtn').classList.toggle('ghost',st==='on');$('pushBtn').classList.toggle('hide',st==='no');
@@ -1598,8 +1612,8 @@ async function onAuth(u){
   await loadMe();
   if(!ME){boot();return}
   meUnsub=F.onSnapshot(D('users',ME.h),s=>{if(!s.exists()||s.data().uid!==auth.currentUser?.uid){ME=null;stopListeners();boot();return}
-    const was=ME?.status+'|'+ME?.role+'|'+ME?.cls+'|'+ME?.group;ME={...s.data(),h:ME.h,phone:ME.phone};
-    const now=ME.status+'|'+ME.role+'|'+ME.cls+'|'+ME.group;if(was!==now||!booted||(ME.status==='active'&&!unsubs.length)){if(ME.status==='active')startListeners();else stopListeners();boot()}},()=>{});
+    const was=ME?.status+'|'+ME?.role+'|'+ME?.cls+'|'+ME?.group+'|'+(ME?.pm||[]).join();ME={...s.data(),h:ME.h,phone:ME.phone};
+    const now=ME.status+'|'+ME.role+'|'+ME.cls+'|'+ME.group+'|'+(ME.pm||[]).join();if(was!==now||!booted||(ME.status==='active'&&!unsubs.length)){if(ME.status==='active')startListeners();else stopListeners();boot()}},()=>{});
 }
 F.onAuthStateChanged(auth,onAuth);
 
@@ -1931,11 +1945,11 @@ const stored=()=>Object.values(C.lessons).map(x=>({...x,id:x._id}));
 function lessons(stage){const s=stored().slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));const all=stage?s.filter(l=>l.stage===stage):s;if(stage&&!all.length)return SEED.filter(l=>l.stage===stage);return stage?all:all}
 const answers=()=>{const o={};for(const a of Object.values(C.answers))(o[a.lesson]??={})[a.by]=a;return o};
 const KIDS=['مارك','مريم','بيتر','كارين','يوسف','ساندرا','مينا','فيرونيا'];
-const canEdit=l=>!l.sample&&(isAdmin()||ME.role==='ssh'||(ME.role==='ss'&&l.stage===ME.cls));
+const canEdit=l=>!l.sample&&(hasPerm('svc')||ME.role==='ssh'||(ME.role==='ss'&&l.stage===ME.cls));
 let ssAuto=true;
 function showStages(){$('stageList').classList.remove('hide');$('stagePage').classList.add('hide');$('title').textContent='مدارس الأحد';
   if(ME.role==='ss'&&ME.cls&&ssAuto){ssAuto=false;openStage(ME.cls);return}
-  $('stageHint').textContent=ME.role==='ssh'?'إنت أمين خدمة مدارس الأحد: تقدر تفتح أي فصل، وتضيف وتعدّل الدروس، وتتابع الإجابات والحضور والغياب.':ME.role==='ss'?'فصلك: '+CLASSES[ME.cls]+'. تقدر تتفرج على باقي الفصول، والتعديل في فصلك بس.':isAdmin()?'اختر المرحلة لإضافة درس أو متابعة الإجابات والحضور':'اختر المرحلة';
+  $('stageHint').textContent=ME.role==='ssh'?'إنت أمين خدمة مدارس الأحد: تقدر تفتح أي فصل، وتضيف وتعدّل الدروس، وتتابع الإجابات والحضور والغياب.':ME.role==='ss'?'فصلك: '+CLASSES[ME.cls]+'. تقدر تتفرج على باقي الفصول، والتعديل في فصلك بس.':hasPerm('svc')?'اختر المرحلة لإضافة درس أو متابعة الإجابات والحضور':'اختر المرحلة';
   $('stages').innerHTML=STAGES.map((s,i)=>{const l=lessons(s.k)[0];return `<button class="tile stage" data-i="${i}"><span class="ic">${AR(i+1)}</span><span><b>${s.n}</b><span class="muted">${s.a} – ${l?'درس الأسبوع: '+esc(l.title):'لا يوجد درس بعد'}</span></span></button>`}).join('');
   $('stages').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openStage(STAGES[+b.dataset.i].k)))}
 async function openStage(k,lid){
@@ -1968,7 +1982,7 @@ async function openStage(k,lid){
   P.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>openStage(k,b.dataset.l)));
   $('addL')?.addEventListener('click',()=>editLesson(k,null));
   $('editL')?.addEventListener('click',()=>editLesson(k,l));
-  $('delL')?.addEventListener('click',async()=>{if(!await ask('حذف درس «'+l.title+'»؟'))return;delete C.lessons[l.id];F.deleteDoc(D('lessons',l.id)).catch(saveFail);toast('تم حذف الدرس');openStage(k)});
+  $('delL')?.addEventListener('click',async()=>{if(!await ask('حذف درس «'+l.title+'»؟'))return;delete C.lessons[l.id];F.deleteDoc(D('lessons',l.id)).catch(saveFail);logAct('حذف درس');toast('تم حذف الدرس');openStage(k)});
   setBack(showStages,st.n);window.scrollTo(0,0);
 }
 function markQuiz(l,ans){document.querySelectorAll('#quiz .opts label').forEach(lb=>{const qi=+lb.dataset.q,oi=+lb.dataset.o;if(oi===l.qs[qi].a)lb.classList.add('ok');else if(ans[qi]===oi)lb.classList.add('no')})}
@@ -1977,7 +1991,7 @@ function editLesson(k,l){
   const qs=l?JSON.parse(JSON.stringify(l.qs)):[{q:'',o:['','',''],a:0}];
   const memo=l?.memo||[0,0,0];
   const draw=()=>{P.innerHTML=`<h2>${l?'تعديل الدرس':'درس جديد'}</h2><form class="ed" id="lf" novalidate>
-    <label>المرحلة<select id="lfStage" ${isAdmin()||ME.role==='ssh'?'':'disabled'}>${STAGES.map(s=>`<option value="${s.k}" ${s.k===(l?.stage||k)?'selected':''}>${s.n}</option>`).join('')}</select></label>
+    <label>المرحلة<select id="lfStage" ${hasPerm('svc')||ME.role==='ssh'?'':'disabled'}>${STAGES.map(s=>`<option value="${s.k}" ${s.k===(l?.stage||k)?'selected':''}>${s.n}</option>`).join('')}</select></label>
     <label>عنوان الدرس<input id="lfTitle" value="${esc(l?.title||'')}" placeholder="مثال: ميلاد يسوع في بيت لحم"></label>
     <label>نص الدرس<textarea id="lfBody" rows="7" placeholder="اكتب الدرس كما ستشرحه">${esc(l?.body||'')}</textarea></label>
     <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">آية الحفظ</legend><div class="row"><select id="lfB" style="flex:2 1 160px"><option value="0">بدون</option>${BOOKS.map(b=>`<option value="${b.n}" ${b.n===memo[0]?'selected':''}>${esc(b.name)}</option>`).join('')}</select><input id="lfC" type="number" min="1" placeholder="إصحاح" value="${memo[1]||''}" style="flex:1 1 80px"><input id="lfV" type="number" min="1" placeholder="آية" value="${memo[2]||''}" style="flex:1 1 80px"></div></fieldset>
@@ -2001,7 +2015,7 @@ function editLesson(k,l){
       for(const [i,q] of clean.entries()){if(!q.q)return err('اكتب نص السؤال '+AR(i+1)+'.');const filled=q.o.filter(Boolean);if(filled.length<2)return err('السؤال '+AR(i+1)+' محتاج اختيارين على الأقل.');if(!q.o[q.a])return err('الإجابة الصحيحة في السؤال '+AR(i+1)+' فاضية.');const ai=q.a;q.a=q.o.slice(0,ai).filter(Boolean).length;q.o=filled}
       const rec={id:l?.id||uid(),stage,title,body,memo:mm,qs:clean,date:l?.date||iso(new Date()),by:l?.by||ME.h,byName:l?.byName||ME.name};const {id:_lid,...body2}=rec;
       if(l&&JSON.stringify(l.qs)!==JSON.stringify(clean)){for(const [aid,a] of Object.entries(C.answers))if(a.lesson===rec.id){delete C.answers[aid];F.deleteDoc(D('answers',aid)).catch(()=>{})}}
-      C.lessons[rec.id]={...JSON.parse(JSON.stringify(body2)),_id:rec.id};F.setDoc(D('lessons',rec.id),JSON.parse(JSON.stringify(body2))).catch(saveFail);toast(l?'تم حفظ التعديل':'تم نشر الدرس للمخدومين');openStage(stage,rec.id)});
+      C.lessons[rec.id]={...JSON.parse(JSON.stringify(body2)),_id:rec.id};F.setDoc(D('lessons',rec.id),JSON.parse(JSON.stringify(body2))).catch(saveFail);logAct((l?'عدّل درس: ':'نشر درس: ')+(body2.title||'')+' – '+(CLASSES[body2.stage]||''));toast(l?'تم حفظ التعديل':'تم نشر الدرس للمخدومين');openStage(stage,rec.id)});
   };
   draw();setBack(()=>openStage(k,l?.id),l?'تعديل الدرس':'درس جديد – '+st.n);window.scrollTo(0,0);
 }
@@ -2010,7 +2024,7 @@ function editLesson(k,l){
 const GROUPS=[{n:'العزاب',l:'أ. مايكل موريس'},{n:'عائلات',l:'جينا وأوليفيا'},{n:'عائلات',l:'انجي ومهران'},{n:'عائلات',l:'ماريا وسامح'}];
 let vGrp='';
 const DEF_WEEKLY='«تعظّم نفسي الرب، وتبتهج روحي بالله مخلّصي». في أيام كيهك المباركة ندعوكم لحضور سهرات التسبحة مع أولادكم، ولنستعد معاً لعيد الميلاد المجيد بالصلاة والتناول.';
-const canMeet=()=>!!ME&&ME.status==='active'&&(ME.role==='admin'||ME.role==='mt');
+const canMeet=()=>!!ME&&ME.status==='active'&&(hasPerm('svc')||ME.role==='mt');
 function renderMeeting(){const m=sget('meeting',null);const next=iso(nextMeeting());const cur=m&&m.date>=iso(lastMeeting())?m:null;
   $('mtDate').textContent=cur?('اجتماع '+greg(parseIso(cur.date))+' – الساعة ٧:٠٠ مساءً'):('الاجتماع الجاي: '+greg(nextMeeting())+' – الساعة ٧:٠٠ مساءً');
   $('mtView').innerHTML=cur?`${cur.topic?`<p style="margin:8px 0 4px"><b>الموضوع:</b> ${esc(cur.topic)}</p>`:''}${cur.order?`<div style="margin-top:6px"><b>ترتيب الاجتماع:</b><ol style="margin:6px 0 0;padding-inline-start:22px">${cur.order.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}${cur.by?`<p class="muted" style="margin:8px 0 0">نشره: ${esc(cur.by)}</p>`:''}`:'<p class="muted" style="margin:8px 0 0">لسه موضوع الاجتماع ماتنشرش.</p>';
@@ -2018,10 +2032,10 @@ function renderMeeting(){const m=sget('meeting',null);const next=iso(nextMeeting
 $('mtEditBtn').addEventListener('click',()=>{const m=sget('meeting',null);const cur=m&&m.date>=iso(lastMeeting())?m:null;$('mtTopic').value=cur?.topic||'';$('mtOrder').value=cur?.order||'';$('mtEdit').classList.remove('hide');$('mtEditBtn').classList.add('hide');$('mtTopic').focus()});
 $('mtCancel').addEventListener('click',()=>{$('mtEdit').classList.add('hide');renderMeeting()});
 $('mtSave').addEventListener('click',()=>{if(!canMeet())return;const topic=$('mtTopic').value.trim().slice(0,200),order=$('mtOrder').value.trim().slice(0,3000);if(!topic&&!order){toast('اكتب الموضوع أو الترتيب');return}
-  const m=sget('meeting',null);const date=m&&m.date>=iso(new Date())?m.date:iso(nextMeeting());sset('meeting',{date,topic,order,by:ME.name,d:iso(new Date())});$('mtEdit').classList.add('hide');toast('اتنشر موضوع الاجتماع للأسرة');renderMeeting()});
+  const m=sget('meeting',null);const date=m&&m.date>=iso(new Date())?m.date:iso(nextMeeting());sset('meeting',{date,topic,order,by:ME.name,d:iso(new Date())});$('mtEdit').classList.add('hide');logAct('نشر موضوع الاجتماع');toast('اتنشر موضوع الاجتماع للأسرة');renderMeeting()});
 $('mtClear').addEventListener('click',async()=>{if(!await ask('مسح موضوع وترتيب الاجتماع؟'))return;sset('meeting',null);$('mtEdit').classList.add('hide');renderMeeting()});
 /* ---------- خدمة الترانيم والكورال ---------- */
-const isChoir=()=>!!ME&&ME.status==='active'&&(ME.role==='admin'||ME.role==='ch');
+const isChoir=()=>!!ME&&ME.status==='active'&&(hasPerm('svc')||ME.role==='ch');
 const nowTs=()=>new Date().toISOString();
 const shortDt=ts=>{const d=new Date(ts);return greg(d)+' '+AR(String(d.getHours()%12||12))+':'+AR(String(d.getMinutes()).padStart(2,'0'))+(d.getHours()<12?' ص':' م')};
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
@@ -2056,7 +2070,7 @@ $('sugForm').addEventListener('submit',e=>{e.preventDefault();if(!isChoir())retu
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();if(!isChoir())return;const t=$('chatT').value.trim().slice(0,1000);if(!t)return;chAdd({k:'msg',t,w:'',link:''});$('chatT').value='';const b=$('chatList');setTimeout(()=>b.scrollTop=b.scrollHeight,30)});
 function renderNews(){
   renderMeeting();renderChoir();
-  const adm=isAdmin();document.querySelectorAll('#v-family .adm').forEach(e=>e.classList.toggle('hide',!adm));
+  const adm=hasPerm('news');document.querySelectorAll('#v-family .adm').forEach(e=>e.classList.toggle('hide',!adm));
   const w=sget('weekly',null);$('weekly').textContent=w?w.t:DEF_WEEKLY;$('weeklyNote').textContent=w?('نُشرت يوم '+greg(parseIso(w.d))):'نص للتجربة؛ الأمين العام ينشر الرسالة كل أسبوع.';
   const {all}=evList();
   $('newsEvents').innerHTML=all.map(e=>evHtml(e).replace('</div></div>',`</div>${adm&&!e.fixed?`<div class="row"><button class="btn ghost sm" data-eve="${esc(e.id)}">تعديل</button><button class="btn ghost sm" data-evd="${esc(e.id)}">حذف</button></div>`:''}</div>`)).join('');
@@ -2076,13 +2090,13 @@ $('evNew').addEventListener('click',()=>{closeEv();$('evForm').classList.remove(
 $('evCancel').addEventListener('click',closeEv);
 $('ntNew').addEventListener('click',()=>{closeNt();$('ntForm').classList.remove('hide');$('ntText').focus()});
 $('ntCancel').addEventListener('click',closeNt);
-$('ntSave').addEventListener('click',()=>{if(!isAdmin())return;const t=$('ntText').value.trim();if(!t){toast('اكتب الترتيب الأول');return}const l=sget('notes',[]);if(ntEditing){const n=l.find(x=>x.id===ntEditing);n.t=t;n.d=iso(new Date())}else l.unshift({id:uid(),t,d:iso(new Date())});sset('notes',l);toast(ntEditing?'تم تعديل الترتيب':'اتضاف الترتيب، وبقى ظاهر للكل');closeNt();renderNews()});
+$('ntSave').addEventListener('click',()=>{if(!hasPerm('news'))return;const t=$('ntText').value.trim();if(!t){toast('اكتب الترتيب الأول');return}const l=sget('notes',[]);if(ntEditing){const n=l.find(x=>x.id===ntEditing);n.t=t;n.d=iso(new Date())}else l.unshift({id:uid(),t,d:iso(new Date())});sset('notes',l);toast(ntEditing?'تم تعديل الترتيب':'اتضاف الترتيب، وبقى ظاهر للكل');closeNt();renderNews()});
 function renderFamily(){
   renderNews();
   $('groupsBox').classList.toggle('hide',!isStaff());
   $('groups').innerHTML=GROUPS.map(g=>`<div class="card grp2"><span class="ic">${esc(g.l.replace(/^أ\. /,'')[0])}</span><div><b>${esc(g.n)} – ${esc(g.l)}</b><div class="muted">أمناء المجموعة</div></div></div>`).join('');
   const can=isVisit();$('visitBox').classList.toggle('hide',!can);if(!can)return;
-  if(isAdmin()){$('vGroup').classList.remove('hide');if(!vGrp)vGrp=GRP[0].k;$('vGroup').innerHTML=GRP.map(g=>`<option value="${g.k}" ${g.k===vGrp?'selected':''}>${esc(g.n)}</option>`).join('')}
+  if(seeAll()){$('vGroup').classList.remove('hide');if(!vGrp)vGrp=GRP[0].k;$('vGroup').innerHTML=GRP.map(g=>`<option value="${g.k}" ${g.k===vGrp?'selected':''}>${esc(g.n)}</option>`).join('')}
   else{vGrp=ME.group;$('vGroup').classList.add('hide')}
   if(!$('vDate').value)$('vDate').value=iso(lastMeeting());
   renderVisit();
@@ -2113,15 +2127,16 @@ $('prayerForm').addEventListener('submit',e=>{e.preventDefault();const t=$('pray
 $('notifOn').addEventListener('change',e=>{store.set('notifOn.'+ME.phone,e.target.checked);checkNotif()});
 function renderSettings(){
   $('meName').textContent=ME.name;$('meRole').textContent=ROLES[ME.role]+(myScope(ME)?' – '+myScope(ME):'');$('mePhone').textContent=ME.phone;$('notifOn').checked=store.get('notifOn.'+ME.phone,true);
-  $('adminBox').classList.toggle('hide',!isAdmin());if(!isAdmin())return;
+  $('adminBox').classList.toggle('hide',!seeAll());if(!seeAll())return;
+  $('admTitle').textContent=isOwner()?'لوحة المسؤول':'لوحة الأمين العام';
   if(!$('admBook').options.length)$('admBook').innerHTML=BOOKS.map(b=>`<option value="${b.n}">${esc(b.name)}</option>`).join('');
   $('admTime').value=cfg().sendTime;
   renderAdmin();
 }
-function scopeOpts(role,x){if(role==='ss')return '<option value="">اختار الفصل</option>'+Object.entries(CLASSES).map(([k,v])=>`<option value="${k}" ${x.cls===k?'selected':''}>${v}</option>`).join('');if(role==='admin'||role==='ssh'||role==='mt'||role==='ch')return '';return (role==='member'?'<option value="">مجموعة الافتقاد: بدون</option>':'<option value="">اختار المجموعة</option>')+GRP.map(g=>`<option value="${g.k}" ${x.group===g.k?'selected':''}>${esc(g.n)}</option>`).join('')}
-function roleSel(p,x,t){return `<select data-${t}="${esc(p)}" data-kind="role" aria-label="صفة ${esc(x.name)}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${x.role===k?'selected':''}>${v}</option>`).join('')}</select><select data-${t}="${esc(p)}" data-kind="scope" aria-label="الفصل أو المجموعة" class="${['admin','ssh','mt','ch'].includes(x.role)?'hide':''}">${scopeOpts(x.role,x)}</select>`}
-function applySel(box,p,x,t){const q=k=>box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=${k}]`);x.role=q('role').value;const sc=q('scope').value;if(x.role==='ss'){x.cls=sc;x.group=''}else if(x.role==='ssh'||x.role==='mt'||x.role==='ch'){x.cls='';x.group=''}else if(x.role!=='admin'){x.group=sc;x.cls=''}}
-function bindSel(box,t,onChange){box.querySelectorAll(`select[data-${t}]`).forEach(sel=>sel.addEventListener('change',()=>{const p=sel.dataset[t];if(sel.dataset.kind==='role'){const sc=box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=scope]`);sc.innerHTML=scopeOpts(sel.value,{});sc.classList.toggle('hide',['admin','ssh','mt','ch'].includes(sel.value))}onChange&&onChange(p)}))}
+function scopeOpts(role,x){if(role==='ss')return '<option value="">اختار الفصل</option>'+Object.entries(CLASSES).map(([k,v])=>`<option value="${k}" ${x.cls===k?'selected':''}>${v}</option>`).join('');if(role==='admin'||role==='sec'||role==='ssh'||role==='mt'||role==='ch')return '';return (role==='member'?'<option value="">مجموعة الافتقاد: بدون</option>':'<option value="">اختار المجموعة</option>')+GRP.map(g=>`<option value="${g.k}" ${x.group===g.k?'selected':''}>${esc(g.n)}</option>`).join('')}
+function roleSel(p,x,t){return `<select data-${t}="${esc(p)}" data-kind="role" aria-label="صفة ${esc(x.name)}">${Object.entries(ROLES).filter(([k])=>k!=='admin'&&(isOwner()||k!=='sec')).map(([k,v])=>`<option value="${k}" ${x.role===k?'selected':''}>${v}</option>`).join('')}</select><select data-${t}="${esc(p)}" data-kind="scope" aria-label="الفصل أو المجموعة" class="${['admin','sec','ssh','mt','ch'].includes(x.role)?'hide':''}">${scopeOpts(x.role,x)}</select>`}
+function applySel(box,p,x,t){const q=k=>box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=${k}]`);x.role=q('role').value;const sc=q('scope').value;if(x.role==='ss'){x.cls=sc;x.group=''}else if(x.role==='ssh'||x.role==='mt'||x.role==='ch'||x.role==='sec'){x.cls='';x.group=''}else if(x.role!=='admin'){x.group=sc;x.cls=''}}
+function bindSel(box,t,onChange){box.querySelectorAll(`select[data-${t}]`).forEach(sel=>sel.addEventListener('change',()=>{const p=sel.dataset[t];if(sel.dataset.kind==='role'){const sc=box.querySelector(`select[data-${t}="${CSS.escape(p)}"][data-kind=scope]`);sc.innerHTML=scopeOpts(sel.value,{});sc.classList.toggle('hide',['admin','sec','ssh','mt','ch'].includes(sel.value))}onChange&&onChange(p)}))}
 let trkView='not';
 function trackPeople(){
   const byH={};for(const x of Object.values(C.users))byH[x._id]=x;if(ME)byH[ME.h]=ME;
@@ -2134,51 +2149,58 @@ function renderTrack(){
   $('trkSeg').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t===trkView);b.textContent=b.textContent.replace(/ \(.*\)$/,'')+' ('+AR(n[b.dataset.t])+')'});
   const q=($('trkQ').value||'').trim();
   const list=ps.filter(p=>p.st===trkView&&(!q||(p.n+' '+p.f+' '+(p.u?.name||'')).includes(q))).sort((a,b)=>(a.n||'ي').localeCompare(b.n||'ي','ar'));
-  const RL={member:'مخدوم',ssh:'أمين خدمة مدارس الأحد',ss:'خادم مدارس الأحد',visit:'خادم افتقاد',mt:'خادم الاجتماع',admin:'الأمين العام'};
+  const RL={member:'مخدوم',ssh:'أمين خدمة مدارس الأحد',ss:'خادم مدارس الأحد',visit:'خادم افتقاد',mt:'خادم الاجتماع',ch:'خادم الترانيم والكورال',sec:'الأمين العام',admin:'المسؤول'};
   $('trkList').innerHTML=list.length?list.map(p=>`<div class="urow"><div class="who"><b>${esc(p.n||p.u?.name||'رقم مضاف بدون اسم')}</b>${p.f?`<div class="muted">${esc(p.f)}</div>`:''}${p.u&&p.u.name!==p.n?`<div class="muted">سجّل باسم: ${esc(p.u.name)}</div>`:''}${p.u?`<div class="muted">${esc(RL[p.u.role]||'')}</div>`:''}</div></div>`).join(''):'<p class="muted">مفيش أسماء هنا.</p>'}
 $('trkSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{trkView=b.dataset.t;renderTrack()}));
 $('trkQ').addEventListener('input',()=>renderTrack());
 function renderAdmin(){
   const u=users();const ks=Object.keys(u);
-  const reqs=ks.filter(p=>u[p].status==='pending');$('reqCard').classList.toggle('hide',!reqs.length);
+  const reqs=hasPerm('reg')?ks.filter(p=>u[p].status==='pending'):[];$('reqCard').classList.toggle('hide',!reqs.length);
   $('admReqs').innerHTML=reqs.map(p=>`<div class="urow"><div class="who"><b>${esc(u[p].name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(p)}</div><div class="muted">${esc(u[p].role==='member'?'حدّد مجموعة الافتقاد بتاعته (داخلي)':scopeTxt(u[p]))} – طلب يوم ${esc(greg(parseIso(u[p].created)))}</div><div style="color:#1f7a4a;font-weight:700">✓ الرقم موجود في قائمة الأسرة</div></div>${roleSel(p,u[p],'r')}<button class="btn sm" data-ok="${esc(p)}">موافقة</button><button class="btn ghost sm" data-no="${esc(p)}">رفض</button></div>`).join('');
   bindSel($('admReqs'),'r',p=>{const u=users();applySel($('admReqs'),p,u[p],'r');saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||''})});
-  $('admReqs').querySelectorAll('[data-ok]').forEach(b=>b.addEventListener('click',()=>{const u=users();const p=b.dataset.ok;applySel($('admReqs'),p,u[p],'r');if(u[p].role==='ss'&&!u[p].cls){toast('اختار الفصل الأول');return}if(u[p].role==='visit'&&!u[p].group){toast('اختار المجموعة الأول');return}saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||'',status:'active'});toast('تمت الموافقة على '+u[p].name);renderAdmin()}));
-  $('admReqs').querySelectorAll('[data-no]').forEach(b=>b.addEventListener('click',async()=>{const u=users();if(!await ask('رفض طلب '+u[b.dataset.no].name+'؟ هيتمسح الطلب.'))return;removeUser(b.dataset.no);toast('تم رفض الطلب');renderAdmin()}));
-  const rst=Object.values(C.resets);$('rstCard').classList.toggle('hide',!rst.length);
+  $('admReqs').querySelectorAll('[data-ok]').forEach(b=>b.addEventListener('click',()=>{const u=users();const p=b.dataset.ok;applySel($('admReqs'),p,u[p],'r');if(u[p].role==='ss'&&!u[p].cls){toast('اختار الفصل الأول');return}if(u[p].role==='visit'&&!u[p].group){toast('اختار المجموعة الأول');return}saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||'',status:'active'});logAct('وافق على تسجيل '+u[p].name+' ('+ROLES[u[p].role]+')');toast('تمت الموافقة على '+u[p].name);renderAdmin()}));
+  $('admReqs').querySelectorAll('[data-no]').forEach(b=>b.addEventListener('click',async()=>{const u=users();if(!await ask('رفض طلب '+u[b.dataset.no].name+'؟ هيتمسح الطلب.'))return;logAct('رفض طلب تسجيل '+u[b.dataset.no].name);removeUser(b.dataset.no);toast('تم رفض الطلب');renderAdmin()}));
+  const rst=hasPerm('roles')?Object.values(C.resets):[];$('rstCard').classList.toggle('hide',!rst.length);
   $('admRst').innerHTML=rst.map(r=>{const x=u[r.phone];return `<div class="urow"><div class="who"><b>${esc(x?x.name:'رقم غير مسجّل')}</b><div class="muted" dir="ltr" style="text-align:right">${esc(r.phone)}</div><div class="muted">طلب يوم ${esc(greg(parseIso(r.at)))}</div></div>${x?`<button class="btn sm" data-rs="${esc(r._id)}">إلغاء القديم وإنشاء كود</button>`:''}<button class="btn ghost sm" data-rn="${esc(r._id)}">تجاهل</button></div>`}).join('');
   $('admRst').querySelectorAll('[data-rs]').forEach(b=>b.addEventListener('click',async()=>{const r=C.resets[b.dataset.rs];const x=users()[r.phone];if(!await ask('إلغاء الرقم السري القديم لـ '+x.name+'؟ هيطلعلك كود تبعتهوله.'))return;
     const h=b.dataset.rs;const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%900000+100000);const li=await loginInfo(h);
-    try{await F.setDoc(D('logins',h),{v:(li.v||1)+1,rc:await sha(h+':'+code)});await F.deleteDoc(D('resets',h));delete C.resets[h];
+    try{await F.setDoc(D('logins',h),{v:(li.v||1)+1,rc:await sha(h+':'+code)});logAct('ألغى الرقم السري القديم لـ '+x.name);await F.deleteDoc(D('resets',h));delete C.resets[h];
       $('cfText').innerHTML='ابعت الكود ده لـ <b>'+esc(x.name)+'</b>:<br><b dir="ltr" style="font-size:30px;letter-spacing:.2em">'+code+'</b><br><span class="muted" style="font-size:15px;font-weight:400">يدخل على "عندي كود من الأمين العام" ويكتب رقمه والكود ويختار رقم سري جديد. الكود مش هيظهر تاني.</span>';
       $('confirm').classList.remove('hide');$('cfNo').classList.add('hide');$('cfYes').textContent='تمام';$('cfYes').onclick=()=>{$('confirm').classList.add('hide');$('cfNo').classList.remove('hide');$('cfYes').textContent='نعم';$('cfYes').onclick=null};renderAdmin()}catch(e){saveFail(e)}}));
   $('admRst').querySelectorAll('[data-rn]').forEach(b=>b.addEventListener('click',()=>{delete C.resets[b.dataset.rn];F.deleteDoc(D('resets',b.dataset.rn)).catch(saveFail);renderAdmin()}));
   const act=ks.filter(p=>u[p].status==='active');
+  $('aaBox').classList.toggle('hide',!hasPerm('allow'));$('aaFileWrap').classList.toggle('hide',!isOwner());$('votdAdm').classList.toggle('hide',!hasPerm('news'));$('prAdm').classList.toggle('hide',!hasPerm('pray'));$('logCard').classList.toggle('hide',!isOwner());if(isOwner())renderLog();
   $('allowCount').textContent='عدد الأرقام في قائمة الأسرة: '+AR(Object.keys(C.allow).length);renderTrack();
   const noG=act.filter(p=>u[p].role==='member'&&!u[p].group).length;
-  $('admCount').textContent='عدد المسجلين: '+AR(act.length)+(act.some(p=>u[p].role==='mt')?' – خدام الاجتماع: '+AR(act.filter(p=>u[p].role==='mt').length):'')+(act.some(p=>u[p].role==='ch')?' – خدام الترانيم والكورال: '+AR(act.filter(p=>u[p].role==='ch').length):'')+(act.some(p=>u[p].role==='ssh')?' – أمين خدمة مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ssh').length):'')+' – خدام مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ss').length)+' – خدام افتقاد: '+AR(act.filter(p=>u[p].role==='visit').length)+' – مخدومين: '+AR(act.filter(p=>u[p].role==='member').length)+(noG?' – منهم '+AR(noG)+' من غير مجموعة افتقاد (حددها من الخانة اللي جنب اسمه)':'');
-  $('admUsers').innerHTML=act.map(p=>`<div class="urow"><div class="who"><b>${esc(u[p].name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(p)}</div></div>${p===ME.phone?'<span class="muted">الأمين العام</span>':roleSel(p,u[p],'p')+`<button class="btn ghost sm" data-del="${esc(p)}">حذف</button>`}</div>`).join('');
-  bindSel($('admUsers'),'p',p=>{const u=users();applySel($('admUsers'),p,u[p],'p');saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||''});toast((u[p].role==='ss'&&!u[p].cls)?'اختار الفصل من الخانة اللي جنبه':(u[p].role==='visit'&&!u[p].group)?'اختار المجموعة من الخانة اللي جنبه':'تم التعديل')});
-  $('admUsers').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',async()=>{const u=users();if(!await ask('حذف حساب '+u[b.dataset.del].name+'؟'))return;removeUser(b.dataset.del);toast('تم حذف الحساب');renderAdmin()}));
+  $('admCount').textContent='عدد المسجلين: '+AR(act.length)+(act.some(p=>u[p].role==='sec')?' – الأمين العام: '+AR(act.filter(p=>u[p].role==='sec').length):'')+(act.some(p=>u[p].role==='mt')?' – خدام الاجتماع: '+AR(act.filter(p=>u[p].role==='mt').length):'')+(act.some(p=>u[p].role==='ch')?' – خدام الترانيم والكورال: '+AR(act.filter(p=>u[p].role==='ch').length):'')+(act.some(p=>u[p].role==='ssh')?' – أمين خدمة مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ssh').length):'')+' – خدام مدارس الأحد: '+AR(act.filter(p=>u[p].role==='ss').length)+' – خدام افتقاد: '+AR(act.filter(p=>u[p].role==='visit').length)+' – مخدومين: '+AR(act.filter(p=>u[p].role==='member').length)+(noG?' – منهم '+AR(noG)+' من غير مجموعة افتقاد (حددها من الخانة اللي جنب اسمه)':'');
+  const own=isOwner(),canR=hasPerm('roles');
+  const sorted=act.slice().sort((a,b)=>{const o=x=>x==='admin'?0:x==='sec'?1:2;return o(u[a].role)-o(u[b].role)});
+  $('admUsers').innerHTML=sorted.map(p=>{const x=u[p];const prot=x.role==='admin'||x.role==='sec';const edit=p!==ME.phone&&x.role!=='admin'&&(own||(canR&&!prot));
+    return `<div class="urow"><div class="who"><b>${esc(x.name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(p)}</div>${edit?'':`<div class="muted">${esc(ROLES[x.role]+(myScope(x)?' – '+myScope(x):''))}</div>`}</div>${edit?roleSel(p,x,'p'):''}${own&&p!==ME.phone?`<button class="btn ghost sm" data-del="${esc(p)}">حذف</button>`:''}${own&&x.role==='sec'?`<div class="perms" data-pmof="${esc(p)}"><b style="font-size:14px">صلاحيات ${esc(x.name)}:</b>${Object.entries(PERMS).map(([k,v])=>`<label><input type="checkbox" data-pm="${k}" ${(x.pm||[]).includes(k)?'checked':''}>${v}</label>`).join('')}<span class="muted" style="font-size:13px">بيشوف كل حاجة في التطبيق، والتعديل بس في اللي عليه ✓</span></div>`:''}</div>`}).join('');
+  $('admUsers').querySelectorAll('[data-pmof]').forEach(box=>box.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',()=>{const p=box.dataset.pmof;const x=users()[p];const pm=[...box.querySelectorAll('input:checked')].map(i=>i.dataset.pm);saveUser(p,{pm});logAct((cb.checked?'فعّل':'قفل')+' صلاحية «'+PERMS[cb.dataset.pm]+'» لـ '+x.name);toast('تم حفظ الصلاحيات')})));
+  bindSel($('admUsers'),'p',p=>{const u=users();const before=u[p].role;applySel($('admUsers'),p,u[p],'p');const patch={role:u[p].role,group:u[p].group||'',cls:u[p].cls||''};if(isOwner()&&u[p].role!==before&&(u[p].role==='sec'||before==='sec'))patch.pm=u[p].role==='sec'?PERM_DEF.slice():[];saveUser(p,patch);if(u[p].role!==before)logAct('غيّر صفة '+u[p].name+' من '+ROLES[before]+' إلى '+ROLES[u[p].role]);if(patch.pm)setTimeout(renderAdmin,50);toast((u[p].role==='ss'&&!u[p].cls)?'اختار الفصل من الخانة اللي جنبه':(u[p].role==='visit'&&!u[p].group)?'اختار المجموعة من الخانة اللي جنبه':'تم التعديل')});
+  $('admUsers').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',async()=>{const u=users();if(!await ask('حذف حساب '+u[b.dataset.del].name+'؟'))return;logAct('حذف حساب '+u[b.dataset.del].name);removeUser(b.dataset.del);toast('تم حذف الحساب');renderAdmin()}));
   const pr=Object.values(C.prayers).map(x=>({...x,id:x._id})).sort((a,b)=>b.at.localeCompare(a.at));$('admPrayers').innerHTML=pr.length?pr.map(p=>`<div class="urow"><div class="who"><b>${esc(p.name||'')}</b> <span class="muted">${esc(greg(parseIso(p.at)))}</span><div>${esc(p.t)}</div></div><button class="btn ghost sm" data-pr="${esc(p.id||'')}">تم</button></div>`).join(''):'<p class="muted" style="margin:0">لا توجد طلبات.</p>';
-  $('admPrayers').querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{delete C.prayers[b.dataset.pr];F.deleteDoc(D('prayers',b.dataset.pr)).catch(saveFail);renderAdmin()}));
+  $('admPrayers').querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{delete C.prayers[b.dataset.pr];F.deleteDoc(D('prayers',b.dataset.pr)).catch(saveFail);logAct('قفل طلب صلاة');renderAdmin()}));
 }
+function renderLog(){const L=Object.values(C.log||{}).sort((a,b)=>(b.at||'').localeCompare(a.at||'')).slice(0,300);
+  $('logList').innerHTML=L.length?L.map(x=>`<div class="lg">${esc(x.a)}<span>${esc(x.name||'')} – ${shortDt(x.at)}</span></div>`).join(''):'<p class="muted" style="margin:0">لسه مفيش نشاط مسجّل.</p>'}
 function inviteText(nm){const link=location.origin+location.pathname;return 'سلام ونعمة'+(nm?' يا '+nm:'')+' 🙏\nاتضاف رقمك في تطبيق مجموعة مارمينا والبابا كيرلس بالرياض (MPKG Riyadh).\nادخل من اللينك ده واضغط "تسجيل جديد" واكتب اسمك ورقمك:\n'+link+'\nوبعد موافقة الأمين العام هتدخل على طول.'}
 function showInvite(p,nm){const t=inviteText(nm);$('aaInvTxt').textContent='اتضاف '+(nm||'الرقم')+'. ابعتله دعوة من موبايلك:';
   $('aaWa').href='https://wa.me/'+p.replace(/\D/g,'')+'?text='+encodeURIComponent(t);$('aaSms').href='sms:'+p+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);$('aaInvite').classList.remove('hide')}
 $('aaAdd').addEventListener('click',async()=>{const p=normPhone($('aaCc').value,$('aaPhone').value);if(!p){toast(phoneErr($('aaCc').value));return}const h=await hashOf(p);
-  try{if((await F.getDoc(D('allow',h))).exists()){toast('الرقم ده موجود في القائمة بالفعل');showInvite(p,$('aaName').value.trim());return}const nm=$('aaName').value.trim().slice(0,60);await F.setDoc(D('allow',h),nm?{at:iso(new Date()),n:nm}:{at:iso(new Date())});$('aaPhone').value='';$('aaName').value='';showInvite(p,nm);toast('اتضاف الرقم، وصاحبه يقدر يسجّل دلوقتي')}catch(e){saveFail(e)}});
+  try{if((await F.getDoc(D('allow',h))).exists()){toast('الرقم ده موجود في القائمة بالفعل');showInvite(p,$('aaName').value.trim());return}const nm=$('aaName').value.trim().slice(0,60);await F.setDoc(D('allow',h),nm?{at:iso(new Date()),n:nm}:{at:iso(new Date())});$('aaPhone').value='';$('aaName').value='';logAct('أضاف رقم '+(nm||'جديد')+' لقائمة الأسرة');showInvite(p,nm);toast('اتضاف الرقم، وصاحبه يقدر يسجّل دلوقتي')}catch(e){saveFail(e)}});
 $('aaFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let list;try{list=JSON.parse(await f.text())}catch(x){toast('الملف ده مش ملف قائمة الأسرة');return}
   list=Array.isArray(list)?list.map(x=>typeof x==='string'?{h:x}:x):null;
   if(!list||!list.every(x=>x&&/^[0-9a-f]{64}$/.test(x.h||''))){toast('الملف ده مش ملف قائمة الأسرة');return}
   if(!await ask('إضافة '+AR(list.length)+' رقم من ملف الأسرة للقائمة؟'))return;
-  try{for(let i=0;i<list.length;i+=400){const bt=F.writeBatch(fdb);list.slice(i,i+400).forEach(x=>{const d={at:iso(new Date())};if(x.n)d.n=String(x.n).slice(0,60);if(x.f)d.f=String(x.f).slice(0,80);if(x.k)d.k=String(x.k).slice(0,20);bt.set(D('allow',x.h),d)});await bt.commit()}toast('اتحدّثت قائمة الأسرة')}catch(x){saveFail(x)}e.target.value=''});
-$('admTime').addEventListener('change',e=>{if(!e.target.value)return;sset('cfg',{...cfg(),sendTime:e.target.value});toast('آية اليوم هتوصل الساعة '+fmtTime(e.target.value));checkNotif()});
-$('admSetV').addEventListener('click',async()=>{$('admErr').textContent='';const b=+$('admBook').value,c=+$('admCh').value,v=+$('admV').value;const bk=await book(b);if(!bk[c-1]||!bk[c-1][v-1]){$('admErr').textContent='الإصحاح أو الآية غير موجودة في السفر ده.';return}sset('votd.override',{date:iso(new Date()),ref:[b,c,v]});toast('تم اعتماد آية اليوم')});
+  try{for(let i=0;i<list.length;i+=400){const bt=F.writeBatch(fdb);list.slice(i,i+400).forEach(x=>{const d={at:iso(new Date())};if(x.n)d.n=String(x.n).slice(0,60);if(x.f)d.f=String(x.f).slice(0,80);if(x.k)d.k=String(x.k).slice(0,20);bt.set(D('allow',x.h),d)});await bt.commit()}logAct('استورد ملف أرقام الأسرة ('+list.length+' رقم)');toast('اتحدّثت قائمة الأسرة')}catch(x){saveFail(x)}e.target.value=''});
+$('admTime').addEventListener('change',e=>{if(!e.target.value)return;sset('cfg',{...cfg(),sendTime:e.target.value});logAct('غيّر ميعاد آية اليوم إلى '+fmtTime(e.target.value));toast('آية اليوم هتوصل الساعة '+fmtTime(e.target.value));checkNotif()});
+$('admSetV').addEventListener('click',async()=>{$('admErr').textContent='';const b=+$('admBook').value,c=+$('admCh').value,v=+$('admV').value;const bk=await book(b);if(!bk[c-1]||!bk[c-1][v-1]){$('admErr').textContent='الإصحاح أو الآية غير موجودة في السفر ده.';return}sset('votd.override',{date:iso(new Date()),ref:[b,c,v]});logAct('اختار آية اليوم بنفسه');toast('تم اعتماد آية اليوم')});
 $('admAuto').addEventListener('click',()=>{sset('votd.override',null);toast('آية اليوم رجعت تلقائية')});
 $('admShare').addEventListener('click',async()=>{copy(verseMsg(await votd()))});
-$('admWeeklySave').addEventListener('click',()=>{if(!isAdmin())return;const t=$('admWeekly').value.trim();if(!t){toast('الرسالة فاضية');return}sset('weekly',{t,d:iso(new Date())});$('wEdit').classList.add('hide');toast('اتنشرت الرسالة الأسبوعية للكل');renderNews()});
-$('evAdd').addEventListener('click',()=>{if(!isAdmin())return;const d=$('evDate').value,t=$('evTitle').value.trim();if(!d||!t){toast('اكتب التاريخ وعنوان الموعد');return}if(d<iso(new Date())){toast('التاريخ ده عدّى');return}const e=events()||[];if(evEditing){const x=e.find(y=>y.id===evEditing);Object.assign(x,{date:d,t,s:$('evSub').value.trim()})}else e.push({id:uid(),date:d,t,s:$('evSub').value.trim()});sset('events',e);toast(evEditing?'تم تعديل الموعد':'اتضاف الموعد، وبقى ظاهر للكل');closeEv();renderNews()});
+$('admWeeklySave').addEventListener('click',()=>{if(!hasPerm('news'))return;const t=$('admWeekly').value.trim();if(!t){toast('الرسالة فاضية');return}sset('weekly',{t,d:iso(new Date())});logAct('نشر الرسالة الأسبوعية');$('wEdit').classList.add('hide');toast('اتنشرت الرسالة الأسبوعية للكل');renderNews()});
+$('evAdd').addEventListener('click',()=>{if(!hasPerm('news'))return;const d=$('evDate').value,t=$('evTitle').value.trim();if(!d||!t){toast('اكتب التاريخ وعنوان الموعد');return}if(d<iso(new Date())){toast('التاريخ ده عدّى');return}const e=events()||[];if(evEditing){const x=e.find(y=>y.id===evEditing);Object.assign(x,{date:d,t,s:$('evSub').value.trim()})}else e.push({id:uid(),date:d,t,s:$('evSub').value.trim()});sset('events',e);logAct((evEditing?'عدّل موعد: ':'أضاف موعد: ')+t);toast(evEditing?'تم تعديل الموعد':'اتضاف الموعد، وبقى ظاهر للكل');closeEv();renderNews()});
 
 /* ---------- boot ---------- */
 let booted=false;
@@ -2196,7 +2218,7 @@ async function boot(){
 function softRefresh(){if(!booted||!ME)return;const v=(location.hash||'#home').slice(1);
   if(v==='home'||v==='')renderHome();
   else if(v==='family'&&$('wEdit').classList.contains('hide')&&$('evForm').classList.contains('hide')&&$('ntForm').classList.contains('hide')&&$('mtEdit').classList.contains('hide'))renderFamily();
-  else if(v==='settings'&&isAdmin())renderAdmin();
+  else if(v==='settings'&&seeAll())renderAdmin();
   else if(v==='school'&&!$('stageList').classList.contains('hide'))showStages();}
 }
 </script>
