@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MPKG Riyadh"><title>MPKG Riyadh – مجموعة مارمينا والبابا كيرلس بالرياض</title>
 <meta name="claude:search" content="تطبيق كنسي عربي لأسرة خدمة: الكتاب المقدس بالعربية والإنجليزية مع فهرس وبحث، وقراءات اليوم والسنكسار حسب التقويم القبطي، والأجبية والتسبحة، ومدارس الأحد بدروس يضيفها الخدام وأسئلة للمخدومين، وآية يومية بالعربية والإنجليزية، مع تسجيل بالاسم والموبايل وكود تأكيد وصلاحيات للأمين العام. واجهة موبايل بألوان خمرية وذهبية وصورة القديس مارمينا والبابا كيرلس.">
@@ -196,7 +197,7 @@ nav.tabs a[aria-current=page] svg{animation:tabPop .45s cubic-bezier(.3,1.6,.5,1
       <label>رقم الموبايل
         <div class="phone"><select id="nCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="nPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx"></div>
       </label>
-      <label>الكود من الأمين العام<input id="nCode" class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></label>
+      <label>الكود من الأمين العام<input id="nCode" class="code" style="letter-spacing:.15em" maxlength="12" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="XXXX-XXXX"></label>
       <label>الرقم السري الجديد<input id="nPin" class="code" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
       <label>اكتبه تاني<input id="nPin2" class="code" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
       <p class="err" id="nErr" role="alert"></p>
@@ -633,7 +634,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const AR=n=>esc(String(n)).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const store={get(k,d){try{const v=localStorage.getItem('usra.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('usra.'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('usra.'+k)}catch(e){}}};
 function fx(kind,n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='fx';const set=kind==='pray'?['🙏','🕊️','✨','💛']:kind==='win'?['✝️','⭐','✨','🎉','💛','🌟']:['✨','⭐'];
   for(let i=0;i<(n||28);i++){const e=document.createElement('span');e.textContent=set[i%set.length];e.style.left=(Math.random()*96)+'vw';e.style.fontSize=(16+Math.random()*16)+'px';
@@ -1369,7 +1370,27 @@ const EN={
 "مسجّل":"Registered",
 "من":"of",
 "موافقة":"Approve",
-"إرسال":"Send"
+"إرسال":"Send",
+"المسؤول (مدير التطبيق)":"Owner (app administrator)",
+"المسؤول":"Owner",
+"لوحة المسؤول":"Owner panel",
+"سجل النشاط":"Activity log",
+"كل التعديلات المهمة في التطبيق: مين عمل إيه وإمتى. ظاهر ليك انت بس.":"Every important change in the app: who did what and when. Visible only to you.",
+"لسه مفيش نشاط مسجّل.":"No activity recorded yet.",
+"الموافقة على طلبات التسجيل":"Approve registration requests",
+"إضافة أرقام لقائمة الأسرة":"Add numbers to the family list",
+"الأخبار والمواعيد وآية اليوم":"News, events and verse of the day",
+"المشاركة في الاجتماع والترانيم ومدارس الأحد والافتقاد":"Take part in the meeting, hymns, Sunday School and visitation",
+"الاطلاع على طلبات الصلاة":"See prayer requests",
+"تغيير صفات الأعضاء وإلغاء الرقم السري":"Change member roles and reset PINs",
+"بيشوف كل حاجة في التطبيق، والتعديل بس في اللي عليه ✓":"Sees everything in the app, but can edit only what is ✓",
+"تم حفظ الصلاحيات":"Permissions saved",
+"صلاحيات":"Permissions for",
+"– الأمين العام:":"– General Secretary:",
+"الاسم في ملف الأسرة:":"Name in the family file:",
+"✓ الاسم والرقم متطابقين مع ملف الأسرة":"✓ Name and number match the family file",
+"⚠️ الاسم مختلف عن ملف الأسرة – اتصل بصاحب الرقم واتأكد قبل الموافقة":"⚠️ Name differs from the family file – call the number’s owner to confirm before approving",
+"الكود ٨ حروف وأرقام، زي ما وصلك من الأمين العام.":"The code is 8 letters and digits, as you received it from the General Secretary."
 };
 const ENRX=[[/^الرقم السري غلط\. باقي (.+) محاولات\.$/,m=>'Wrong PIN. '+toLat(m[1])+' attempts left.'],[/^محاولات كتير غلط\. جرّب تاني بعد (.+) دقيقة\.$/,m=>'Too many wrong attempts. Try again in '+toLat(m[1])+' minutes.']];
 const toLat=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
@@ -1490,7 +1511,7 @@ function normPhone(cc,raw){let d=digits(raw);if(d.startsWith('00'))d=d.slice(2);
 const phoneErr=cc=>cc==='966'?'رقم الموبايل السعودي لازم يبدأ بـ 05 ويكون ١٠ أرقام.':'رقم الموبايل غير صحيح، راجع عدد الأرقام.';
 const weakPin=p=>/^(\d)\1{5}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p);
 function pinErr(p,p2){if(p.length!==6)return 'الرقم السري لازم يكون ٦ أرقام.';if(weakPin(p))return 'الرقم السري سهل التخمين، اختار أرقام مختلفة.';if(p!==p2)return 'الرقمين مش زي بعض.';return ''}
-document.querySelectorAll('#auth input.code').forEach(i=>i.addEventListener('input',()=>{i.value=digits(i.value).slice(0,6)}));
+document.querySelectorAll('#auth input.code').forEach(i=>i.addEventListener('input',()=>{if(i.id==='nCode'){const c=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);i.value=c.length>4?c.slice(0,4)+'-'+c.slice(4):c}else i.value=digits(i.value).slice(0,6)}));
 const AUTH_FORMS=['fLogin','fReg','fForgot','fNewPin','waitBox'];
 function authShow(id){AUTH_FORMS.forEach(f=>$(f).classList.toggle('hide',f!==id));document.querySelectorAll('#auth .err').forEach(e=>{e.textContent=''});window.scrollTo(0,0)}
 $('toReg').addEventListener('click',()=>{authShow('fReg');humanReset()});
@@ -1550,14 +1571,14 @@ $('fForgot').addEventListener('submit',async e=>{e.preventDefault();const phone=
 /* رقم سري جديد بكود من الأمين العام */
 $('fNewPin').addEventListener('submit',async e=>{e.preventDefault();const err=t=>{$('nErr').textContent=tr(t)};
   const phone=normPhone($('nCc').value,$('nPhone').value);if(!phone)return err(phoneErr($('nCc').value));
-  const code=digits($('nCode').value);if(code.length!==6)return err('الكود ٦ أرقام.');
+  const code=$('nCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==8)return err('الكود ٨ حروف وأرقام، زي ما وصلك من الأمين العام.');
   const pe=pinErr($('nPin').value,$('nPin2').value);if(pe)return err(pe);
   busy($('fNewPin'),true);authBusy=true;const h=await hashOf(phone);const li=await loginInfo(h);
-  if(!li.rc){busy($('fNewPin'),false);authBusy=false;return err('مفيش طلب إلغاء متوافق عليه للرقم ده. اطلب من الأمين العام.')}
-  if(await sha(h+':'+code)!==li.rc){busy($('fNewPin'),false);authBusy=false;return err('الكود غلط.')}
+  if(!li.p&&!li.rc){busy($('fNewPin'),false);authBusy=false;return err('مفيش طلب إلغاء متوافق عليه للرقم ده. اطلب من الأمين العام.')}
   let cred;try{cred=await F.createUserWithEmailAndPassword(auth,emailOf(phone,li.v),$('nPin').value)}
   catch(x){busy($('fNewPin'),false);authBusy=false;return err(x.code==='auth/email-already-in-use'?'الكود ده اتستخدم قبل كده. اطلب كود جديد من الأمين العام.':failMsg(x))}
-  try{await F.updateDoc(D('users',h),{uid:cred.user.uid,claim:code})}catch(x){try{await F.deleteUser(cred.user)}catch(_){}busy($('fNewPin'),false);authBusy=false;return err(failMsg(x))}
+  try{await F.updateDoc(D('users',h),{uid:cred.user.uid,claim:code})}catch(x){try{await F.deleteUser(cred.user)}catch(_){}busy($('fNewPin'),false);authBusy=false;return err(x.code==='permission-denied'?'الكود غلط.':failMsg(x))}
+  F.deleteDoc(D('claims',h)).catch(()=>{});
   busy($('fNewPin'),false);authBusy=false;$('fNewPin').reset();toast(tr('تم حفظ الرقم السري الجديد'));await onAuth(auth.currentUser)});
 
 $('wCheck').addEventListener('click',async()=>{await loadMe();if(ME&&ME.status==='active')boot();else toast(tr('لسه في انتظار موافقة الأمين العام'))});
@@ -1965,12 +1986,12 @@ async function openStage(k,lid){
   else{
     h+=`<h2 style="margin-top:10px">${esc(l.title)}</h2>${l.byName?`<p class="muted" style="margin-top:-8px">الخادم: ${esc(l.byName)} – ${esc(greg(parseIso(l.date)))}</p>`:''}<div class="body">${esc(l.body)}</div>${memoHtml}`;
     if(l.qs.length){h+=`<h3>أسئلة الدرس</h3><form id="quiz">${l.qs.map((q,qi)=>`<div class="q card"><b>${AR(qi+1)}. ${esc(q.q)}</b><div class="opts">${q.o.map((o,oi)=>`<label data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}" ${mine&&mine.ans[qi]===oi?'checked':''} ${mine?'disabled':''}>${esc(o)}</label>`).join('')}</div></div>`).join('')}
-        ${mine?`<div class="score">نتيجتك: ${AR(mine.score)} من ${AR(l.qs.length)}</div>`:'<p class="err" id="qErr"></p><button class="btn" type="submit">تسليم الإجابات</button>'}</form>`}
-    if(staff&&!l.sample){const res=answers()[l.id]||{};const u=users();const ks=Object.keys(res);h+=`<h3 style="margin-top:20px">إجابات المخدومين (${AR(ks.length)})</h3><div class="card">${ks.length?ks.map(p=>`<div class="att"><span>${esc(res[p].name||'')}</span><b>${AR(res[p].score)} / ${AR(l.qs.length)}</b></div>`).join(''):'<p class="muted" style="margin:0">لم يجب أحد بعد.</p>'}</div>`}
+        ${mine?`<div class="score">نتيجتك: ${AR(+mine.score||0)} من ${AR(l.qs.length)}</div>`:'<p class="err" id="qErr"></p><button class="btn" type="submit">تسليم الإجابات</button>'}</form>`}
+    if(staff&&!l.sample){const res=answers()[l.id]||{};const u=users();const ks=Object.keys(res);h+=`<h3 style="margin-top:20px">إجابات المخدومين (${AR(ks.length)})</h3><div class="card">${ks.length?ks.map(p=>`<div class="att"><span>${esc(res[p].name||'')}</span><b>${AR(+res[p].score||0)} / ${AR(l.qs.length)}</b></div>`).join(''):'<p class="muted" style="margin:0">لم يجب أحد بعد.</p>'}</div>`}
     if(l.sample)h+='<p class="sample">درس للتجربة، يختفي أول ما الخادم يضيف درس للمرحلة.</p>';
   }
   if(staff){const pres=roster.filter(x=>att[x.id]).length;h+=`<h3 style="margin-top:20px">حضور الفصل – ${esc(greg(lastMeeting()))}</h3><div class="card"><p class="muted" style="margin-top:0">حاضر: ${AR(pres)} من ${AR(roster.length)}</p>${roster.length?roster.map(x=>`<div class="att"><label style="display:flex;gap:10px;align-items:center;flex:1;font-weight:400"><input type="checkbox" data-k="${esc(x.id)}" ${att[x.id]?'checked':''}><span>${esc(x.n)}</span></label><button type="button" class="btn ghost sm" data-rmk="${esc(x.id)}" aria-label="شيل ${esc(x.n)} من الفصل">شيل</button></div>`).join(''):'<p class="muted">ضيف أسماء أولاد الفصل علشان تسجّل حضورهم.</p>'}<div class="row" style="margin-top:10px"><input id="kidName" placeholder="اسم الطفل" style="flex:1 1 180px"><button type="button" class="btn sm" id="kidAdd">إضافة للفصل</button></div></div>`}
-  const older=list.filter(x=>x!==l&&!x.sample);if(older.length)h+=`<h3 style="margin-top:20px">دروس سابقة</h3><div class="list">${older.map(x=>`<button class="tile" data-l="${x.id}"><b>${esc(x.title)}</b><span class="muted">${esc(greg(parseIso(x.date)))}</span></button>`).join('')}</div>`;
+  const older=list.filter(x=>x!==l&&!x.sample);if(older.length)h+=`<h3 style="margin-top:20px">دروس سابقة</h3><div class="list">${older.map(x=>`<button class="tile" data-l="${esc(x.id)}"><b>${esc(x.title)}</b><span class="muted">${esc(greg(parseIso(x.date)))}</span></button>`).join('')}</div>`;
   P.innerHTML=h;
   if(mine)markQuiz(l,mine.ans);
   $('quiz')?.addEventListener('submit',e=>{e.preventDefault();const ans=l.qs.map((q,qi)=>{const c=P.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1});if(ans.includes(-1)){$('qErr').textContent='جاوب على كل الأسئلة الأول.';return}
@@ -2153,19 +2174,23 @@ function renderTrack(){
   $('trkList').innerHTML=list.length?list.map(p=>`<div class="urow"><div class="who"><b>${esc(p.n||p.u?.name||'رقم مضاف بدون اسم')}</b>${p.f?`<div class="muted">${esc(p.f)}</div>`:''}${p.u&&p.u.name!==p.n?`<div class="muted">سجّل باسم: ${esc(p.u.name)}</div>`:''}${p.u?`<div class="muted">${esc(RL[p.u.role]||'')}</div>`:''}</div></div>`).join(''):'<p class="muted">مفيش أسماء هنا.</p>'}
 $('trkSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{trkView=b.dataset.t;renderTrack()}));
 $('trkQ').addEventListener('input',()=>renderTrack());
+const nrm=t=>String(t||'').replace(/[إأآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z ]/g,' ').trim().split(/\s+/).filter(w=>w.length>1);
+function famName(x){const a=C.allow[x.h];const fn=a&&(a.n||'');if(!fn)return '<div style="color:#1f7a4a;font-weight:700">✓ الرقم موجود في قائمة الأسرة</div>';
+  const A=nrm(fn),B=nrm(x.name);const same=A.some(w=>B.includes(w));
+  return `<div class="muted">الاسم في ملف الأسرة: <b>${esc(fn)}</b>${a.f?' – '+esc(a.f):''}</div>`+(same?'<div style="color:#1f7a4a;font-weight:700">✓ الاسم والرقم متطابقين مع ملف الأسرة</div>':'<div style="color:#b3261e;font-weight:700">⚠️ الاسم مختلف عن ملف الأسرة – اتصل بصاحب الرقم واتأكد قبل الموافقة</div>')}
 function renderAdmin(){
   const u=users();const ks=Object.keys(u);
   const reqs=hasPerm('reg')?ks.filter(p=>u[p].status==='pending'):[];$('reqCard').classList.toggle('hide',!reqs.length);
-  $('admReqs').innerHTML=reqs.map(p=>`<div class="urow"><div class="who"><b>${esc(u[p].name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(p)}</div><div class="muted">${esc(u[p].role==='member'?'حدّد مجموعة الافتقاد بتاعته (داخلي)':scopeTxt(u[p]))} – طلب يوم ${esc(greg(parseIso(u[p].created)))}</div><div style="color:#1f7a4a;font-weight:700">✓ الرقم موجود في قائمة الأسرة</div></div>${roleSel(p,u[p],'r')}<button class="btn sm" data-ok="${esc(p)}">موافقة</button><button class="btn ghost sm" data-no="${esc(p)}">رفض</button></div>`).join('');
+  $('admReqs').innerHTML=reqs.map(p=>`<div class="urow"><div class="who"><b>${esc(u[p].name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(p)}</div><div class="muted">${esc(u[p].role==='member'?'حدّد مجموعة الافتقاد بتاعته (داخلي)':scopeTxt(u[p]))} – طلب يوم ${esc(greg(parseIso(u[p].created)))}</div>${famName(u[p])}</div>${roleSel(p,u[p],'r')}<button class="btn sm" data-ok="${esc(p)}">موافقة</button><button class="btn ghost sm" data-no="${esc(p)}">رفض</button></div>`).join('');
   bindSel($('admReqs'),'r',p=>{const u=users();applySel($('admReqs'),p,u[p],'r');saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||''})});
   $('admReqs').querySelectorAll('[data-ok]').forEach(b=>b.addEventListener('click',()=>{const u=users();const p=b.dataset.ok;applySel($('admReqs'),p,u[p],'r');if(u[p].role==='ss'&&!u[p].cls){toast('اختار الفصل الأول');return}if(u[p].role==='visit'&&!u[p].group){toast('اختار المجموعة الأول');return}saveUser(p,{role:u[p].role,group:u[p].group||'',cls:u[p].cls||'',status:'active'});logAct('وافق على تسجيل '+u[p].name+' ('+ROLES[u[p].role]+')');toast('تمت الموافقة على '+u[p].name);renderAdmin()}));
   $('admReqs').querySelectorAll('[data-no]').forEach(b=>b.addEventListener('click',async()=>{const u=users();if(!await ask('رفض طلب '+u[b.dataset.no].name+'؟ هيتمسح الطلب.'))return;logAct('رفض طلب تسجيل '+u[b.dataset.no].name);removeUser(b.dataset.no);toast('تم رفض الطلب');renderAdmin()}));
   const rst=hasPerm('roles')?Object.values(C.resets):[];$('rstCard').classList.toggle('hide',!rst.length);
   $('admRst').innerHTML=rst.map(r=>{const x=u[r.phone];return `<div class="urow"><div class="who"><b>${esc(x?x.name:'رقم غير مسجّل')}</b><div class="muted" dir="ltr" style="text-align:right">${esc(r.phone)}</div><div class="muted">طلب يوم ${esc(greg(parseIso(r.at)))}</div></div>${x?`<button class="btn sm" data-rs="${esc(r._id)}">إلغاء القديم وإنشاء كود</button>`:''}<button class="btn ghost sm" data-rn="${esc(r._id)}">تجاهل</button></div>`}).join('');
   $('admRst').querySelectorAll('[data-rs]').forEach(b=>b.addEventListener('click',async()=>{const r=C.resets[b.dataset.rs];const x=users()[r.phone];if(!await ask('إلغاء الرقم السري القديم لـ '+x.name+'؟ هيطلعلك كود تبعتهوله.'))return;
-    const h=b.dataset.rs;const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%900000+100000);const li=await loginInfo(h);
-    try{await F.setDoc(D('logins',h),{v:(li.v||1)+1,rc:await sha(h+':'+code)});logAct('ألغى الرقم السري القديم لـ '+x.name);await F.deleteDoc(D('resets',h));delete C.resets[h];
-      $('cfText').innerHTML='ابعت الكود ده لـ <b>'+esc(x.name)+'</b>:<br><b dir="ltr" style="font-size:30px;letter-spacing:.2em">'+code+'</b><br><span class="muted" style="font-size:15px;font-weight:400">يدخل على "عندي كود من الأمين العام" ويكتب رقمه والكود ويختار رقم سري جديد. الكود مش هيظهر تاني.</span>';
+    const h=b.dataset.rs;const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const rnd=crypto.getRandomValues(new Uint8Array(8));const code=[...rnd].map(x=>AB[x%32]).join('');const li=await loginInfo(h);
+    try{await F.setDoc(D('claims',h),{rc:await sha(h+':'+code)});await F.setDoc(D('logins',h),{v:(li.v||1)+1,p:true});logAct('ألغى الرقم السري القديم لـ '+x.name);await F.deleteDoc(D('resets',h));delete C.resets[h];
+      $('cfText').innerHTML='ابعت الكود ده لـ <b>'+esc(x.name)+'</b>:<br><b dir="ltr" style="font-size:30px;letter-spacing:.2em">'+code.slice(0,4)+'-'+code.slice(4)+'</b><br><span class="muted" style="font-size:15px;font-weight:400">يدخل على "عندي كود من الأمين العام" ويكتب رقمه والكود ويختار رقم سري جديد. الكود مش هيظهر تاني.</span>';
       $('confirm').classList.remove('hide');$('cfNo').classList.add('hide');$('cfYes').textContent='تمام';$('cfYes').onclick=()=>{$('confirm').classList.add('hide');$('cfNo').classList.remove('hide');$('cfYes').textContent='نعم';$('cfYes').onclick=null};renderAdmin()}catch(e){saveFail(e)}}));
   $('admRst').querySelectorAll('[data-rn]').forEach(b=>b.addEventListener('click',()=>{delete C.resets[b.dataset.rn];F.deleteDoc(D('resets',b.dataset.rn)).catch(saveFail);renderAdmin()}));
   const act=ks.filter(p=>u[p].status==='active');
