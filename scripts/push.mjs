@@ -84,13 +84,25 @@ const lines = [], linesEn = [];
 if (nu.length) { lines.push((nu.length === 1 ? 'طلب تسجيل جديد: ' : `${AR(nu.length)} طلبات تسجيل جديدة: `) + nu.map(([, u]) => u.name).join('، ')); linesEn.push((nu.length === 1 ? 'New registration request: ' : `${nu.length} new registration requests: `) + nu.map(([, u]) => u.name).join(', ')); }
 if (nr.length) { lines.push((nr.length === 1 ? 'طلب إلغاء رقم سري' : `${AR(nr.length)} طلبات إلغاء رقم سري`)); linesEn.push(nr.length === 1 ? 'PIN reset request' : `${nr.length} PIN reset requests`); }
 if (np.length) { const who = np.map(d => d.data().name || '').filter(Boolean); lines.push((np.length === 1 ? 'طلب صلاة جديد' : `${AR(np.length)} طلبات صلاة جديدة`) + ': ' + who.join('، ')); linesEn.push((np.length === 1 ? 'New prayer request' : `${np.length} new prayer requests`) + ': ' + who.join(', ')); }
-if (lines.length) {
-  const admins = toks.filter(x => x.u.role === 'admin');
-  const n = await sendL(admins, {
-    ar: { title: 'MPKG Riyadh – طلبات جديدة', body: lines.join('\n'), link: APP + '#settings', tag: 'requests' },
-    en: { title: 'MPKG Riyadh – New requests', body: linesEn.join('\n'), link: APP + '#settings', tag: 'requests' },
-  });
-  console.log(`admin alert sent to ${n}/${admins.length}: ${linesEn.join(' | ')}`);
+// المسؤول يوصله كل حاجة، والأمين العام يوصله اللي يخص صلاحياته بس
+const may = (u, p) => u.role === 'admin' || (u.role === 'sec' && (u.pm || []).includes(p));
+const reqParts = [
+  [nu.length, 'reg', lines.find(x => x.includes('تسجيل')), linesEn.find(x => x.includes('registration'))],
+  [nr.length, 'roles', lines.find(x => x.includes('رقم سري')), linesEn.find(x => x.includes('PIN'))],
+  [np.length, 'pray', lines.find(x => x.includes('صلاة')), linesEn.find(x => x.includes('prayer'))],
+].filter(x => x[0]);
+if (reqParts.length) {
+  let sent = 0, cand = 0;
+  for (const tk of toks) {
+    const mine = reqParts.filter(([, p]) => may(tk.u, p));
+    if (!mine.length) continue;
+    cand++;
+    sent += await sendL([tk], {
+      ar: { title: 'MPKG Riyadh – طلبات جديدة', body: mine.map(x => x[2]).join('\n'), link: APP + '#settings', tag: 'requests' },
+      en: { title: 'MPKG Riyadh – New requests', body: mine.map(x => x[3]).join('\n'), link: APP + '#settings', tag: 'requests' },
+    });
+  }
+  console.log(`admin alert sent to ${sent}/${cand}: ${linesEn.join(' | ')}`);
 }
 
 // ٣) طلبات الترانيم لخدام الترانيم والكورال
