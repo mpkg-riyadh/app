@@ -1,4 +1,5 @@
-// إرسال إشعارات MPKG Riyadh: آية اليوم في ميعاد الأمين العام، وتنبيه الأمين العام بالطلبات الجديدة.
+// إرسال إشعارات MPKG Riyadh: آية اليوم في ميعاد الأمين العام، وتنبيه الأمين العام بالطلبات الجديدة،
+// وتنبيه خدام الترانيم والكورال بطلبات الترانيم. كل جهاز بيوصله الإشعار بلغة التطبيق اللي اختارها (عربي أو إنجليزي).
 // بيشتغل من GitHub Actions كل كام دقيقة، ومفتاح الإرسال محفوظ كسرّ في GitHub (FIREBASE_SA) ومش موجود في الكود.
 import { readFileSync } from 'node:fs';
 import { initializeApp, cert } from 'firebase-admin/app';
@@ -15,6 +16,7 @@ const TZ = 'Asia/Riyadh';
 
 const VOTD = [[43,3,16],[19,23,1],[50,4,13],[20,3,5],[40,11,28],[23,41,10],[45,8,28],[19,46,1],[43,14,6],[24,29,11],[58,13,8],[40,6,33],[19,119,105],[62,4,8],[46,13,4],[43,15,5],[19,27,1],[47,12,9],[40,5,8],[50,4,6],[19,37,5],[60,5,7],[23,40,31],[43,11,25],[19,91,1],[51,3,14],[33,6,8],[49,2,8],[40,28,20],[42,1,37],[19,34,8]];
 const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const BK_EN = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Songs","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
 
 const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
   .formatToParts(new Date()).map(p => [p.type, p.value]));
@@ -28,9 +30,15 @@ const state = (await stateRef.get()).data() || {};
 
 // الأعضاء المفعّلين وأجهزتهم
 const users = {}; (await db.collection('users').get()).forEach(d => users[d.id] = d.data());
-const toks = []; (await db.collection('tokens').get()).forEach(d => { const u = users[d.data().h]; if (u && u.status === 'active') toks.push({ t: d.id, u }); });
+const toks = []; (await db.collection('tokens').get()).forEach(d => { const u = users[d.data().h]; if (u && u.status === 'active') toks.push({ t: d.id, u, l: d.data().l === 'en' ? 'en' : 'ar' }); });
 console.log(`today=${today} ${parts.hour}:${parts.minute} riyadh, active devices=${toks.length}`);
 
+// يبعت لكل لغة رسالتها: msg = { ar: {...}, en: {...} }
+async function sendL(list, msg) {
+  let n = 0;
+  for (const l of ['ar', 'en']) { const sub = list.filter(x => x.l === l); if (sub.length) n += await send(sub, { ...msg[l], lang: l }); }
+  return n;
+}
 async function send(list, data) {
   let ok = 0;
   for (let i = 0; i < list.length; i += 500) {
@@ -56,7 +64,12 @@ if (state.verseDate !== today && nowMin >= h * 60 + m) {
   const books = JSON.parse(readFileSync('books.json', 'utf8'));
   const text = JSON.parse(readFileSync(`b/${b}.json`, 'utf8'))[c - 1][v - 1];
   const ref = `${books[b - 1].name} ${AR(c)}: ${AR(v)}`;
-  const n = await send(toks, { title: 'آية اليوم 🙏', body: `${text}\n(${ref})`, link: APP + '#home', tag: 'votd' });
+  let textEn = ''; try { textEn = JSON.parse(readFileSync(`e/${b}.json`, 'utf8'))[c - 1][v - 1] || ''; } catch (e) {}
+  const refEn = `${BK_EN[b - 1]} ${c}:${v}`;
+  const n = await sendL(toks, {
+    ar: { title: 'آية اليوم 🙏', body: `${text}\n(${ref})`, link: APP + '#home', tag: 'votd' },
+    en: { title: 'Verse of the day 🙏', body: textEn ? `${textEn}\n(${refEn})` : `${text}\n(${refEn})`, link: APP + '#home', tag: 'votd' },
+  });
   console.log(`verse sent to ${n}/${toks.length}: ${ref}`);
   patch.verseDate = today;
 }
@@ -67,15 +80,32 @@ const resets = (await db.collection('resets').get()).docs;
 const prayers = (await db.collection('prayers').get()).docs;
 const seen = state.seen || { u: [], r: [], p: [] };
 const nu = pend.filter(([id]) => !seen.u.includes(id)), nr = resets.filter(d => !seen.r.includes(d.id)), np = prayers.filter(d => !seen.p.includes(d.id));
-const lines = [];
-if (nu.length) lines.push((nu.length === 1 ? 'طلب تسجيل جديد: ' : `${AR(nu.length)} طلبات تسجيل جديدة: `) + nu.map(([, u]) => u.name).join('، '));
-if (nr.length) lines.push((nr.length === 1 ? 'طلب إلغاء رقم سري' : `${AR(nr.length)} طلبات إلغاء رقم سري`));
-if (np.length) lines.push((np.length === 1 ? 'طلب صلاة جديد' : `${AR(np.length)} طلبات صلاة جديدة`) + ': ' + np.map(d => d.data().name || '').filter(Boolean).join('، '));
+const lines = [], linesEn = [];
+if (nu.length) { lines.push((nu.length === 1 ? 'طلب تسجيل جديد: ' : `${AR(nu.length)} طلبات تسجيل جديدة: `) + nu.map(([, u]) => u.name).join('، ')); linesEn.push((nu.length === 1 ? 'New registration request: ' : `${nu.length} new registration requests: `) + nu.map(([, u]) => u.name).join(', ')); }
+if (nr.length) { lines.push((nr.length === 1 ? 'طلب إلغاء رقم سري' : `${AR(nr.length)} طلبات إلغاء رقم سري`)); linesEn.push(nr.length === 1 ? 'PIN reset request' : `${nr.length} PIN reset requests`); }
+if (np.length) { const who = np.map(d => d.data().name || '').filter(Boolean); lines.push((np.length === 1 ? 'طلب صلاة جديد' : `${AR(np.length)} طلبات صلاة جديدة`) + ': ' + who.join('، ')); linesEn.push((np.length === 1 ? 'New prayer request' : `${np.length} new prayer requests`) + ': ' + who.join(', ')); }
 if (lines.length) {
   const admins = toks.filter(x => x.u.role === 'admin');
-  const n = await send(admins, { title: 'MPKG Riyadh – طلبات جديدة', body: lines.join('\n'), link: APP + '#settings', tag: 'requests' });
-  console.log(`admin alert sent to ${n}/${admins.length}: ${lines.join(' | ')}`);
+  const n = await sendL(admins, {
+    ar: { title: 'MPKG Riyadh – طلبات جديدة', body: lines.join('\n'), link: APP + '#settings', tag: 'requests' },
+    en: { title: 'MPKG Riyadh – New requests', body: linesEn.join('\n'), link: APP + '#settings', tag: 'requests' },
+  });
+  console.log(`admin alert sent to ${n}/${admins.length}: ${linesEn.join(' | ')}`);
 }
-patch.seen = { u: pend.map(([id]) => id), r: resets.map(d => d.id), p: prayers.map(d => d.id) };
+
+// ٣) طلبات الترانيم لخدام الترانيم والكورال
+const hymns = (await db.collection('hymnReq').get()).docs;
+const seenH = state.seen?.h;
+const nh = seenH ? hymns.filter(d => !seenH.includes(d.id)) : [];
+if (nh.length) {
+  const ch = toks.filter(x => x.u.role === 'ch');
+  const t = nh.map(d => d.data()).map(x => `«${x.t}» – ${x.name || ''}`);
+  const n = await sendL(ch, {
+    ar: { title: nh.length === 1 ? '🎵 طلب ترنيمة جديد' : `🎵 ${AR(nh.length)} طلبات ترانيم جديدة`, body: t.join('\n'), link: APP + '#family', tag: 'hymns' },
+    en: { title: nh.length === 1 ? '🎵 New hymn request' : `🎵 ${nh.length} new hymn requests`, body: t.join('\n').replace(/[«»]/g, '"'), link: APP + '#family', tag: 'hymns' },
+  });
+  console.log(`hymn alert sent to ${n}/${ch.length}`);
+}
+patch.seen = { u: pend.map(([id]) => id), r: resets.map(d => d.id), p: prayers.map(d => d.id), h: hymns.map(d => d.id) };
 patch.lastRun = new Date().toISOString();
 await stateRef.set(patch, { merge: true });
