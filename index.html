@@ -292,6 +292,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
         <a href="#family" class="q6"><span class="qi">🏠</span><b>أخبار الأسرة</b><span class="muted">المواعيد والرسالة الأسبوعية</span></a>
         <a href="#family" data-sec="mtCard" class="q7"><span class="qi">⛪</span><b>خدمة الاجتماع</b><span class="muted" id="homeMt">موضوع الاجتماع وميعاده</span></a>
         <a href="#family" data-sec="chCard" class="q8"><span class="qi">🎵</span><b>الترانيم والكورال</b><span class="muted" id="homeCh">اطلب ترنيمة بتحبها</span></a>
+        <a href="#psalms" class="q9 qwide"><span class="qi">🎧</span><b>المزامير المسموعة</b><span class="muted" id="homePs">اسمع المزامير بصوت وإنت سايق أو قبل النوم</span></a>
       </div>
       <div id="homeRoomsWrap" class="hide"><h3 style="margin-top:22px">💬 شاتاتي</h3><div class="rooms" id="homeRooms"></div></div>
       <h3 style="margin-top:22px">المواعيد القادمة</h3>
@@ -513,6 +514,28 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
       <input type="file" id="gFile" accept="image/*" class="hide">
     </div>
   <div id="gViewer" class="gviewer hide"><img id="gViewImg" alt=""><button type="button" id="gViewX" aria-label="إغلاق">✕</button></div>
+
+  <main id="v-psalms" class="hide"><div class="wrap view">
+    <div class="ps-hero">
+      <div class="ps-disc" id="psDisc" aria-hidden="true">🎧</div>
+      <div style="min-width:0;flex:1"><div class="ps-kicker">المزامير المسموعة</div><h2 id="psTitle" style="margin:2px 0 0">المزمور ١</h2><div class="muted" id="psState" style="font-size:14px">دوس تشغيل وسيب الموبايل يقرالك</div></div>
+    </div>
+    <div class="ps-ctrl">
+      <button type="button" class="ps-b" id="psPrev" aria-label="المزمور اللي قبله">⏭</button>
+      <button type="button" class="ps-play" id="psPlay" aria-label="تشغيل">▶</button>
+      <button type="button" class="ps-b" id="psNext" aria-label="المزمور اللي بعده">⏮</button>
+    </div>
+    <div class="ps-opts">
+      <label>السرعة <select id="psRate"><option value="0.8">هادية</option><option value="1" selected>عادية</option><option value="1.2">أسرع</option></select></label>
+      <label>اللغة <select id="psLang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+      <label>إيقاف بعد <select id="psSleep"><option value="0">من غير</option><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="60">ساعة</option></select></label>
+      <label class="ps-chk"><input type="checkbox" id="psCont" checked> كمّل المزمور اللي بعده</label>
+    </div>
+    <p class="note hide" id="psNoVoice"></p>
+    <p class="muted" style="font-size:13px" id="psTip">على الآيفون خلّي الشاشة مفتوحة وإنت بتسمع (التطبيق هيمنعها تطفي لوحدها). ممكن توطّي الإضاءة عادي.</p>
+    <details class="ps-pick" id="psPickBox"><summary>📖 اختار مزمور</summary><div class="ps-grid" id="psGrid"></div></details>
+    <div class="ps-text" id="psText" data-nt></div>
+  </div></main>
 
   <main id="v-family" class="hide"><div class="wrap view">
     <h2>أخبار الأسرة</h2>
@@ -756,7 +779,7 @@ function occ(l){
 }
 
 /* ---------- لغة شاشات الدخول ---------- */
-const EN={"لخدام مدارس الأحد وأمين الخدمة بس":"Sunday School servants and the head only","خدام الترانيم والكورال":"Hymns & choir servants","لخدام الترانيم والكورال بس":"Hymns & choir servants only","خدام الاجتماع":"Meeting servants","لخدام الاجتماع بس":"Meeting servants only","خدام الافتقاد":"Visitation servants","لخدام الافتقاد بس":"Visitation servants only","لخادم الفصل والمخدومين وأولياء أمورهم بس":"Class servant, children and their parents only","بصفتي ولي أمر":"As parent of","افتح المحادثة":"Open the chat","افتح الشات":"Open the chat","بين خادم الفصل والمخدومين وأولياء أمورهم: رسايل وصور وموقع.":"Between the class servant, the children and their parents: messages, photos and location.","💬 شات خدام الترانيم والكورال":"💬 Hymns & choir servants chat","للبروفات والتوزيع والاتفاق على الترانيم: رسايل وصور ولينكات.":"For rehearsals, arrangements and choosing hymns: messages, photos and links.","💬 شات خدام الاجتماع":"💬 Meeting servants chat","لتجهيز الاجتماع وتوزيع الأدوار، لخدام الاجتماع بس.":"To prepare the meeting and share tasks, meeting servants only.","💬 شات خدام الافتقاد":"💬 Visitation servants chat","لخدام الافتقاد بس: متابعة وتنسيق الزيارات.":"Visitation servants only: follow-up and coordinating visits.","💬 شاتاتي":"💬 My chats","شات الأسرة":"Family chat","موضوع الاجتماع وميعاده":"Meeting topic and time","الترانيم والكورال":"Hymns & choir","اطلب ترنيمة بتحبها":"Request a hymn you love","طلبات الترانيم واقتراحات الأسبوع":"Hymn requests and this week's suggestions","الاجتماع الجاي: ":"Next meeting: ","➕ خدمات إضافية":"➕ Extra services","اختار الفصل اللي بيخدم فيه":"Choose the class they serve","اختار المجموعة اللي بيفتقدها":"Choose the group they visit","لو بيخدم في أكتر من خدمة، علّم على الخدمات التانية وهيشوف أدواتها وشاتها.":"If they serve in more than one service, tick the others and they will see their tools and chats.","تم الحفظ":"Saved","الفصل اللي بيخدم فيه":"Class they serve","المجموعة اللي بيفتقدها":"Group they visit","🔕 الإشعارات مكتومة":"🔕 Notifications muted","الشات":"Chat","شات مارمينا والبابا كيرلس":"Marmina & Pope Kyrillos Chat","لكل أعضاء الأسرة المسجلين في التطبيق":"For all registered family members","رسايل أقدم":"Older messages","📣 إعلان مهم (يوصل إشعار لكل الأعضاء)":"📣 Important announcement (notifies all members)","اكتب رسالة…":"Type a message…","إيموجي":"Emoji","صورة":"Photo","الموقع":"Location","إلغاء الرد":"Cancel reply","↩︎ رد":"↩︎ Reply","📍 افتح الموقع على الخريطة":"📍 Open location on map","🔔 الإشعارات شغالة":"🔔 Notifications on","بجهّز الصورة…":"Preparing photo…","اختار صورة بس":"Please choose an image","الصورة دي كبيرة قوي، جرّب صورة تانية":"This photo is too large, try another one","ماقدرناش نفتح الصورة دي":"Couldn't open this photo","📷 صورة جاهزة للإرسال":"📷 Photo ready to send","الموبايل ده مش بيدعم تحديد الموقع":"This phone doesn't support location","بحدد موقعك…":"Getting your location…","📍 موقعك الحالي جاهز للإرسال":"📍 Your current location is ready to send","ماقدرناش نحدد موقعك. اتأكد إن الموقع مفعّل وإنك سمحت للتطبيق.":"Couldn't get your location. Make sure location is on and allowed for the app.","إشعارات الشات اشتغلت":"Chat notifications on",
+const EN={"المزامير المسموعة":"Audio Psalms","الموبايل يقرالك المزامير بصوت، وإنت سايق أو قبل النوم":"Your phone reads the Psalms aloud, while driving or before sleep","اسمع المزامير بصوت وإنت سايق أو قبل النوم":"Listen to the Psalms while driving or before sleep","دوس تشغيل وسيب الموبايل يقرالك":"Press play and let your phone read to you","بيقرا دلوقتي…":"Reading now…","إيقاف مؤقت":"Pause","تشغيل":"Play","المزمور اللي قبله":"Previous psalm","المزمور اللي بعده":"Next psalm","السرعة":"Speed","هادية":"Slow","عادية":"Normal","أسرع":"Faster","اللغة":"Language","إيقاف بعد":"Stop after","من غير":"Off","١٥ دقيقة":"15 minutes","٣٠ دقيقة":"30 minutes","ساعة":"1 hour","كمّل المزمور اللي بعده":"Continue to the next psalm","على الآيفون خلّي الشاشة مفتوحة وإنت بتسمع (التطبيق هيمنعها تطفي لوحدها). ممكن توطّي الإضاءة عادي.":"On iPhone keep the screen on while listening (the app stops it from turning off). You can lower the brightness.","📖 اختار مزمور":"📖 Choose a psalm","شغّال دلوقتي: ":"Now playing: ","المتصفح ده مش بيدعم القراءة بالصوت. افتح التطبيق من سفاري على الآيفون أو كروم على الأندرويد.":"This browser can't read aloud. Open the app from Safari on iPhone or Chrome on Android.","مفيش صوت عربي على الموبايل ده.":"There is no Arabic voice on this phone.","مفيش صوت إنجليزي على الموبايل ده.":"There is no English voice on this phone.","الآيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ونزّل صوت.":"iPhone: Settings → Accessibility → Spoken Content → Voices → Arabic, and download a voice.","الأندرويد: الإعدادات ← تحويل النص إلى كلام ← محرك جوجل ← نزّل اللغة العربية.":"Android: Settings → Text-to-speech → Google engine → install Arabic.","اتوقفت القراءة. تصبح على خير 🌙":"Reading stopped. Good night 🌙","لخدام مدارس الأحد وأمين الخدمة بس":"Sunday School servants and the head only","خدام الترانيم والكورال":"Hymns & choir servants","لخدام الترانيم والكورال بس":"Hymns & choir servants only","خدام الاجتماع":"Meeting servants","لخدام الاجتماع بس":"Meeting servants only","خدام الافتقاد":"Visitation servants","لخدام الافتقاد بس":"Visitation servants only","لخادم الفصل والمخدومين وأولياء أمورهم بس":"Class servant, children and their parents only","بصفتي ولي أمر":"As parent of","افتح المحادثة":"Open the chat","افتح الشات":"Open the chat","بين خادم الفصل والمخدومين وأولياء أمورهم: رسايل وصور وموقع.":"Between the class servant, the children and their parents: messages, photos and location.","💬 شات خدام الترانيم والكورال":"💬 Hymns & choir servants chat","للبروفات والتوزيع والاتفاق على الترانيم: رسايل وصور ولينكات.":"For rehearsals, arrangements and choosing hymns: messages, photos and links.","💬 شات خدام الاجتماع":"💬 Meeting servants chat","لتجهيز الاجتماع وتوزيع الأدوار، لخدام الاجتماع بس.":"To prepare the meeting and share tasks, meeting servants only.","💬 شات خدام الافتقاد":"💬 Visitation servants chat","لخدام الافتقاد بس: متابعة وتنسيق الزيارات.":"Visitation servants only: follow-up and coordinating visits.","💬 شاتاتي":"💬 My chats","شات الأسرة":"Family chat","موضوع الاجتماع وميعاده":"Meeting topic and time","الترانيم والكورال":"Hymns & choir","اطلب ترنيمة بتحبها":"Request a hymn you love","طلبات الترانيم واقتراحات الأسبوع":"Hymn requests and this week's suggestions","الاجتماع الجاي: ":"Next meeting: ","➕ خدمات إضافية":"➕ Extra services","اختار الفصل اللي بيخدم فيه":"Choose the class they serve","اختار المجموعة اللي بيفتقدها":"Choose the group they visit","لو بيخدم في أكتر من خدمة، علّم على الخدمات التانية وهيشوف أدواتها وشاتها.":"If they serve in more than one service, tick the others and they will see their tools and chats.","تم الحفظ":"Saved","الفصل اللي بيخدم فيه":"Class they serve","المجموعة اللي بيفتقدها":"Group they visit","🔕 الإشعارات مكتومة":"🔕 Notifications muted","الشات":"Chat","شات مارمينا والبابا كيرلس":"Marmina & Pope Kyrillos Chat","لكل أعضاء الأسرة المسجلين في التطبيق":"For all registered family members","رسايل أقدم":"Older messages","📣 إعلان مهم (يوصل إشعار لكل الأعضاء)":"📣 Important announcement (notifies all members)","اكتب رسالة…":"Type a message…","إيموجي":"Emoji","صورة":"Photo","الموقع":"Location","إلغاء الرد":"Cancel reply","↩︎ رد":"↩︎ Reply","📍 افتح الموقع على الخريطة":"📍 Open location on map","🔔 الإشعارات شغالة":"🔔 Notifications on","بجهّز الصورة…":"Preparing photo…","اختار صورة بس":"Please choose an image","الصورة دي كبيرة قوي، جرّب صورة تانية":"This photo is too large, try another one","ماقدرناش نفتح الصورة دي":"Couldn't open this photo","📷 صورة جاهزة للإرسال":"📷 Photo ready to send","الموبايل ده مش بيدعم تحديد الموقع":"This phone doesn't support location","بحدد موقعك…":"Getting your location…","📍 موقعك الحالي جاهز للإرسال":"📍 Your current location is ready to send","ماقدرناش نحدد موقعك. اتأكد إن الموقع مفعّل وإنك سمحت للتطبيق.":"Couldn't get your location. Make sure location is on and allowed for the app.","إشعارات الشات اشتغلت":"Chat notifications on",
 'MPKG Riyadh':'MPKG Riyadh','أسرة مارمينا والبابا كيرلس بالرياض':'St. Mina & Pope Kyrillos Family – Riyadh','أسرة مارمينا والبابا كيرلس':'St. Mina & Pope Kyrillos Family',
 'تسجيل الدخول':'Sign in','رقم الموبايل':'Mobile number','(السعودية +966، مصر +20)':'(Saudi +966, Egypt +20)','الرقم السري':'PIN','دخول':'Sign in',
 'أول مرة؟ سجّل حساب جديد':'First time? Create an account','نسيت الرقم السري':'Forgot PIN',
@@ -1744,8 +1767,8 @@ async function onAuth(u){
 F.onAuthStateChanged(auth,onAuth);
 
 /* ---------- router ---------- */
-const VIEWS=['home','bible','search','readings','prayers','school','family','chat','settings'];
-const TITLES={home:'MPKG Riyadh',bible:'الكتاب المقدس',search:'البحث',readings:'القراءات والسنكسار',prayers:'الكتب الكنسية',school:'مدارس الأحد',family:'أخبار الأسرة',chat:'شات مارمينا والبابا كيرلس',settings:'حسابي'};
+const VIEWS=['home','bible','search','readings','prayers','school','family','chat','psalms','settings'];
+const TITLES={home:'MPKG Riyadh',bible:'الكتاب المقدس',search:'البحث',readings:'القراءات والسنكسار',prayers:'الكتب الكنسية',school:'مدارس الأحد',family:'أخبار الأسرة',chat:'شات مارمينا والبابا كيرلس',psalms:'المزامير المسموعة',settings:'حسابي'};
 let sub=null;
 function show(v){VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));const vv=$('v-'+v);if(show.last!==v){vv.classList.remove('enter');void vv.offsetWidth;vv.classList.add('enter');show.last=v}$('gComp').classList.toggle('hide',v!=='chat');document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('title').textContent=TITLES[v];sub=null;$('backBtn').classList.add('hide')}
 function route(){
@@ -1754,7 +1777,7 @@ function route(){
   if(h.startsWith('room-')){const k=h.slice(5);if(inRoom(k)){CH=k;show('chat');setBack(()=>{if(history.length>1)history.back();else location.hash='#'+(SROOMS[k]?SROOMS[k].home:'school')},roomName(k));renderGChat();return}location.hash='#home';return}
   if(h==='chat')CH='g';
   const v=VIEWS.includes(h)?h:'home';show(v);
-  ({bible:showBooks,readings:showReadings,prayers:()=>{if(nextP){const k=nextP;nextP=null;openBook(k)}else{pTab='menu';showPrayers()}},school:showStages,home:renderHome,family:()=>{renderFamily();if(famSec){const id=famSec;famSec='';setTimeout(()=>{const el=$(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo(0,y)}},250)}},chat:renderGChat,settings:renderSettings})[v]?.();
+  ({bible:showBooks,readings:showReadings,prayers:()=>{if(nextP){const k=nextP;nextP=null;openBook(k)}else{pTab='menu';showPrayers()}},school:showStages,home:renderHome,family:()=>{renderFamily();if(famSec){const id=famSec;famSec='';setTimeout(()=>{const el=$(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo(0,y)}},250)}},chat:renderGChat,psalms:renderPsalms,settings:renderSettings})[v]?.();
   window.scrollTo(0,0);
 }
 function setBack(fn,title){sub=fn;$('backBtn').classList.remove('hide');if(title)$('title').textContent=title}
@@ -1933,6 +1956,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-rd]'))rTab='rea
 const BOOKS_MENU=[
  {k:'kh',i:'⛪',n:'الخولاجي المقدس',d:'القداس الباسيلي، ورفع بخور عشية وباكر'},
  {k:'agp',i:'🕯️',n:'الأجبية',d:'صلوات السواعي السبع'},
+ {k:'aps',i:'🎧',n:'المزامير المسموعة',d:'الموبايل يقرالك المزامير بصوت، وإنت سايق أو قبل النوم'},
  {k:'kat',i:'📖',n:'القطمارس',d:'قراءات اليوم: عشية وباكر والقداس'},
  {k:'syn',i:'📜',n:'السنكسار',d:'سير القديسين لكل يوم'},
  {k:'tsb',i:'🎶',n:'الإبصلمودية السنوية',d:'تسبحة نصف الليل وعشية الأحد'},
@@ -1942,7 +1966,7 @@ const BOOKS_MENU=[
  {k:'qsm',i:'🍞',n:'صلوات القسمة',d:'',soon:1}];
 const KH=[{f:'basil',n:'القداس الباسيلي',d:'قداس الكلمة وقداس المؤمنين'},{f:'vespers',n:'رفع بخور عشية',d:'يُصلى عند الغروب'},{f:'matins',n:'رفع بخور باكر',d:'يُصلى صباحاً قبل القداس'}];
 let lastBook='agp';
-function openBook(k){lastBook=k;
+function openBook(k){if(k==='aps'){location.hash='#psalms';return}lastBook=k;
   if(k==='kat'){rTab='read';location.hash='#readings';return}
   if(k==='syn'){rTab='syn';location.hash='#readings';return}
   const b=BOOKS_MENU.find(x=>x.k===k);if(b&&b.soon){toast('ده هيتضاف قريباً إن شاء الله');return}
@@ -2194,6 +2218,42 @@ $('mtCancel').addEventListener('click',()=>{$('mtEdit').classList.add('hide');re
 $('mtSave').addEventListener('click',()=>{if(!canMeet())return;const topic=$('mtTopic').value.trim().slice(0,200),order=$('mtOrder').value.trim().slice(0,3000);if(!topic&&!order){toast('اكتب الموضوع أو الترتيب');return}
   const m=sget('meeting',null);const date=m&&m.date>=iso(new Date())?m.date:iso(nextMeeting());sset('meeting',{date,topic,order,by:ME.name,d:iso(new Date())});$('mtEdit').classList.add('hide');logAct('نشر موضوع الاجتماع');toast('اتنشر موضوع الاجتماع للأسرة');renderMeeting()});
 $('mtClear').addEventListener('click',async()=>{if(!await ask('مسح موضوع وترتيب الاجتماع؟'))return;sset('meeting',null);$('mtEdit').classList.add('hide');renderMeeting()});
+/* ---------- المزامير المسموعة (صوت الموبايل) ---------- */
+const PS={n:store.get('ps.n',1),v:0,playing:false,lang:store.get('ps.lang','ar'),rate:+store.get('ps.rate',1),cont:store.get('ps.cont',true),data:{},tok:0,sleepT:null,wake:null};
+const psNum=n=>ALANG==='en'||PS.lang==='en'?String(n):AR(String(n));
+async function psLoad(lang){if(!PS.data[lang])PS.data[lang]=await getJ((lang==='en'?'e/':'b/')+'19.json');return PS.data[lang]}
+function psVoice(lang){const vs=speechSynthesis.getVoices();const pre=lang==='en'?'en':'ar';const c=vs.filter(v=>(v.lang||'').toLowerCase().startsWith(pre));return c.find(v=>/ar-SA|en-US/i.test(v.lang)&&/maged|majed|google|enhanced|premium/i.test(v.name))||c.find(v=>/ar-SA|en-US/i.test(v.lang))||c[0]||null}
+function psSay(text,lang,onend){const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';const v=psVoice(lang);if(v)u.voice=v;u.rate=PS.rate;u.onend=onend;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')onend()};speechSynthesis.speak(u);return u}
+async function psWake(on){try{if(on&&'wakeLock' in navigator&&!PS.wake){PS.wake=await navigator.wakeLock.request('screen');PS.wake.addEventListener('release',()=>{PS.wake=null})}else if(!on&&PS.wake){await PS.wake.release();PS.wake=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PS.playing)psWake(true)});
+function psUI(){if(!$('psTitle'))return;$('psTitle').textContent=(PS.lang==='en'?'Psalm ':'المزمور ')+psNum(PS.n);$('psTitle').dir=PS.lang==='en'?'ltr':'rtl';$('psTitle').setAttribute('data-raw','');$('psPlay').textContent=PS.playing?'⏸':'▶';$('psPlay').setAttribute('aria-label',tr(PS.playing?'إيقاف مؤقت':'تشغيل'));$('psDisc').classList.toggle('spin',PS.playing);
+  $('psState').textContent=tr(PS.playing?'بيقرا دلوقتي…':'دوس تشغيل وسيب الموبايل يقرالك');
+  document.querySelectorAll('#psGrid button').forEach(b=>b.classList.toggle('on',+b.dataset.n===PS.n));
+  document.querySelectorAll('#psText .psv').forEach((e,i)=>e.classList.toggle('now',PS.playing&&i===PS.v));
+  const hp=$('homePs');if(hp)hp.textContent=PS.playing?tr('شغّال دلوقتي: ')+(PS.lang==='en'?'Psalm ':'المزمور ')+psNum(PS.n):tr('اسمع المزامير بصوت وإنت سايق أو قبل النوم')}
+async function psRenderText(){const d=await psLoad(PS.lang);const vs=d[PS.n-1]||[];$('psText').dir=PS.lang==='en'?'ltr':'rtl';$('psText').innerHTML=vs.map((t,i)=>`<p class="psv" data-i="${i}"><sup>${psNum(i+1)}</sup> ${esc(t)}</p>`).join('');
+  $('psText').querySelectorAll('.psv').forEach(p=>p.addEventListener('click',()=>{PS.v=+p.dataset.i;if(PS.playing)psStart();else psUI()}));psUI()}
+async function psStart(){const tok=++PS.tok;speechSynthesis.cancel();PS.playing=true;psWake(true);psUI();const d=await psLoad(PS.lang);if(tok!==PS.tok)return;
+  const vs=d[PS.n-1]||[];const step=()=>{if(tok!==PS.tok||!PS.playing)return;
+    if(PS.v>=vs.length){if(PS.cont&&PS.n<150){PS.n++;PS.v=-1;store.set('ps.n',PS.n);psRenderText().then(()=>setTimeout(()=>{if(tok===PS.tok)psStart()},900));return}PS.playing=false;psWake(false);psUI();return}
+    psUI();const el=document.querySelector(`#psText .psv[data-i="${PS.v}"]`);if(el&&location.hash==='#psalms')el.scrollIntoView({block:'center',behavior:'smooth'});
+    psSay(vs[PS.v],PS.lang,()=>{if(tok!==PS.tok)return;PS.v++;step()})};
+  if(PS.v<=0){PS.v=0;psSay((PS.lang==='en'?'Psalm ':'المزمور ')+PS.n,PS.lang,()=>{if(tok===PS.tok)step()})}else step()}
+function psStop(){PS.tok++;PS.playing=false;speechSynthesis.cancel();psWake(false);psUI()}
+function psGo(n){PS.n=Math.min(150,Math.max(1,n));PS.v=0;store.set('ps.n',PS.n);psRenderText().then(()=>{window.scrollTo(0,0);if(PS.playing)psStart()})}
+function renderPsalms(){setBack(()=>{if(history.length>1)history.back();else location.hash='#home'},'المزامير المسموعة');
+  if(!('speechSynthesis' in window)){$('psNoVoice').textContent=tr('المتصفح ده مش بيدعم القراءة بالصوت. افتح التطبيق من سفاري على الآيفون أو كروم على الأندرويد.');$('psNoVoice').classList.remove('hide');return}
+  const chk=()=>{const ok=!!psVoice(PS.lang);$('psNoVoice').classList.toggle('hide',ok);if(!ok)$('psNoVoice').innerHTML=tr(PS.lang==='en'?'مفيش صوت إنجليزي على الموبايل ده.':'مفيش صوت عربي على الموبايل ده.')+'<br>'+tr('الآيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ونزّل صوت.')+'<br>'+tr('الأندرويد: الإعدادات ← تحويل النص إلى كلام ← محرك جوجل ← نزّل اللغة العربية.')};
+  chk();speechSynthesis.onvoiceschanged=chk;
+  if(!$('psGrid').children.length){$('psGrid').innerHTML=Array.from({length:150},(_,i)=>`<button type="button" data-n="${i+1}">${psNum(i+1)}</button>`).join('');$('psGrid').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('psPickBox').open=false;psGo(+b.dataset.n)}))}
+  $('psRate').value=String(PS.rate);$('psLang').value=PS.lang;$('psCont').checked=PS.cont;psRenderText()}
+$('psPlay').addEventListener('click',()=>{PS.playing?psStop():psStart()});
+$('psNext').addEventListener('click',()=>psGo(PS.n+1));$('psPrev').addEventListener('click',()=>psGo(PS.n-1));
+$('psRate').addEventListener('change',e=>{PS.rate=+e.target.value;store.set('ps.rate',PS.rate);if(PS.playing)psStart()});
+$('psLang').addEventListener('change',e=>{PS.lang=e.target.value;store.set('ps.lang',PS.lang);PS.v=0;renderPsalms();if(PS.playing)psStart()});
+$('psCont').addEventListener('change',e=>{PS.cont=e.target.checked;store.set('ps.cont',PS.cont)});
+$('psSleep').addEventListener('change',e=>{clearTimeout(PS.sleepT);const m=+e.target.value;if(m){PS.sleepT=setTimeout(()=>{psStop();$('psSleep').value='0';toast('اتوقفت القراءة. تصبح على خير 🌙')},m*60000);toast('هتقف القراءة بعد '+AR(String(m))+' دقيقة')}});
+
 /* ---------- شات مارمينا والبابا كيرلس + شاتات الفصول والخدمات ---------- */
 const canGChat=()=>!!ME&&ME.status==='active'&&ME.role!=='kid';
 const G_LIMIT=30;let gOlder=[],gNoMore=false,gRepTo=null,gPending=null,gLoc=null,gFirst=true,CH='g';
@@ -2509,6 +2569,22 @@ nav.tabs a[aria-current=page]::before{content:"";position:absolute;top:6px;left:
 .gchat{padding-bottom:210px}
 .grow textarea{border-radius:20px}
 .xsbox{flex-basis:100%;margin-top:6px}.xsbox summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--wine2)}.xsbox select{margin:6px 0 0}
+.quick .q9{--qc:#1f7a8c}.quick .qwide{grid-column:1/-1;min-height:88px;padding-inline-start:70px;background:linear-gradient(120deg,#5E1A29,#8E2B3E 60%,#B88A1E);border:0;color:#fff}
+.quick .qwide .qi{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);margin:0;width:46px;height:46px;background:rgba(255,255,255,.18)}
+.quick .qwide b{color:#FFE9A8}.quick .qwide .muted{color:#F3E3D3}
+.ps-hero{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,#5E1A29,#8E2B3E 60%,#B88A1E);color:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 28px rgba(94,26,41,.3)}
+.ps-hero h2{color:#FFE9A8}.ps-hero .muted{color:#F3E3D3}.ps-kicker{font-size:13px;font-weight:700;color:#FFE9A8;opacity:.9}
+.ps-disc{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle,#fff3 0 22%,#0004 23% 26%,#2a0d14 27%);box-shadow:0 0 0 3px #E2BE4A}
+.ps-disc.spin{animation:psSpin 4s linear infinite}@keyframes psSpin{to{transform:rotate(360deg)}}
+.ps-ctrl{display:flex;justify-content:center;align-items:center;gap:28px;margin:18px 0 10px}
+.ps-play{width:78px;height:78px;border-radius:50%;border:0;font-size:32px;color:#fff;background:linear-gradient(135deg,var(--wine),#a3435a);box-shadow:0 8px 20px rgba(122,31,43,.35),0 0 0 4px var(--gold);cursor:pointer}
+.ps-b{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--soft);font-size:20px;cursor:pointer;color:var(--ink)}
+.ps-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.ps-opts label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}.ps-opts select{margin:0}
+.ps-opts .ps-chk{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1}.ps-chk input{width:auto;margin:0}
+.ps-pick summary{cursor:pointer;font-weight:700;padding:10px 0}.ps-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:240px;overflow:auto;padding:4px}
+.ps-grid button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 0;font-weight:700;cursor:pointer;color:var(--ink)}.ps-grid button.on{background:var(--wine);color:#fff}
+.ps-text{margin-top:10px}.psv{padding:8px 10px;border-radius:12px;line-height:1.9;cursor:pointer;transition:background .3s}.psv sup{color:var(--gold);font-weight:800}
+.psv.now{background:color-mix(in srgb,var(--gold) 26%,transparent);box-shadow:inset 4px 0 0 var(--gold)}
 </style>
 </body>
 </html>
