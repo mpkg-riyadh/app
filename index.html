@@ -526,7 +526,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
       <button type="button" class="ps-b" id="psNext" aria-label="المزمور اللي بعده">⏮</button>
     </div>
     <div class="ps-opts">
-      <label>السرعة <select id="psRate"><option value="0.8">هادية</option><option value="1" selected>عادية</option><option value="1.2">أسرع</option></select></label>
+      <label>السرعة <select id="psRate"><option value="0.75">هادية</option><option value="0.9" selected>عادية</option><option value="1.1">أسرع</option></select></label>
       <label>اللغة <select id="psLang"><option value="ar">العربية</option><option value="en">English</option></select></label>
       <label>إيقاف بعد <select id="psSleep"><option value="0">من غير</option><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="60">ساعة</option></select></label>
       <label class="ps-chk"><input type="checkbox" id="psCont" checked> كمّل المزمور اللي بعده</label>
@@ -2219,11 +2219,12 @@ $('mtSave').addEventListener('click',()=>{if(!canMeet())return;const topic=$('mt
   const m=sget('meeting',null);const date=m&&m.date>=iso(new Date())?m.date:iso(nextMeeting());sset('meeting',{date,topic,order,by:ME.name,d:iso(new Date())});$('mtEdit').classList.add('hide');logAct('نشر موضوع الاجتماع');toast('اتنشر موضوع الاجتماع للأسرة');renderMeeting()});
 $('mtClear').addEventListener('click',async()=>{if(!await ask('مسح موضوع وترتيب الاجتماع؟'))return;sset('meeting',null);$('mtEdit').classList.add('hide');renderMeeting()});
 /* ---------- المزامير المسموعة (صوت الموبايل) ---------- */
-const PS={n:store.get('ps.n',1),v:0,playing:false,lang:store.get('ps.lang','ar'),rate:+store.get('ps.rate',1),cont:store.get('ps.cont',true),data:{},tok:0,sleepT:null,wake:null};
+const PS={n:store.get('ps.n',1),v:0,playing:false,lang:store.get('ps.lang','ar'),rate:+store.get('ps.rate2',0.9),cont:store.get('ps.cont',true),data:{},tok:0,sleepT:null,wake:null};
 const psNum=n=>ALANG==='en'||PS.lang==='en'?String(n):AR(String(n));
-async function psLoad(lang){if(!PS.data[lang])PS.data[lang]=await getJ((lang==='en'?'e/':'b/')+'19.json');return PS.data[lang]}
+async function psLoad(lang){if(!PS.data[lang])PS.data[lang]=await getJ(lang==='en'?'e/19.json':'b/19v.json');return PS.data[lang]}
+const psSpeech=t=>String(t).replace(/ٱ/g,'ا').replace(/[«»"]/g,'').replace(/يَارَبُّ/g,'يَا رَبُّ');
 function psVoice(lang){const vs=speechSynthesis.getVoices();const pre=lang==='en'?'en':'ar';const c=vs.filter(v=>(v.lang||'').toLowerCase().startsWith(pre));return c.find(v=>/ar-SA|en-US/i.test(v.lang)&&/maged|majed|google|enhanced|premium/i.test(v.name))||c.find(v=>/ar-SA|en-US/i.test(v.lang))||c[0]||null}
-function psSay(text,lang,onend){const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';const v=psVoice(lang);if(v)u.voice=v;u.rate=PS.rate;u.onend=onend;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')onend()};speechSynthesis.speak(u);return u}
+function psSay(text,lang,onend){const u=new SpeechSynthesisUtterance(lang==='en'?text:psSpeech(text));u.lang=lang==='en'?'en-US':'ar-SA';const v=psVoice(lang);if(v)u.voice=v;u.rate=PS.rate;u.onend=onend;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')onend()};speechSynthesis.speak(u);return u}
 async function psWake(on){try{if(on&&'wakeLock' in navigator&&!PS.wake){PS.wake=await navigator.wakeLock.request('screen');PS.wake.addEventListener('release',()=>{PS.wake=null})}else if(!on&&PS.wake){await PS.wake.release();PS.wake=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PS.playing)psWake(true)});
 function psUI(){if(!$('psTitle'))return;$('psTitle').textContent=(PS.lang==='en'?'Psalm ':'المزمور ')+psNum(PS.n);$('psTitle').dir=PS.lang==='en'?'ltr':'rtl';$('psTitle').setAttribute('data-raw','');$('psPlay').textContent=PS.playing?'⏸':'▶';$('psPlay').setAttribute('aria-label',tr(PS.playing?'إيقاف مؤقت':'تشغيل'));$('psDisc').classList.toggle('spin',PS.playing);
@@ -2238,7 +2239,7 @@ async function psStart(){const tok=++PS.tok;speechSynthesis.cancel();PS.playing=
     if(PS.v>=vs.length){if(PS.cont&&PS.n<150){PS.n++;PS.v=-1;store.set('ps.n',PS.n);psRenderText().then(()=>setTimeout(()=>{if(tok===PS.tok)psStart()},900));return}PS.playing=false;psWake(false);psUI();return}
     psUI();const el=document.querySelector(`#psText .psv[data-i="${PS.v}"]`);if(el&&location.hash==='#psalms')el.scrollIntoView({block:'center',behavior:'smooth'});
     psSay(vs[PS.v],PS.lang,()=>{if(tok!==PS.tok)return;PS.v++;step()})};
-  if(PS.v<=0){PS.v=0;psSay((PS.lang==='en'?'Psalm ':'المزمور ')+PS.n,PS.lang,()=>{if(tok===PS.tok)step()})}else step()}
+  if(PS.v<=0){PS.v=0;psSay((PS.lang==='en'?'Psalm ':'اَلْمَزْمُورُ ')+PS.n,PS.lang,()=>{if(tok===PS.tok)step()})}else step()}
 function psStop(){PS.tok++;PS.playing=false;speechSynthesis.cancel();psWake(false);psUI()}
 function psGo(n){PS.n=Math.min(150,Math.max(1,n));PS.v=0;store.set('ps.n',PS.n);psRenderText().then(()=>{window.scrollTo(0,0);if(PS.playing)psStart()})}
 function renderPsalms(){setBack(()=>{if(history.length>1)history.back();else location.hash='#home'},'المزامير المسموعة');
@@ -2249,7 +2250,7 @@ function renderPsalms(){setBack(()=>{if(history.length>1)history.back();else loc
   $('psRate').value=String(PS.rate);$('psLang').value=PS.lang;$('psCont').checked=PS.cont;psRenderText()}
 $('psPlay').addEventListener('click',()=>{PS.playing?psStop():psStart()});
 $('psNext').addEventListener('click',()=>psGo(PS.n+1));$('psPrev').addEventListener('click',()=>psGo(PS.n-1));
-$('psRate').addEventListener('change',e=>{PS.rate=+e.target.value;store.set('ps.rate',PS.rate);if(PS.playing)psStart()});
+$('psRate').addEventListener('change',e=>{PS.rate=+e.target.value;store.set('ps.rate2',PS.rate);if(PS.playing)psStart()});
 $('psLang').addEventListener('change',e=>{PS.lang=e.target.value;store.set('ps.lang',PS.lang);PS.v=0;renderPsalms();if(PS.playing)psStart()});
 $('psCont').addEventListener('change',e=>{PS.cont=e.target.checked;store.set('ps.cont',PS.cont)});
 $('psSleep').addEventListener('change',e=>{clearTimeout(PS.sleepT);const m=+e.target.value;if(m){PS.sleepT=setTimeout(()=>{psStop();$('psSleep').value='0';toast('اتوقفت القراءة. تصبح على خير 🌙')},m*60000);toast('هتقف القراءة بعد '+AR(String(m))+' دقيقة')}});
@@ -2583,7 +2584,7 @@ nav.tabs a[aria-current=page]::before{content:"";position:absolute;top:6px;left:
 .ps-opts .ps-chk{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1}.ps-chk input{width:auto;margin:0}
 .ps-pick summary{cursor:pointer;font-weight:700;padding:10px 0}.ps-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:240px;overflow:auto;padding:4px}
 .ps-grid button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 0;font-weight:700;cursor:pointer;color:var(--ink)}.ps-grid button.on{background:var(--wine);color:#fff}
-.ps-text{margin-top:10px}.psv{padding:8px 10px;border-radius:12px;line-height:1.9;cursor:pointer;transition:background .3s}.psv sup{color:var(--gold);font-weight:800}
+.ps-text{margin-top:10px;font-size:1.12em}.psv{margin:0 0 4px;padding:8px 10px;border-radius:12px;line-height:2.15;cursor:pointer;transition:background .3s}.psv sup{color:var(--gold);font-weight:800}
 .psv.now{background:color-mix(in srgb,var(--gold) 26%,transparent);box-shadow:inset 4px 0 0 var(--gold)}
 </style>
 </body>
