@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MPKG Riyadh"><title>MPKG Riyadh – مجموعة مارمينا والبابا كيرلس بالرياض</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MPKG Riyadh"><title>MPKG Riyadh – أسرة مارمينا والبابا كيرلس بالرياض</title>
 <meta name="claude:search" content="تطبيق كنسي عربي لأسرة خدمة: الكتاب المقدس بالعربية والإنجليزية مع فهرس وبحث، وقراءات اليوم والسنكسار حسب التقويم القبطي، والأجبية والتسبحة، ومدارس الأحد بدروس يضيفها الخدام وأسئلة للمخدومين، وآية يومية بالعربية والإنجليزية، مع تسجيل بالاسم والموبايل وكود تأكيد وصلاحيات للأمين العام. واجهة موبايل بألوان خمرية وذهبية وصورة القديس مارمينا والبابا كيرلس.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
@@ -140,9 +140,9 @@ p,h1,h2,h3,h4,li{overflow-wrap:anywhere}
 </style>
 <section id="auth">
   <div class="hero">
-    <span class="seal" role="img" aria-label="شعار مجموعة مارمينا والبابا كيرلس بالرياض"><img src="logo.webp" class="ring" alt=""><img src="logo.webp" class="core" alt=""></span>
+    <span class="seal" role="img" aria-label="شعار أسرة مارمينا والبابا كيرلس بالرياض"><img src="logo.webp" class="ring" alt=""><img src="logo.webp" class="core" alt=""></span>
     <h1>MPKG Riyadh</h1>
-    <p>مجموعة مارمينا والبابا كيرلس بالرياض</p>
+    <p>أسرة مارمينا والبابا كيرلس بالرياض</p>
   </div>
   <div class="panel">
     <div class="langsw" id="langSeg" role="group" aria-label="اللغة / Language"><button type="button" data-al="ar" aria-pressed="true">العربية</button><button type="button" data-al="en" aria-pressed="false">English</button></div>
@@ -274,7 +274,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
   <main id="v-home" class="hide">
     <div class="welcome">
       <div class="wrap">
-        <div class="head"><span class="seal" role="img" aria-label="شعار مجموعة مارمينا والبابا كيرلس بالرياض"><img src="logo.webp" class="ring" alt=""><img src="logo.webp" class="core" alt=""></span><div><b id="hello"></b><span style="opacity:.9">مجموعة مارمينا والبابا كيرلس بالرياض</span></div></div>
+        <div class="head"><span class="seal" role="img" aria-label="شعار أسرة مارمينا والبابا كيرلس بالرياض"><img src="logo.webp" class="ring" alt=""><img src="logo.webp" class="core" alt=""></span><div><b id="hello"></b><span style="opacity:.9">أسرة مارمينا والبابا كيرلس بالرياض</span></div></div>
         <div class="date"><span class="pill" id="copticToday"></span><span id="gregToday" style="opacity:.85"></span></div>
         <div id="pendingBanner" class="banner hide"></div>
         <div id="pushBanner" class="notif hide" style="background:#fff3c4"><span>🔔</span><span style="flex:1" id="pushBTxt">فعّل الإشعارات علشان توصلك آية اليوم على الموبايل</span><button class="btn sm" id="pushBOn" style="min-height:38px">فعّل</button><button id="pushBX" aria-label="إغلاق">×</button></div>
@@ -757,7 +757,7 @@ function occ(l){
 
 /* ---------- لغة شاشات الدخول ---------- */
 const EN={"لخدام مدارس الأحد وأمين الخدمة بس":"Sunday School servants and the head only","خدام الترانيم والكورال":"Hymns & choir servants","لخدام الترانيم والكورال بس":"Hymns & choir servants only","خدام الاجتماع":"Meeting servants","لخدام الاجتماع بس":"Meeting servants only","خدام الافتقاد":"Visitation servants","لخدام الافتقاد بس":"Visitation servants only","لخادم الفصل والمخدومين وأولياء أمورهم بس":"Class servant, children and their parents only","بصفتي ولي أمر":"As parent of","افتح المحادثة":"Open the chat","افتح الشات":"Open the chat","بين خادم الفصل والمخدومين وأولياء أمورهم: رسايل وصور وموقع.":"Between the class servant, the children and their parents: messages, photos and location.","💬 شات خدام الترانيم والكورال":"💬 Hymns & choir servants chat","للبروفات والتوزيع والاتفاق على الترانيم: رسايل وصور ولينكات.":"For rehearsals, arrangements and choosing hymns: messages, photos and links.","💬 شات خدام الاجتماع":"💬 Meeting servants chat","لتجهيز الاجتماع وتوزيع الأدوار، لخدام الاجتماع بس.":"To prepare the meeting and share tasks, meeting servants only.","💬 شات خدام الافتقاد":"💬 Visitation servants chat","لخدام الافتقاد بس: متابعة وتنسيق الزيارات.":"Visitation servants only: follow-up and coordinating visits.","💬 شاتاتي":"💬 My chats","شات الأسرة":"Family chat","موضوع الاجتماع وميعاده":"Meeting topic and time","الترانيم والكورال":"Hymns & choir","اطلب ترنيمة بتحبها":"Request a hymn you love","طلبات الترانيم واقتراحات الأسبوع":"Hymn requests and this week's suggestions","الاجتماع الجاي: ":"Next meeting: ","➕ خدمات إضافية":"➕ Extra services","اختار الفصل اللي بيخدم فيه":"Choose the class they serve","اختار المجموعة اللي بيفتقدها":"Choose the group they visit","لو بيخدم في أكتر من خدمة، علّم على الخدمات التانية وهيشوف أدواتها وشاتها.":"If they serve in more than one service, tick the others and they will see their tools and chats.","تم الحفظ":"Saved","الفصل اللي بيخدم فيه":"Class they serve","المجموعة اللي بيفتقدها":"Group they visit","🔕 الإشعارات مكتومة":"🔕 Notifications muted","الشات":"Chat","شات مارمينا والبابا كيرلس":"Marmina & Pope Kyrillos Chat","لكل أعضاء الأسرة المسجلين في التطبيق":"For all registered family members","رسايل أقدم":"Older messages","📣 إعلان مهم (يوصل إشعار لكل الأعضاء)":"📣 Important announcement (notifies all members)","اكتب رسالة…":"Type a message…","إيموجي":"Emoji","صورة":"Photo","الموقع":"Location","إلغاء الرد":"Cancel reply","↩︎ رد":"↩︎ Reply","📍 افتح الموقع على الخريطة":"📍 Open location on map","🔔 الإشعارات شغالة":"🔔 Notifications on","بجهّز الصورة…":"Preparing photo…","اختار صورة بس":"Please choose an image","الصورة دي كبيرة قوي، جرّب صورة تانية":"This photo is too large, try another one","ماقدرناش نفتح الصورة دي":"Couldn't open this photo","📷 صورة جاهزة للإرسال":"📷 Photo ready to send","الموبايل ده مش بيدعم تحديد الموقع":"This phone doesn't support location","بحدد موقعك…":"Getting your location…","📍 موقعك الحالي جاهز للإرسال":"📍 Your current location is ready to send","ماقدرناش نحدد موقعك. اتأكد إن الموقع مفعّل وإنك سمحت للتطبيق.":"Couldn't get your location. Make sure location is on and allowed for the app.","إشعارات الشات اشتغلت":"Chat notifications on",
-'MPKG Riyadh':'MPKG Riyadh','مجموعة مارمينا والبابا كيرلس بالرياض':'St. Mina & Pope Kyrillos Group – Riyadh','أسرة مارمينا والبابا كيرلس':'St. Mina & Pope Kyrillos Family',
+'MPKG Riyadh':'MPKG Riyadh','أسرة مارمينا والبابا كيرلس بالرياض':'St. Mina & Pope Kyrillos Family – Riyadh','أسرة مارمينا والبابا كيرلس':'St. Mina & Pope Kyrillos Family',
 'تسجيل الدخول':'Sign in','رقم الموبايل':'Mobile number','(السعودية +966، مصر +20)':'(Saudi +966, Egypt +20)','الرقم السري':'PIN','دخول':'Sign in',
 'أول مرة؟ سجّل حساب جديد':'First time? Create an account','نسيت الرقم السري':'Forgot PIN',
 'حساب جديد':'New account','بعد التسجيل، طلبك بيروح للأمين العام، وأول ما يوافق تقدر تدخل.':'After you sign up, your request goes to the General Secretary. You can enter as soon as it is approved.',
@@ -798,7 +798,7 @@ const EN={"لخدام مدارس الأحد وأمين الخدمة بس":"Sunda
 "+ موعد":"+ Event",
 ". ابعتله دعوة من موبايلك:":". Send them an invitation from your phone:",
 ". تقدر تتفرج على باقي الفصول، والتعديل في فصلك بس.":". You can view the other classes, but edit only yours.",
-"MPKG Riyadh – مجموعة مارمينا والبابا كيرلس بالرياض":"MPKG Riyadh – St. Mina & Pope Kyrillos Group, Riyadh",
+"MPKG Riyadh – أسرة مارمينا والبابا كيرلس بالرياض":"MPKG Riyadh – St. Mina & Pope Kyrillos Family, Riyadh",
 "وبعد موافقة الأمين العام هتدخل على طول.":"Once the General Secretary approves, you can sign in right away.",
 "، غاب":", absent",
 "، لم يُسجّل":", not recorded",
@@ -1139,7 +1139,7 @@ const EN={"لخدام مدارس الأحد وأمين الخدمة بس":"Sunda
 "سير القديسين":"Lives of the saints",
 "سير القديسين لكل يوم":"Lives of the saints for each day",
 "شخص في قائمة الأسرة: مسجّل":"people in the family list: registered",
-"شعار مجموعة مارمينا والبابا كيرلس بالرياض":"St. Mina & Pope Kyrillos Group logo",
+"شعار أسرة مارمينا والبابا كيرلس بالرياض":"St. Mina & Pope Kyrillos Family logo",
 "شيل":"Remove",
 "صباح الخير ☀️":"Good morning ☀️",
 "مساء الخير 🌙":"Good evening 🌙",
@@ -2440,7 +2440,7 @@ function renderAdmin(){
 }
 function renderLog(){const L=Object.values(C.log||{}).sort((a,b)=>(b.at||'').localeCompare(a.at||'')).slice(0,300);
   $('logList').innerHTML=L.length?L.map(x=>`<div class="lg">${esc(x.a)}<span>${esc(x.name||'')} – ${shortDt(x.at)}</span></div>`).join(''):'<p class="muted" style="margin:0">لسه مفيش نشاط مسجّل.</p>'}
-function inviteText(nm){const link=location.origin+location.pathname;return 'سلام ونعمة'+(nm?' يا '+nm:'')+' 🙏\nاتضاف رقمك في تطبيق مجموعة مارمينا والبابا كيرلس بالرياض (MPKG Riyadh).\nادخل من اللينك ده واضغط "تسجيل جديد" واكتب اسمك ورقمك:\n'+link+'\nوبعد موافقة الأمين العام هتدخل على طول.'}
+function inviteText(nm){const link=location.origin+location.pathname;return 'سلام ونعمة'+(nm?' يا '+nm:'')+' 🙏\nاتضاف رقمك في تطبيق أسرة مارمينا والبابا كيرلس بالرياض (MPKG Riyadh).\nادخل من اللينك ده واضغط "تسجيل جديد" واكتب اسمك ورقمك:\n'+link+'\nوبعد موافقة الأمين العام هتدخل على طول.'}
 function showInvite(p,nm){const t=inviteText(nm);$('aaInvTxt').textContent='اتضاف '+(nm||'الرقم')+'. ابعتله دعوة من موبايلك:';
   $('aaWa').href='https://wa.me/'+p.replace(/\D/g,'')+'?text='+encodeURIComponent(t);$('aaSms').href='sms:'+p+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);$('aaInvite').classList.remove('hide')}
 $('aaAdd').addEventListener('click',async()=>{const p=normPhone($('aaCc').value,$('aaPhone').value);if(!p){toast(phoneErr($('aaCc').value));return}const h=await hashOf(p);
