@@ -29,6 +29,7 @@ const stateRef = db.doc('meta/push');
 const state = (await stateRef.get()).data() || {};
 
 // الأعضاء المفعّلين وأجهزتهم
+const hasR = (u, r) => u.role === r || (u.xs || []).includes(r);
 const users = {}; (await db.collection('users').get()).forEach(d => users[d.id] = d.data());
 const toks = []; (await db.collection('tokens').get()).forEach(d => { const u = users[d.data().h]; if (u && u.status === 'active') toks.push({ t: d.id, u, h: d.data().h, l: d.data().l === 'en' ? 'en' : 'ar', m: d.data().m === true }); });
 console.log(`today=${today} ${parts.hour}:${parts.minute} riyadh, active devices=${toks.length}`);
@@ -110,7 +111,7 @@ const hymns = (await db.collection('hymnReq').get()).docs;
 const seenH = state.seen?.h;
 const nh = seenH ? hymns.filter(d => !seenH.includes(d.id)) : [];
 if (nh.length) {
-  const ch = toks.filter(x => x.u.role === 'ch');
+  const ch = toks.filter(x => hasR(x.u, 'ch'));
   const t = nh.map(d => d.data()).map(x => `«${x.t}» – ${x.name || ''}`);
   const n = await sendL(ch, {
     ar: { title: nh.length === 1 ? '🎵 طلب ترنيمة جديد' : `🎵 ${AR(nh.length)} طلبات ترانيم جديدة`, body: t.join('\n'), link: APP + '#family', tag: 'hymns' },
@@ -121,7 +122,7 @@ if (nh.length) {
 // ٤) طلبات تسجيل مدارس الأحد لأمين الخدمة
 const nsk = nu.filter(([, u]) => u.sk);
 if (nsk.length) {
-  const sh = toks.filter(x => x.u.role === 'ssh');
+  const sh = toks.filter(x => hasR(x.u, 'ssh'));
   const names = nsk.map(([, u]) => u.name);
   const n = await sendL(sh, {
     ar: { title: '🧒 طلبات تسجيل مدارس الأحد', body: names.join('، '), link: APP + '#school', tag: 'skreq' },
@@ -130,11 +131,12 @@ if (nsk.length) {
   console.log(`ssh alert sent to ${n}/${sh.length}`);
 }
 
-// ٥) رسايل محادثات الفصول و«فصل الخدام»
-const CLS = { h: 'حضانة', p1: 'أولى وتانية ابتدائي', p3: 'تالتة ورابعة ابتدائي', p5: 'خامسة وسادسة ابتدائي', e: 'إعدادي', s: 'ثانوي', u: 'جامعة وخريجين', staff: 'فصل الخدام' };
-const CLS_EN = { h: 'Nursery', p1: 'Grades 1–2', p3: 'Grades 3–4', p5: 'Grades 5–6', e: 'Middle school', s: 'High school', u: 'University & graduates', staff: 'Servants’ room' };
-const inClass = (u, c) => c === 'staff' ? ['ss', 'ssh'].includes(u.role)
-  : (u.role === 'ssh' || ((u.role === 'ss' || u.role === 'kid') && u.cls === c) || (u.kc || []).includes(c));
+// ٥) رسايل محادثات الفصول و«فصل الخدام» وشاتات خدام الترانيم والاجتماع والافتقاد
+const CLS = { h: 'حضانة', p1: 'أولى وتانية ابتدائي', p3: 'تالتة ورابعة ابتدائي', p5: 'خامسة وسادسة ابتدائي', e: 'إعدادي', s: 'ثانوي', u: 'جامعة وخريجين', staff: 'فصل الخدام', sch: 'خدام الترانيم والكورال', smt: 'خدام الاجتماع', svs: 'خدام الافتقاد' };
+const CLS_EN = { h: 'Nursery', p1: 'Grades 1–2', p3: 'Grades 3–4', p5: 'Grades 5–6', e: 'Middle school', s: 'High school', u: 'University & graduates', staff: 'Servants’ room', sch: 'Hymns & choir servants', smt: 'Meeting servants', svs: 'Visitation servants' };
+const inClass = (u, c) => c === 'staff' ? (hasR(u, 'ss') || hasR(u, 'ssh'))
+  : c === 'sch' ? hasR(u, 'ch') : c === 'smt' ? hasR(u, 'mt') : c === 'svs' ? hasR(u, 'visit')
+  : (hasR(u, 'ssh') || ((u.role === 'ss' || u.role === 'kid') && u.cls === c) || ((u.xs || []).includes('ss') && u.xc === c) || (u.kc || []).includes(c));
 if (!state.ccAt) patch.ccAt = new Date().toISOString();
 else {
   const msgs = (await db.collection('cchat').where('at', '>', state.ccAt).get()).docs.map(d => d.data());
@@ -142,12 +144,12 @@ else {
     patch.ccAt = msgs.reduce((m, x) => x.at > m ? x.at : m, state.ccAt);
     const byC = {}; msgs.sort((a, b) => a.at.localeCompare(b.at)).forEach(x => (byC[x.c] ??= []).push(x));
     for (const [c, L] of Object.entries(byC)) {
-      const last = L.slice(-3).map(x => `${x.name}${x.as ? ' (' + x.as + ')' : ''}: ${x.t}`.slice(0, 160));
+      const last = L.slice(-3).map(x => `${x.name}${x.as ? ' (' + x.as + ')' : ''}: ${x.t || (x.th ? '📷' : x.loc ? '📍' : '')}`.slice(0, 160));
       const senders = new Set(L.map(x => x.by));
       const to = toks.filter(x => inClass(x.u, c) && !(senders.size === 1 && senders.has(x.h)));
       const n = await sendL(to, {
-        ar: { title: `💬 ${CLS[c] || c}` + (L.length > 1 ? ` – ${AR(L.length)} رسايل جديدة` : ''), body: last.join('\n'), link: APP + '#school', tag: 'cc-' + c },
-        en: { title: `💬 ${CLS_EN[c] || c}` + (L.length > 1 ? ` – ${L.length} new messages` : ''), body: last.join('\n'), link: APP + '#school', tag: 'cc-' + c },
+        ar: { title: `💬 ${CLS[c] || c}` + (L.length > 1 ? ` – ${AR(L.length)} رسايل جديدة` : ''), body: last.join('\n'), link: APP + '#room-' + c, tag: 'cc-' + c },
+        en: { title: `💬 ${CLS_EN[c] || c}` + (L.length > 1 ? ` – ${L.length} new messages` : ''), body: last.join('\n'), link: APP + '#room-' + c, tag: 'cc-' + c },
       });
       console.log(`class chat ${c}: ${L.length} msgs → ${n}/${to.length}`);
     }
