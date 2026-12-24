@@ -746,7 +746,7 @@ applyLook();
 /* ---------- data ---------- */
 let BOOKS=[];const cache={},ecache={},jcache={};
 const getJ=p=>jcache[p]||(jcache[p]=fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()}).catch(e=>{delete jcache[p];throw e}));
-const book=n=>cache[n]||(cache[n]=getJ('b/'+n+'.json'));
+const book=n=>cache[n]||(cache[n]=getJ('bv/'+n+'.json'));
 const ebook=n=>ecache[n]||(ecache[n]=getJ('e/'+n+'.json'));
 const yearData=y=>getJ('r/'+y+'.json').catch(()=>({}));
 
@@ -2221,7 +2221,7 @@ $('mtClear').addEventListener('click',async()=>{if(!await ask('مسح موضوع
 /* ---------- المزامير المسموعة (صوت الموبايل) ---------- */
 const PS={n:store.get('ps.n',1),v:0,playing:false,lang:store.get('ps.lang','ar'),rate:+store.get('ps.rate2',0.9),cont:store.get('ps.cont',true),data:{},tok:0,sleepT:null,wake:null};
 const psNum=n=>ALANG==='en'||PS.lang==='en'?String(n):AR(String(n));
-async function psLoad(lang){if(!PS.data[lang])PS.data[lang]=await getJ(lang==='en'?'e/19.json':'b/19v.json');return PS.data[lang]}
+async function psLoad(lang){if(!PS.data[lang])PS.data[lang]=await getJ(lang==='en'?'e/19.json':'bv/19.json');return PS.data[lang]}
 const psSpeech=t=>String(t).replace(/ٱ/g,'ا').replace(/[«»"]/g,'').replace(/يَارَبُّ/g,'يَا رَبُّ');
 function psVoice(lang){const vs=speechSynthesis.getVoices();const pre=lang==='en'?'en':'ar';const c=vs.filter(v=>(v.lang||'').toLowerCase().startsWith(pre));return c.find(v=>/ar-SA|en-US/i.test(v.lang)&&/maged|majed|google|enhanced|premium/i.test(v.name))||c.find(v=>/ar-SA|en-US/i.test(v.lang))||c[0]||null}
 function psSay(text,lang,onend){const u=new SpeechSynthesisUtterance(lang==='en'?text:psSpeech(text));u.lang=lang==='en'?'en-US':'ar-SA';const v=psVoice(lang);if(v)u.voice=v;u.rate=PS.rate;u.onend=onend;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')onend()};speechSynthesis.speak(u);return u}
@@ -2586,6 +2586,7 @@ nav.tabs a[aria-current=page]::before{content:"";position:absolute;top:6px;left:
 .ps-grid button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 0;font-weight:700;cursor:pointer;color:var(--ink)}.ps-grid button.on{background:var(--wine);color:#fff}
 .ps-text{margin-top:10px;font-size:1.12em}.psv{margin:0 0 4px;padding:8px 10px;border-radius:12px;line-height:2.15;cursor:pointer;transition:background .3s}.psv sup{color:var(--gold);font-weight:800}
 .psv.now{background:color-mix(in srgb,var(--gold) 26%,transparent);box-shadow:inset 4px 0 0 var(--gold)}
+#rdText .scripture,#rdText{line-height:2.15}.vv .scripture{line-height:2.15}
 </style>
 </body>
 </html>
