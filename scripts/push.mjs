@@ -180,4 +180,13 @@ else {
       const to = chatters.filter(x => !x.m && !(senders.size === 1 && senders.has(x.h)));
       const n = await sendL(to, {
         ar: { title: '💬 ' + (rest.length > 1 ? `${AR(rest.length)} رسايل جديدة في شات مارمينا` : 'رسالة جديدة في شات مارمينا'), body: rest.slice(-3).map(x => line(x, 'ar')).join('\n'), link: APP + '#chat', tag: 'gchat' },
-        en: { title: '💬 ' + (rest.length > 1 ? `${rest.length} new messages in Marmina chat` : 'New message in Marmina chat'), body: rest.slice(-3).map(x => line(x, 'en')).join('\n'), link: APP +
+        en: { title: '💬 ' + (rest.length > 1 ? `${rest.length} new messages in Marmina chat` : 'New message in Marmina chat'), body: rest.slice(-3).map(x => line(x, 'en')).join('\n'), link: APP + '#chat', tag: 'gchat' },
+      });
+      console.log(`general chat: ${rest.length} msgs → ${n}/${to.length}`);
+    }
+  }
+}
+
+patch.seen = { u: pend.map(([id]) => id), r: resets.map(d => d.id), p: prayers.map(d => d.id), h: hymns.map(d => d.id) };
+patch.lastRun = new Date().toISOString();
+await stateRef.set(patch, { merge: true });
