@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://*.workers.dev https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MPKG Riyadh"><title>MPKG Riyadh – أسرة مارمينا والبابا كيرلس بالرياض</title>
 <meta name="claude:search" content="تطبيق كنسي عربي لأسرة خدمة: الكتاب المقدس بالعربية والإنجليزية مع فهرس وبحث، وقراءات اليوم والسنكسار حسب التقويم القبطي، والأجبية والتسبحة، ومدارس الأحد بدروس يضيفها الخدام وأسئلة للمخدومين، وآية يومية بالعربية والإنجليزية، مع تسجيل بالاسم والموبايل وكود تأكيد وصلاحيات للأمين العام. واجهة موبايل بألوان خمرية وذهبية وصورة القديس مارمينا والبابا كيرلس.">
@@ -1570,6 +1570,9 @@ const F=window.FBK;
 const FB_CFG={apiKey:"AIzaSyDncjsFr0v4nS7WUV3IWxENcs-sgZ4hs8g",authDomain:"mbkg-riyadh.firebaseapp.com",projectId:"mbkg-riyadh",storageBucket:"mbkg-riyadh.firebasestorage.app",messagingSenderId:"384677994556",appId:"1:384677994556:web:79219b25c56aad068ca339"};
 const fbApp=F.initializeApp(FB_CFG);
 const auth=F.getAuth(fbApp);
+/* جرس الإشعارات: بعد أي رسالة أو طلب جديد، بننبّه خدمة الإشعارات علشان تبعت على طول بدل ما تستنى ميعادها */
+const BELL=window.__BELL||'';
+async function bell(){if(!BELL||!auth.currentUser)return;try{const t=await auth.currentUser.getIdToken();fetch(BELL,{method:'POST',headers:{Authorization:'Bearer '+t},keepalive:true}).catch(()=>{})}catch(e){}}
 let fdb;try{fdb=F.initializeFirestore(fbApp,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fdb=F.initializeFirestore(fbApp,{})}
 const D=(...p)=>F.doc(fdb,...p);
 const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))).map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -1694,7 +1697,7 @@ $('fReg').addEventListener('submit',async e=>{e.preventDefault();const err=t=>{$
   const boss=phone===ADMIN_PHONE;
   const ud={name:n,phone,role:boss?'admin':rr,status:boss?'active':'pending',group:rr==='visit'?$('rGroup').value:'',cls:(rr==='ss'||rr==='kid')?$('rClass').value:'',uid:cred.user.uid,created:iso(new Date())};
   if(!boss&&rr==='kid')ud.sk=true;if(!boss&&kids.length){ud.kids=kids;ud.kc=[...new Set(kids.map(x=>x.c))];ud.sk=true}
-  try{await F.setDoc(D('users',h),ud)}
+  try{await F.setDoc(D('users',h),ud);if(!boss)bell()}
   catch(x){try{await F.deleteUser(cred.user)}catch(_){}busy($('fReg'),false);authBusy=false;humanReset();
     if(/permission/.test(x.code||'')&&rr==='kid')return err('حصلت مشكلة في التسجيل. اتأكد من البيانات وجرّب تاني.');
     if(/permission/.test(x.code||''))return err('رقمك مش موجود في قائمة أسرة مارمينا والبابا كيرلس. كلّم الأمين العام علشان يضيف رقمك، وبعدها سجّل.');return err(failMsg(x))}
@@ -2411,7 +2414,7 @@ async function gSend(){const g=isG();if(gBusy||(g?!canGChat():!inRoom(CH)||!canW
     if(gPending){await F.setDoc(D(g?'gimg':'cimg',r.id),g?{d:gPending.full,by:ME.h}:{d:gPending.full,by:ME.h,c:room});d.th=gPending.th}
     if(g)(C.gchat??={})[r.id]={...d,_id:r.id};else (C['cc_'+room]??={})[r.id]={...d,_id:r.id};
     gClearComp();renderGChat(true);window.scrollTo(0,document.body.scrollHeight);
-    await F.setDoc(r,d);if(d.ann)logAct('نشر إعلان في شات الأسرة');if(room==='ann'&&!g)logAct('نشر تنبيه في قناة تنبيهات الأسرة')}catch(e){saveFail(e)}finally{gBusy=false}}
+    await F.setDoc(r,d);bell();if(d.ann)logAct('نشر إعلان في شات الأسرة');if(room==='ann'&&!g)logAct('نشر تنبيه في قناة تنبيهات الأسرة')}catch(e){saveFail(e)}finally{gBusy=false}}
 $('gOlder').addEventListener('click',async()=>{const all=gAll();const oldest=all[0]?.at;if(!oldest)return;
   try{const sn=await F.getDocs(F.query(F.collection(fdb,'gchat'),F.orderBy('at','desc'),F.startAfter(oldest),F.limit(30)));const got=[];sn.forEach(d=>got.push({...d.data(),_id:d.id}));if(got.length<30)gNoMore=true;gOlder.push(...got);
     const y=document.body.scrollHeight-window.scrollY;renderGChat(true);window.scrollTo(0,document.body.scrollHeight-y)}catch(e){saveFail(e)}});
@@ -2444,7 +2447,7 @@ function renderChoir(){
   document.querySelectorAll('#chCard [data-chd]').forEach(b=>b.addEventListener('click',async()=>{if(!await ask('حذف؟'))return;delete C.choir[b.dataset.chd];F.deleteDoc(D('choir',b.dataset.chd)).catch(saveFail);renderChoir()}));
 }
 $('hrForm').addEventListener('submit',e=>{e.preventDefault();const t=$('hrTitle').value.trim().slice(0,150),note=$('hrNote').value.trim().slice(0,300);if(t.length<2){toast('اكتب اسم الترنيمة');return}
-  const r=F.doc(F.collection(fdb,'hymnReq'));const d={t,note,by:ME.h,name:ME.name,at:nowTs()};C.hymns[r.id]={...d,_id:r.id};F.setDoc(r,d).catch(saveFail);$('hrForm').reset();fx('pray',12);toast('وصل طلبك لخدام الترانيم والكورال 🎵');renderChoir()});
+  const r=F.doc(F.collection(fdb,'hymnReq'));const d={t,note,by:ME.h,name:ME.name,at:nowTs()};C.hymns[r.id]={...d,_id:r.id};F.setDoc(r,d).then(bell,saveFail);$('hrForm').reset();fx('pray',12);toast('وصل طلبك لخدام الترانيم والكورال 🎵');renderChoir()});
 function chAdd(d){const r=F.doc(F.collection(fdb,'choir'));d={...d,by:ME.h,name:ME.name,at:nowTs()};C.choir[r.id]={...d,_id:r.id};F.setDoc(r,d).catch(saveFail);renderChoir()}
 $('sugForm').addEventListener('submit',e=>{e.preventDefault();if(!isChoir())return;const t=$('sugT').value.trim().slice(0,150),link=$('sugL').value.trim().slice(0,300);if(t.length<2){toast('اكتب اسم الترنيمة');return}if(link&&!safeUrl(link)){toast('اللينك لازم يبدأ بـ https://');return}chAdd({k:'sug',t,w:iso(nextMeeting()),link});$('sugForm').reset();toast('اتضاف الاقتراح')});
 function renderNews(){
@@ -2502,7 +2505,7 @@ $('vDate').addEventListener('change',renderVisit);
 $('vAdd').addEventListener('click',()=>{const n=$('vName').value.trim();if(n.length<3){toast('اكتب الاسم');return}const r=sget('groster.'+vGrp,[]);r.push({id:uid(),n});sset('groster.'+vGrp,r);$('vName').value='';renderVisit()});
 function noop(){
 }
-$('prayerForm').addEventListener('submit',e=>{e.preventDefault();const t=$('prayerText').value.trim();if(!t){toast('اكتب طلبك الأول');return}F.addDoc(F.collection(fdb,'prayers'),{t,at:iso(new Date()),by:ME.h,name:ME.name}).catch(saveFail);$('prayerForm').reset();fx('pray',18);toast('وصل طلبك للأمين العام، الرب يسمع')});
+$('prayerForm').addEventListener('submit',e=>{e.preventDefault();const t=$('prayerText').value.trim();if(!t){toast('اكتب طلبك الأول');return}F.addDoc(F.collection(fdb,'prayers'),{t,at:iso(new Date()),by:ME.h,name:ME.name}).then(bell,saveFail);$('prayerForm').reset();fx('pray',18);toast('وصل طلبك للأمين العام، الرب يسمع')});
 
 /* ---------- settings & admin ---------- */
 $('notifOn').addEventListener('change',e=>{store.set('notifOn.'+ME.phone,e.target.checked);checkNotif()});
