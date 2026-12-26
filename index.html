@@ -1571,7 +1571,7 @@ const FB_CFG={apiKey:"AIzaSyDncjsFr0v4nS7WUV3IWxENcs-sgZ4hs8g",authDomain:"mbkg-
 const fbApp=F.initializeApp(FB_CFG);
 const auth=F.getAuth(fbApp);
 /* جرس الإشعارات: بعد أي رسالة أو طلب جديد، بننبّه خدمة الإشعارات علشان تبعت على طول بدل ما تستنى ميعادها */
-const BELL=window.__BELL||'';
+const BELL=window.__BELL||'https://mpkg-bell.samehmouries.workers.dev/';
 async function bell(){if(!BELL||!auth.currentUser)return;try{const t=await auth.currentUser.getIdToken();fetch(BELL,{method:'POST',headers:{Authorization:'Bearer '+t},keepalive:true}).catch(()=>{})}catch(e){}}
 let fdb;try{fdb=F.initializeFirestore(fbApp,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fdb=F.initializeFirestore(fbApp,{})}
 const D=(...p)=>F.doc(fdb,...p);
