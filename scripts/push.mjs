@@ -1,4 +1,4 @@
-// إرسال إشعارات MPKG Riyadh: آية اليوم في ميعاد الأمين العام، وتنبيه الأمين العام بالطلبات الجديدة،
+// إرسال إشعارات MKG: آية اليوم في ميعاد الأمين العام، وتنبيه الأمين العام بالطلبات الجديدة،
 // وتنبيه خدام الترانيم والكورال بطلبات الترانيم. كل جهاز بيوصله الإشعار بلغة التطبيق اللي اختارها (عربي أو إنجليزي).
 // بيشتغل من GitHub Actions كل كام دقيقة، ومفتاح الإرسال محفوظ كسرّ في GitHub (FIREBASE_SA) ومش موجود في الكود.
 import { readFileSync } from 'node:fs';
@@ -99,8 +99,8 @@ if (reqParts.length) {
     if (!mine.length) continue;
     cand++;
     sent += await sendL([tk], {
-      ar: { title: 'MPKG Riyadh – طلبات جديدة', body: mine.map(x => x[2]).join('\n'), link: APP + '#settings', tag: 'requests' },
-      en: { title: 'MPKG Riyadh – New requests', body: mine.map(x => x[3]).join('\n'), link: APP + '#settings', tag: 'requests' },
+      ar: { title: 'MKG – طلبات جديدة', body: mine.map(x => x[2]).join('\n'), link: APP + '#settings', tag: 'requests' },
+      en: { title: 'MKG – New requests', body: mine.map(x => x[3]).join('\n'), link: APP + '#settings', tag: 'requests' },
     });
   }
   console.log(`admin alert sent to ${sent}/${cand}: ${linesEn.join(' | ')}`);
@@ -132,10 +132,10 @@ if (nsk.length) {
 }
 
 // ٥) رسايل محادثات الفصول و«فصل الخدام» وشاتات خدام الترانيم والاجتماع والافتقاد، وقناة «تنبيهات الأسرة» لكل غير الأطفال
-const CLS = { h: 'حضانة', p1: 'أولى وتانية ابتدائي', p3: 'تالتة ورابعة ابتدائي', p5: 'خامسة وسادسة ابتدائي', e: 'إعدادي', s: 'ثانوي', u: 'جامعة وخريجين', staff: 'فصل الخدام', sch: 'خدام الترانيم والكورال', smt: 'خدام الاجتماع', svs: 'خدام الافتقاد', ann: 'تنبيهات الأسرة' };
-const CLS_EN = { h: 'Nursery', p1: 'Grades 1–2', p3: 'Grades 3–4', p5: 'Grades 5–6', e: 'Middle school', s: 'High school', u: 'University & graduates', staff: 'Servants’ room', sch: 'Hymns & choir servants', smt: 'Meeting servants', svs: 'Visitation servants', ann: 'Family announcements' };
+const CLS = { h: 'فصل الملائكة', p1: 'أولى وتانية ابتدائي', p3: 'تالتة ورابعة ابتدائي', p5: 'خامسة وسادسة ابتدائي', e: 'إعدادي', s: 'ثانوي', u: 'جامعة وخريجين', staff: 'فصل الخدام', sch: 'خدام الترانيم والكورال', smt: 'خدام الاجتماع', svs: 'خدام الافتقاد', ann: 'تنبيهات الأسرة' };
+const CLS_EN = { h: 'Angels class', p1: 'Grades 1–2', p3: 'Grades 3–4', p5: 'Grades 5–6', e: 'Middle school', s: 'High school', u: 'University & graduates', staff: 'Servants’ room', sch: 'Hymns & choir servants', smt: 'Meeting servants', svs: 'Visitation servants', ann: 'Family announcements' };
 const inClass = (u, c) => c === 'ann' ? u.role !== 'kid' : c === 'staff' ? (hasR(u, 'ss') || hasR(u, 'ssh'))
-  : c === 'sch' ? hasR(u, 'ch') : c === 'smt' ? hasR(u, 'mt') : c === 'svs' ? hasR(u, 'visit')
+  : c === 'sch' ? (hasR(u, 'ch') || hasR(u, 'ssh')) : c === 'smt' ? (hasR(u, 'mt') || hasR(u, 'ssh')) : c === 'svs' ? (hasR(u, 'visit') || hasR(u, 'ssh'))
   : (hasR(u, 'ssh') || ((u.role === 'ss' || u.role === 'kid') && u.cls === c) || ((u.xs || []).includes('ss') && u.xc === c) || (u.kc || []).includes(c));
 if (!state.ccAt) patch.ccAt = new Date().toISOString();
 else {
