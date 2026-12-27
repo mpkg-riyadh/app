@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://*.workers.dev https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MPKG Riyadh"><title>MPKG Riyadh – أسرة مارمينا والبابا كيرلس بالرياض</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MKG"><title>MKG – أسرة مارمينا والبابا كيرلس</title>
 <meta name="claude:search" content="تطبيق كنسي عربي لأسرة خدمة: الكتاب المقدس بالعربية والإنجليزية مع فهرس وبحث، وقراءات اليوم والسنكسار حسب التقويم القبطي، والأجبية والتسبحة، ومدارس الأحد بدروس يضيفها الخدام وأسئلة للمخدومين، وآية يومية بالعربية والإنجليزية، مع تسجيل بالاسم والموبايل وكود تأكيد وصلاحيات للأمين العام. واجهة موبايل بألوان خمرية وذهبية وصورة القديس مارمينا والبابا كيرلس.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Coptic&display=swap" rel="stylesheet">
@@ -140,9 +140,9 @@ p,h1,h2,h3,h4,li{overflow-wrap:anywhere}
 </style>
 <section id="auth">
   <div class="hero">
-    <span class="seal" role="img" aria-label="شعار أسرة مارمينا والبابا كيرلس بالرياض"><img src="logo.webp" class="ring" alt=""><img src="logo.webp" class="core" alt=""></span>
-    <h1>MPKG Riyadh</h1>
-    <p>أسرة مارمينا والبابا كيرلس بالرياض</p>
+    <span class="seal" role="img" aria-label="شعار أسرة مارمينا والبابا كيرلس"><img src="logo.webp" class="ring" alt=""><img src="logo.webp" class="core" alt=""></span>
+    <h1>MKG</h1>
+    <p>أسرة مارمينا والبابا كيرلس</p>
   </div>
   <div class="panel">
     <div class="langsw" id="langSeg" role="group" aria-label="اللغة / Language"><button type="button" data-al="ar" aria-pressed="true">العربية</button><button type="button" data-al="en" aria-pressed="false">English</button></div>
@@ -179,7 +179,7 @@ p,h1,h2,h3,h4,li{overflow-wrap:anywhere}
       <div id="rParentWrap"><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rParent" style="width:auto;margin:0">ولي أمر أطفال في مدارس الأحد</label>
         <div id="rKidsBox" class="hide"><p class="muted" style="margin:4px 0">اكتب اسم كل طفل وفصله:</p><div id="rKids"></div><button type="button" class="btn ghost sm" id="rKidMore">+ طفل تاني</button></div></div>
       <label id="rClassWrap" class="hide"><span id="rClassLbl">الفصل اللي بتخدم فيه</span>
-        <select id="rClass"><option value="">اختار فصلك</option><option value="h">حضانة</option><option value="p1">أولى وتانية ابتدائي</option><option value="p3">تالتة ورابعة ابتدائي</option><option value="p5">خامسة وسادسة ابتدائي</option><option value="e">إعدادي</option><option value="s">ثانوي</option><option value="u">جامعة وخريجين</option></select>
+        <select id="rClass"><option value="">اختار فصلك</option><option value="h">فصل الملائكة</option><option value="p1">أولى وتانية ابتدائي</option><option value="p3">تالتة ورابعة ابتدائي</option><option value="p5">خامسة وسادسة ابتدائي</option><option value="e">إعدادي</option><option value="s">ثانوي</option><option value="u">جامعة وخريجين</option></select>
       </label>
       <label>رقم الموبايل <span class="muted" style="font-weight:400;font-size:13px">(نفس الرقم المسجّل في الأسرة)</span>
         <div class="phone"><select id="rCc" aria-label="كود الدولة"><option value="966">+966</option><option value="20">+20</option><option value="971">+971</option><option value="965">+965</option><option value="974">+974</option></select><input id="rPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="05xxxxxxxx"></div>
@@ -245,7 +245,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
 <div id="app" class="hide">
   <header class="top"><div class="wrap">
     <button id="backBtn" class="hide" aria-label="رجوع"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
-    <h1 id="title">MPKG Riyadh</h1>
+    <h1 id="title">MKG</h1>
     <button id="lookBtn" aria-label="الخط والخلفية">Aa</button>
     <button id="searchBtn" aria-label="بحث في الكتاب المقدس"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button id="settingsBtn" aria-label="حسابي"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
@@ -274,7 +274,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
   <main id="v-home" class="hide">
     <div class="welcome">
       <div class="wrap">
-        <div class="head"><span class="seal" role="img" aria-label="شعار أسرة مارمينا والبابا كيرلس بالرياض"><img src="logo.webp" class="ring" alt=""><img src="logo.webp" class="core" alt=""></span><div><b id="hello"></b><span style="opacity:.9">أسرة مارمينا والبابا كيرلس بالرياض</span></div></div>
+        <div class="head"><span class="seal" role="img" aria-label="شعار أسرة مارمينا والبابا كيرلس"><img src="logo.webp" class="ring" alt=""><img src="logo.webp" class="core" alt=""></span><div><b id="hello"></b><span style="opacity:.9">أسرة مارمينا والبابا كيرلس</span></div></div>
         <div class="date"><span class="pill" id="copticToday"></span><span id="gregToday" style="opacity:.85"></span></div>
         <div id="pendingBanner" class="banner hide"></div>
         <div id="pushBanner" class="notif hide" style="background:#fff3c4"><span>🔔</span><span style="flex:1" id="pushBTxt">فعّل الإشعارات علشان توصلك آية اليوم على الموبايل</span><button class="btn sm" id="pushBOn" style="min-height:38px">فعّل</button><button id="pushBX" aria-label="إغلاق">×</button></div>
@@ -292,7 +292,7 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
         <a href="#family" class="q6"><span class="qi">🏠</span><b>أخبار الأسرة</b><span class="muted">المواعيد والرسالة الأسبوعية</span></a>
         <a href="#family" data-sec="mtCard" class="q7"><span class="qi">⛪</span><b>خدمة الاجتماع</b><span class="muted" id="homeMt">موضوع الاجتماع وميعاده</span></a>
         <a href="#family" data-sec="chCard" class="q8"><span class="qi">🎵</span><b>الترانيم والكورال</b><span class="muted" id="homeCh">اطلب ترنيمة بتحبها</span></a>
-        <a href="#psalms" class="q9 qwide"><span class="qi">🎧</span><b>المزامير المسموعة</b><span class="muted" id="homePs">اسمع المزامير بصوت وإنت سايق أو قبل النوم</span></a>
+        <a href="#psalms" class="q9 qwide"><span class="qi">🎧</span><b>المزامير المسموعة</b><span class="muted" id="homePs">اسمع المزامير بصوت وإنت سايق أو قبل النوم</span></a><a href="#agenda" class="q10 qwide"><span class="qi">📅</span><b>الأجندة القبطية</b><span class="muted" id="homeAg">كل الأعياد والأصوام والمناسبات بالتاريخ القبطي والميلادي</span></a>
       </div>
       <div id="homeRoomsWrap" class="hide"><h3 style="margin-top:22px">💬 شاتاتي</h3><div class="rooms" id="homeRooms"></div></div>
       <h3 style="margin-top:22px">المواعيد القادمة</h3>
@@ -534,6 +534,13 @@ nav.tabs a[aria-current=page]{color:var(--wine2)}
     </div>
   <div id="gViewer" class="gviewer hide"><img id="gViewImg" alt=""><button type="button" id="gViewX" aria-label="إغلاق">✕</button></div>
 
+  <main id="v-agenda" class="hide"><div class="wrap view">
+    <div class="agtop"><button type="button" class="btn ghost sm" id="agPrev" aria-label="السنة اللي قبلها">▶</button><h2 id="agYear" style="margin:0;flex:1;text-align:center"></h2><button type="button" class="btn ghost sm" id="agNext" aria-label="السنة اللي بعدها">◀</button></div>
+    <div class="agf" id="agFilt" role="group" aria-label="نوع المناسبة"></div>
+    <div id="agSoon"></div>
+    <div id="agList"></div>
+    <p class="muted" style="font-size:13px;margin-top:18px">📌 التواريخ محسوبة بقواعد التقويم القبطي للكنيسة القبطية الأرثوذكسية: الأعياد الثابتة بتاريخها القبطي في السنكسار، والأعياد والأصوام المتغيرة من حساب الأبقطي لعيد القيامة. الأجندة بتتحسب لوحدها لأي سنة، فبتتجدد كل سنة من غير تحديث. ولو الكنيسة أعلنت تغيير لأي ميعاد، المعتمد هو إعلان الكنيسة.</p>
+  </div></main>
   <main id="v-psalms" class="hide"><div class="wrap view">
     <div class="ps-hero">
       <div class="ps-disc" id="psDisc" aria-hidden="true">🎧</div>
@@ -801,8 +808,8 @@ function occ(l){
 }
 
 /* ---------- لغة شاشات الدخول ---------- */
-const EN={"الصوت":"Voice","تنبيهات الأسرة":"Family announcements","للتنبيهات بس: كل الأسرة بتقرا، واللي بيكتب المسؤول والأمين العام وأمين مدارس الأحد وخدام الاجتماع":"Announcements only: the whole family reads; the owner, General Secretary, Sunday School head and meeting servants post","📢 دي قناة تنبيهات بس: اللي بيكتب فيها المسؤول والأمين العام وأمين مدارس الأحد وخدام الاجتماع، والكل بيوصله إشعار بكل تنبيه.":"📢 This is an announcements channel: the owner, General Secretary, Sunday School head and meeting servants post here, and everyone gets notified.","اختار اليوم، وهتلاقي كل صلوات التسبحة بتاعته بالترتيب. اليوم الحالي محدد بإطار ذهبي.":"Choose the day to find all its praise prayers in order. Today is framed in gold.","إبصلمودية الأحد":"Sunday Psalmody","إبصلمودية الاثنين":"Monday Psalmody","إبصلمودية الثلاثاء":"Tuesday Psalmody","إبصلمودية الأربعاء":"Wednesday Psalmody","إبصلمودية الخميس":"Thursday Psalmody","إبصلمودية الجمعة":"Friday Psalmody","إبصلمودية السبت":"Saturday Psalmody","السهرة الكيهكية كاملة":"The full Kiahk vigil","كل التسبحة بترتيب السهرة":"All the praise in vigil order","اختار الصلاة":"Choose the prayer","⬇ تحت بعض":"⬇ Stacked","↔ جنب بعض":"↔ Side by side","الإبصلمودية الكيهكية":"Kiahk Psalmody","عربي":"Arabic","قبطي معرب":"Coptic (Arabic letters)","قبطي":"Coptic","اللغات":"Languages","جزء":"parts","لازم تختار لغة واحدة على الأقل":"Choose at least one language","الجزء ده مش متاح باللغات اللي اخترتها، جرّب تختار لغة تانية.":"This part isn't available in the languages you chose; try another.","◀ اللي قبله":"◀ Previous","اللي بعده ▶":"Next ▶","تسبحة نصف الليل الكيهكية كاملة بترتيبها: الهوسات والإبصاليات والثيئوطوكيات والمدائح والذكصولوجيات والطروحات.":"The complete Kiahk Midnight Praise in order: the Hoses, Psalis, Theotokias, hymns of praise, Doxologies and Expositions.","🎙️ القراءة بصوت شماس مع موسيقى هادية، وبتكمّل عادي والشاشة مقفولة أو وإنت في تطبيق تاني.":"🎙️ Read by a deacon voice with soft music, and it keeps playing with the screen locked or in another app.","دوس تشغيل واسمع":"Press play and listen","مقدرناش نشغّل التسجيل، جرّب تاني":"Couldn't play the recording, try again","محتاج نت علشان تسمع المزمور":"You need internet to listen to the psalm","🔊 جرّب":"🔊 Try","مفيش صوت متاح":"No voice available","المزامير المسموعة":"Audio Psalms","الموبايل يقرالك المزامير بصوت، وإنت سايق أو قبل النوم":"Your phone reads the Psalms aloud, while driving or before sleep","اسمع المزامير بصوت وإنت سايق أو قبل النوم":"Listen to the Psalms while driving or before sleep","دوس تشغيل وسيب الموبايل يقرالك":"Press play and let your phone read to you","بيقرا دلوقتي…":"Reading now…","إيقاف مؤقت":"Pause","تشغيل":"Play","المزمور اللي قبله":"Previous psalm","المزمور اللي بعده":"Next psalm","السرعة":"Speed","هادية":"Slow","عادية":"Normal","أسرع":"Faster","اللغة":"Language","إيقاف بعد":"Stop after","من غير":"Off","١٥ دقيقة":"15 minutes","٣٠ دقيقة":"30 minutes","ساعة":"1 hour","كمّل المزمور اللي بعده":"Continue to the next psalm","على الآيفون خلّي الشاشة مفتوحة وإنت بتسمع (التطبيق هيمنعها تطفي لوحدها). ممكن توطّي الإضاءة عادي.":"On iPhone keep the screen on while listening (the app stops it from turning off). You can lower the brightness.","📖 اختار مزمور":"📖 Choose a psalm","شغّال دلوقتي: ":"Now playing: ","المتصفح ده مش بيدعم القراءة بالصوت. افتح التطبيق من سفاري على الآيفون أو كروم على الأندرويد.":"This browser can't read aloud. Open the app from Safari on iPhone or Chrome on Android.","مفيش صوت عربي على الموبايل ده.":"There is no Arabic voice on this phone.","مفيش صوت إنجليزي على الموبايل ده.":"There is no English voice on this phone.","الآيفون: الإعدادات ← تسهيلات الاستخدام ← «القراءة والتحدث» (أو «المحتوى المنطوق» في الإصدارات القديمة) ← الأصوات ← العربية، ونزّل صوت.":"iPhone: Settings → Accessibility → Read & Speak (Spoken Content on older iOS) → Voices → Arabic, and download a voice.","الأندرويد: الإعدادات ← تحويل النص إلى كلام ← محرك جوجل ← نزّل اللغة العربية.":"Android: Settings → Text-to-speech → Google engine → install Arabic.","اتوقفت القراءة. تصبح على خير 🌙":"Reading stopped. Good night 🌙","لخدام مدارس الأحد وأمين الخدمة بس":"Sunday School servants and the head only","خدام الترانيم والكورال":"Hymns & choir servants","لخدام الترانيم والكورال بس":"Hymns & choir servants only","خدام الاجتماع":"Meeting servants","لخدام الاجتماع بس":"Meeting servants only","خدام الافتقاد":"Visitation servants","لخدام الافتقاد بس":"Visitation servants only","لخادم الفصل والمخدومين وأولياء أمورهم بس":"Class servant, children and their parents only","بصفتي ولي أمر":"As parent of","افتح المحادثة":"Open the chat","افتح الشات":"Open the chat","بين خادم الفصل والمخدومين وأولياء أمورهم: رسايل وصور وموقع.":"Between the class servant, the children and their parents: messages, photos and location.","💬 شات خدام الترانيم والكورال":"💬 Hymns & choir servants chat","للبروفات والتوزيع والاتفاق على الترانيم: رسايل وصور ولينكات.":"For rehearsals, arrangements and choosing hymns: messages, photos and links.","💬 شات خدام الاجتماع":"💬 Meeting servants chat","لتجهيز الاجتماع وتوزيع الأدوار، لخدام الاجتماع بس.":"To prepare the meeting and share tasks, meeting servants only.","💬 شات خدام الافتقاد":"💬 Visitation servants chat","لخدام الافتقاد بس: متابعة وتنسيق الزيارات.":"Visitation servants only: follow-up and coordinating visits.","💬 شاتاتي":"💬 My chats","شات الأسرة":"Family chat","موضوع الاجتماع وميعاده":"Meeting topic and time","الترانيم والكورال":"Hymns & choir","اطلب ترنيمة بتحبها":"Request a hymn you love","طلبات الترانيم واقتراحات الأسبوع":"Hymn requests and this week's suggestions","الاجتماع الجاي: ":"Next meeting: ","➕ خدمات إضافية":"➕ Extra services","اختار الفصل اللي بيخدم فيه":"Choose the class they serve","اختار المجموعة اللي بيفتقدها":"Choose the group they visit","لو بيخدم في أكتر من خدمة، علّم على الخدمات التانية وهيشوف أدواتها وشاتها.":"If they serve in more than one service, tick the others and they will see their tools and chats.","تم الحفظ":"Saved","الفصل اللي بيخدم فيه":"Class they serve","المجموعة اللي بيفتقدها":"Group they visit","🔕 الإشعارات مكتومة":"🔕 Notifications muted","الشات":"Chat","شات مارمينا والبابا كيرلس":"Marmina & Pope Kyrillos Chat","لكل أعضاء الأسرة المسجلين في التطبيق":"For all registered family members","رسايل أقدم":"Older messages","📣 إعلان مهم (يوصل إشعار لكل الأعضاء)":"📣 Important announcement (notifies all members)","اكتب رسالة…":"Type a message…","إيموجي":"Emoji","صورة":"Photo","الموقع":"Location","إلغاء الرد":"Cancel reply","↩︎ رد":"↩︎ Reply","📍 افتح الموقع على الخريطة":"📍 Open location on map","🔔 الإشعارات شغالة":"🔔 Notifications on","بجهّز الصورة…":"Preparing photo…","اختار صورة بس":"Please choose an image","الصورة دي كبيرة قوي، جرّب صورة تانية":"This photo is too large, try another one","ماقدرناش نفتح الصورة دي":"Couldn't open this photo","📷 صورة جاهزة للإرسال":"📷 Photo ready to send","الموبايل ده مش بيدعم تحديد الموقع":"This phone doesn't support location","بحدد موقعك…":"Getting your location…","📍 موقعك الحالي جاهز للإرسال":"📍 Your current location is ready to send","ماقدرناش نحدد موقعك. اتأكد إن الموقع مفعّل وإنك سمحت للتطبيق.":"Couldn't get your location. Make sure location is on and allowed for the app.","إشعارات الشات اشتغلت":"Chat notifications on",
-'MPKG Riyadh':'MPKG Riyadh','أسرة مارمينا والبابا كيرلس بالرياض':'St. Mina & Pope Kyrillos Family – Riyadh','أسرة مارمينا والبابا كيرلس':'St. Mina & Pope Kyrillos Family',
+const EN={"الصوت":"Voice","الأجندة القبطية":"Coptic calendar","كل الأعياد والأصوام والمناسبات بالتاريخ القبطي والميلادي":"All feasts, fasts and occasions with Coptic and Gregorian dates","كل الأعياد والأصوام والمناسبات القبطية في السنة":"All Coptic feasts, fasts and occasions of the year","الكل":"All","الأعياد السيدية":"Lord's feasts","الأصوام":"Fasts","القديسين":"Saints","المناسبات":"Occasions","⏳ المناسبات الجاية":"⏳ Coming up","النهارده":"Today","بكرة":"Tomorrow","بعد":"In","يوم":"days","مفيش مناسبات بالاختيار ده":"No occasions for this filter","عيد سيدي كبير":"Major Lord's feast","عيد سيدي صغير":"Minor Lord's feast","صوم":"Fast","عيد ومناسبة":"Feast / occasion","تذكار قديس":"Saint's commemoration","فصل الملائكة":"Angels class","تنبيهات الأسرة":"Family announcements","للتنبيهات بس: كل الأسرة بتقرا، واللي بيكتب المسؤول والأمين العام وأمين مدارس الأحد وخدام الاجتماع":"Announcements only: the whole family reads; the owner, General Secretary, Sunday School head and meeting servants post","📢 دي قناة تنبيهات بس: اللي بيكتب فيها المسؤول والأمين العام وأمين مدارس الأحد وخدام الاجتماع، والكل بيوصله إشعار بكل تنبيه.":"📢 This is an announcements channel: the owner, General Secretary, Sunday School head and meeting servants post here, and everyone gets notified.","اختار اليوم، وهتلاقي كل صلوات التسبحة بتاعته بالترتيب. اليوم الحالي محدد بإطار ذهبي.":"Choose the day to find all its praise prayers in order. Today is framed in gold.","إبصلمودية الأحد":"Sunday Psalmody","إبصلمودية الاثنين":"Monday Psalmody","إبصلمودية الثلاثاء":"Tuesday Psalmody","إبصلمودية الأربعاء":"Wednesday Psalmody","إبصلمودية الخميس":"Thursday Psalmody","إبصلمودية الجمعة":"Friday Psalmody","إبصلمودية السبت":"Saturday Psalmody","السهرة الكيهكية كاملة":"The full Kiahk vigil","كل التسبحة بترتيب السهرة":"All the praise in vigil order","اختار الصلاة":"Choose the prayer","⬇ تحت بعض":"⬇ Stacked","↔ جنب بعض":"↔ Side by side","الإبصلمودية الكيهكية":"Kiahk Psalmody","عربي":"Arabic","قبطي معرب":"Coptic (Arabic letters)","قبطي":"Coptic","اللغات":"Languages","جزء":"parts","لازم تختار لغة واحدة على الأقل":"Choose at least one language","الجزء ده مش متاح باللغات اللي اخترتها، جرّب تختار لغة تانية.":"This part isn't available in the languages you chose; try another.","◀ اللي قبله":"◀ Previous","اللي بعده ▶":"Next ▶","تسبحة نصف الليل الكيهكية كاملة بترتيبها: الهوسات والإبصاليات والثيئوطوكيات والمدائح والذكصولوجيات والطروحات.":"The complete Kiahk Midnight Praise in order: the Hoses, Psalis, Theotokias, hymns of praise, Doxologies and Expositions.","🎙️ القراءة بصوت شماس مع موسيقى هادية، وبتكمّل عادي والشاشة مقفولة أو وإنت في تطبيق تاني.":"🎙️ Read by a deacon voice with soft music, and it keeps playing with the screen locked or in another app.","دوس تشغيل واسمع":"Press play and listen","مقدرناش نشغّل التسجيل، جرّب تاني":"Couldn't play the recording, try again","محتاج نت علشان تسمع المزمور":"You need internet to listen to the psalm","🔊 جرّب":"🔊 Try","مفيش صوت متاح":"No voice available","المزامير المسموعة":"Audio Psalms","الموبايل يقرالك المزامير بصوت، وإنت سايق أو قبل النوم":"Your phone reads the Psalms aloud, while driving or before sleep","اسمع المزامير بصوت وإنت سايق أو قبل النوم":"Listen to the Psalms while driving or before sleep","دوس تشغيل وسيب الموبايل يقرالك":"Press play and let your phone read to you","بيقرا دلوقتي…":"Reading now…","إيقاف مؤقت":"Pause","تشغيل":"Play","المزمور اللي قبله":"Previous psalm","المزمور اللي بعده":"Next psalm","السرعة":"Speed","هادية":"Slow","عادية":"Normal","أسرع":"Faster","اللغة":"Language","إيقاف بعد":"Stop after","من غير":"Off","١٥ دقيقة":"15 minutes","٣٠ دقيقة":"30 minutes","ساعة":"1 hour","كمّل المزمور اللي بعده":"Continue to the next psalm","على الآيفون خلّي الشاشة مفتوحة وإنت بتسمع (التطبيق هيمنعها تطفي لوحدها). ممكن توطّي الإضاءة عادي.":"On iPhone keep the screen on while listening (the app stops it from turning off). You can lower the brightness.","📖 اختار مزمور":"📖 Choose a psalm","شغّال دلوقتي: ":"Now playing: ","المتصفح ده مش بيدعم القراءة بالصوت. افتح التطبيق من سفاري على الآيفون أو كروم على الأندرويد.":"This browser can't read aloud. Open the app from Safari on iPhone or Chrome on Android.","مفيش صوت عربي على الموبايل ده.":"There is no Arabic voice on this phone.","مفيش صوت إنجليزي على الموبايل ده.":"There is no English voice on this phone.","الآيفون: الإعدادات ← تسهيلات الاستخدام ← «القراءة والتحدث» (أو «المحتوى المنطوق» في الإصدارات القديمة) ← الأصوات ← العربية، ونزّل صوت.":"iPhone: Settings → Accessibility → Read & Speak (Spoken Content on older iOS) → Voices → Arabic, and download a voice.","الأندرويد: الإعدادات ← تحويل النص إلى كلام ← محرك جوجل ← نزّل اللغة العربية.":"Android: Settings → Text-to-speech → Google engine → install Arabic.","اتوقفت القراءة. تصبح على خير 🌙":"Reading stopped. Good night 🌙","لخدام مدارس الأحد وأمين الخدمة بس":"Sunday School servants and the head only","خدام الترانيم والكورال":"Hymns & choir servants","لخدام الترانيم والكورال بس":"Hymns & choir servants only","خدام الاجتماع":"Meeting servants","لخدام الاجتماع بس":"Meeting servants only","خدام الافتقاد":"Visitation servants","لخدام الافتقاد بس":"Visitation servants only","لخادم الفصل والمخدومين وأولياء أمورهم بس":"Class servant, children and their parents only","بصفتي ولي أمر":"As parent of","افتح المحادثة":"Open the chat","افتح الشات":"Open the chat","بين خادم الفصل والمخدومين وأولياء أمورهم: رسايل وصور وموقع.":"Between the class servant, the children and their parents: messages, photos and location.","💬 شات خدام الترانيم والكورال":"💬 Hymns & choir servants chat","للبروفات والتوزيع والاتفاق على الترانيم: رسايل وصور ولينكات.":"For rehearsals, arrangements and choosing hymns: messages, photos and links.","💬 شات خدام الاجتماع":"💬 Meeting servants chat","لتجهيز الاجتماع وتوزيع الأدوار، لخدام الاجتماع بس.":"To prepare the meeting and share tasks, meeting servants only.","💬 شات خدام الافتقاد":"💬 Visitation servants chat","لخدام الافتقاد بس: متابعة وتنسيق الزيارات.":"Visitation servants only: follow-up and coordinating visits.","💬 شاتاتي":"💬 My chats","شات الأسرة":"Family chat","موضوع الاجتماع وميعاده":"Meeting topic and time","الترانيم والكورال":"Hymns & choir","اطلب ترنيمة بتحبها":"Request a hymn you love","طلبات الترانيم واقتراحات الأسبوع":"Hymn requests and this week's suggestions","الاجتماع الجاي: ":"Next meeting: ","➕ خدمات إضافية":"➕ Extra services","اختار الفصل اللي بيخدم فيه":"Choose the class they serve","اختار المجموعة اللي بيفتقدها":"Choose the group they visit","لو بيخدم في أكتر من خدمة، علّم على الخدمات التانية وهيشوف أدواتها وشاتها.":"If they serve in more than one service, tick the others and they will see their tools and chats.","تم الحفظ":"Saved","الفصل اللي بيخدم فيه":"Class they serve","المجموعة اللي بيفتقدها":"Group they visit","🔕 الإشعارات مكتومة":"🔕 Notifications muted","الشات":"Chat","شات مارمينا والبابا كيرلس":"Marmina & Pope Kyrillos Chat","لكل أعضاء الأسرة المسجلين في التطبيق":"For all registered family members","رسايل أقدم":"Older messages","📣 إعلان مهم (يوصل إشعار لكل الأعضاء)":"📣 Important announcement (notifies all members)","اكتب رسالة…":"Type a message…","إيموجي":"Emoji","صورة":"Photo","الموقع":"Location","إلغاء الرد":"Cancel reply","↩︎ رد":"↩︎ Reply","📍 افتح الموقع على الخريطة":"📍 Open location on map","🔔 الإشعارات شغالة":"🔔 Notifications on","بجهّز الصورة…":"Preparing photo…","اختار صورة بس":"Please choose an image","الصورة دي كبيرة قوي، جرّب صورة تانية":"This photo is too large, try another one","ماقدرناش نفتح الصورة دي":"Couldn't open this photo","📷 صورة جاهزة للإرسال":"📷 Photo ready to send","الموبايل ده مش بيدعم تحديد الموقع":"This phone doesn't support location","بحدد موقعك…":"Getting your location…","📍 موقعك الحالي جاهز للإرسال":"📍 Your current location is ready to send","ماقدرناش نحدد موقعك. اتأكد إن الموقع مفعّل وإنك سمحت للتطبيق.":"Couldn't get your location. Make sure location is on and allowed for the app.","إشعارات الشات اشتغلت":"Chat notifications on",
+'MKG':'MKG','أسرة مارمينا والبابا كيرلس':'St. Mina & Pope Kyrillos Family','أسرة مارمينا والبابا كيرلس':'St. Mina & Pope Kyrillos Family',
 'تسجيل الدخول':'Sign in','رقم الموبايل':'Mobile number','(السعودية +966، مصر +20)':'(Saudi +966, Egypt +20)','الرقم السري':'PIN','دخول':'Sign in',
 'أول مرة؟ سجّل حساب جديد':'First time? Create an account','نسيت الرقم السري':'Forgot PIN',
 'حساب جديد':'New account','بعد التسجيل، طلبك بيروح للأمين العام، وأول ما يوافق تقدر تدخل.':'After you sign up, your request goes to the General Secretary. You can enter as soon as it is approved.',
@@ -810,7 +817,7 @@ const EN={"الصوت":"Voice","تنبيهات الأسرة":"Family announcemen
 'مخدوم':'Member','خادم مدارس الأحد':'Sunday School servant','أمين خدمة مدارس الأحد':'Sunday School head','خادم الاجتماع':'Meeting servant','خادم افتقاد':'Visitation servant','الأمين العام':'General Secretary',
 'مجموعتك في الأسرة':'Your family group','المجموعة اللي بتفتقدها':'The group you visit','مجموعتك في الأسرة (اختياري)':'Your family group (optional)',
 'اختار المجموعة':'Choose a group','العزاب – أ. مايكل موريس':'Singles – Mr. Michael Morris','عائلات – جينا وأوليفيا':'Families – Gina & Olivia','عائلات – انجي ومهران':'Families – Angie & Mehran','عائلات – ماريا وسامح':'Families – Maria & Sameh',
-'الفصل اللي بتخدم فيه':'The class you serve','اختار فصلك':'Choose your class','حضانة':'Nursery','أولى وتانية ابتدائي':'Grades 1–2','تالتة ورابعة ابتدائي':'Grades 3–4','خامسة وسادسة ابتدائي':'Grades 5–6','إعدادي':'Middle school','ثانوي':'High school','جامعة وخريجين':'University & graduates',
+'الفصل اللي بتخدم فيه':'The class you serve','اختار فصلك':'Choose your class','فصل الملائكة':'Angels class','أولى وتانية ابتدائي':'Grades 1–2','تالتة ورابعة ابتدائي':'Grades 3–4','خامسة وسادسة ابتدائي':'Grades 5–6','إعدادي':'Middle school','ثانوي':'High school','جامعة وخريجين':'University & graduates',
 '(نفس الرقم المسجّل في الأسرة)':'(the number registered with the family)','اختار رقم سري من ٦ أرقام':'Choose a 6-digit PIN','اكتب الرقم السري تاني':'Enter the PIN again',
 'للتأكد إنك مش برنامج آلي: اضغط على':'To confirm you are not a bot, tap the','الصليب':'cross','إرسال طلب التسجيل':'Send sign-up request','عندك حساب؟ سجّل دخول':'Have an account? Sign in',
 'اكتب رقم موبايلك، والأمين العام هيبعتلك كود تختار بيه رقم سري جديد.':'Enter your mobile number and the General Secretary will send you a code to choose a new PIN.',
@@ -843,7 +850,7 @@ const EN={"الصوت":"Voice","تنبيهات الأسرة":"Family announcemen
 "+ موعد":"+ Event",
 ". ابعتله دعوة من موبايلك:":". Send them an invitation from your phone:",
 ". تقدر تتفرج على باقي الفصول، والتعديل في فصلك بس.":". You can view the other classes, but edit only yours.",
-"MPKG Riyadh – أسرة مارمينا والبابا كيرلس بالرياض":"MPKG Riyadh – St. Mina & Pope Kyrillos Family, Riyadh",
+"MKG – أسرة مارمينا والبابا كيرلس":"MKG – St. Mina & Pope Kyrillos Family",
 "وبعد موافقة الأمين العام هتدخل على طول.":"Once the General Secretary approves, you can sign in right away.",
 "، غاب":", absent",
 "، لم يُسجّل":", not recorded",
@@ -1184,7 +1191,7 @@ const EN={"الصوت":"Voice","تنبيهات الأسرة":"Family announcemen
 "سير القديسين":"Lives of the saints",
 "سير القديسين لكل يوم":"Lives of the saints for each day",
 "شخص في قائمة الأسرة: مسجّل":"people in the family list: registered",
-"شعار أسرة مارمينا والبابا كيرلس بالرياض":"St. Mina & Pope Kyrillos Family logo",
+"شعار أسرة مارمينا والبابا كيرلس":"St. Mina & Pope Kyrillos Family logo",
 "شيل":"Remove",
 "صباح الخير ☀️":"Good morning ☀️",
 "مساء الخير 🌙":"Good evening 🌙",
@@ -1560,7 +1567,7 @@ const PERMS={reg:'الموافقة على طلبات التسجيل',allow:'إض
 const PERM_DEF=['reg','allow','news','svc','pray'];
 const GRP=[{k:'single',n:'العزاب – أ. مايكل موريس'},{k:'gina',n:'عائلات – جينا وأوليفيا'},{k:'angie',n:'عائلات – انجي ومهران'},{k:'maria',n:'عائلات – ماريا وسامح'}];
 const grpName=k=>GRP.find(g=>g.k===k)?.n||'';
-const CLASSES={h:'حضانة',p1:'أولى وتانية ابتدائي',p3:'تالتة ورابعة ابتدائي',p5:'خامسة وسادسة ابتدائي',e:'إعدادي',s:'ثانوي',u:'جامعة وخريجين'};
+const CLASSES={h:'فصل الملائكة',p1:'أولى وتانية ابتدائي',p3:'تالتة ورابعة ابتدائي',p5:'خامسة وسادسة ابتدائي',e:'إعدادي',s:'ثانوي',u:'جامعة وخريجين'};
 const scopeTxt=x=>x.role==='kid'?(CLASSES[x.cls]||'لم يُحدد الفصل'):x.role==='mt'?'خدمة الاجتماع':x.role==='ch'?'خدمة الترانيم والكورال':x.role==='ssh'?'كل فصول مدارس الأحد':x.role==='ss'?(x.cls?'فصل: '+CLASSES[x.cls]:'لم يُحدد الفصل'):(x.group?grpName(x.group):'');
 const myScope=x=>x.role==='member'?'':scopeTxt(x);
 const ADMIN_PHONE='+966565706664';
@@ -1792,8 +1799,8 @@ async function onAuth(u){
 F.onAuthStateChanged(auth,onAuth);
 
 /* ---------- router ---------- */
-const VIEWS=['home','bible','search','readings','prayers','school','family','chat','psalms','settings'];
-const TITLES={home:'MPKG Riyadh',bible:'الكتاب المقدس',search:'البحث',readings:'القراءات والسنكسار',prayers:'الكتب الكنسية',school:'مدارس الأحد',family:'أخبار الأسرة',chat:'شات مارمينا والبابا كيرلس',psalms:'المزامير المسموعة',settings:'حسابي'};
+const VIEWS=['home','bible','search','readings','prayers','school','family','chat','psalms','agenda','settings'];
+const TITLES={home:'MKG',bible:'الكتاب المقدس',search:'البحث',readings:'القراءات والسنكسار',prayers:'الكتب الكنسية',school:'مدارس الأحد',family:'أخبار الأسرة',chat:'شات مارمينا والبابا كيرلس',psalms:'المزامير المسموعة',agenda:'الأجندة القبطية',settings:'حسابي'};
 let sub=null;
 function show(v){VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));const vv=$('v-'+v);if(show.last!==v){vv.classList.remove('enter');void vv.offsetWidth;vv.classList.add('enter');show.last=v}$('gComp').classList.toggle('hide',v!=='chat');document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('title').textContent=TITLES[v];sub=null;$('backBtn').classList.add('hide')}
 function route(){
@@ -1802,7 +1809,7 @@ function route(){
   if(h.startsWith('room-')){const k=h.slice(5);if(inRoom(k)){CH=k;show('chat');setBack(()=>{if(history.length>1)history.back();else location.hash='#'+(SROOMS[k]?SROOMS[k].home:'school')},roomName(k));renderGChat();return}location.hash='#home';return}
   if(h==='chat')CH='g';
   const v=VIEWS.includes(h)?h:'home';show(v);
-  ({bible:showBooks,readings:showReadings,prayers:()=>{if(nextP){const k=nextP;nextP=null;openBook(k)}else{pTab='menu';showPrayers()}},school:showStages,home:renderHome,family:()=>{renderFamily();if(famSec){const id=famSec;famSec='';setTimeout(()=>{const el=$(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo(0,y)}},250)}},chat:renderGChat,psalms:renderPsalms,settings:renderSettings})[v]?.();
+  ({bible:showBooks,readings:showReadings,prayers:()=>{if(nextP){const k=nextP;nextP=null;openBook(k)}else{pTab='menu';showPrayers()}},school:showStages,home:renderHome,family:()=>{renderFamily();if(famSec){const id=famSec;famSec='';setTimeout(()=>{const el=$(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo(0,y)}},250)}},chat:renderGChat,psalms:renderPsalms,agenda:renderAgenda,settings:renderSettings})[v]?.();
   window.scrollTo(0,0);
 }
 function setBack(fn,title){sub=fn;$('backBtn').classList.remove('hide');if(title)$('title').textContent=title}
@@ -1981,7 +1988,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-rd]'))rTab='rea
 const BOOKS_MENU=[
  {k:'kh',i:'⛪',n:'الخولاجي المقدس',d:'القداس الباسيلي، ورفع بخور عشية وباكر'},
  {k:'agp',i:'🕯️',n:'الأجبية',d:'صلوات السواعي السبع'},
- {k:'aps',i:'🎧',n:'المزامير المسموعة',d:'الموبايل يقرالك المزامير بصوت، وإنت سايق أو قبل النوم'},
+ {k:'aps',i:'🎧',n:'المزامير المسموعة',d:'الموبايل يقرالك المزامير بصوت، وإنت سايق أو قبل النوم'},{k:'agd',i:'📅',n:'الأجندة القبطية',d:'كل الأعياد والأصوام والمناسبات القبطية في السنة'},
  {k:'kat',i:'📖',n:'القطمارس',d:'قراءات اليوم: عشية وباكر والقداس'},
  {k:'syn',i:'📜',n:'السنكسار',d:'سير القديسين لكل يوم'},
  {k:'tsb',i:'🎶',n:'الإبصلمودية السنوية',d:'تسبحة نصف الليل وعشية الأحد'},
@@ -1991,7 +1998,7 @@ const BOOKS_MENU=[
  {k:'qsm',i:'🍞',n:'صلوات القسمة',d:'',soon:1}];
 const KH=[{f:'basil',n:'القداس الباسيلي',d:'قداس الكلمة وقداس المؤمنين'},{f:'vespers',n:'رفع بخور عشية',d:'يُصلى عند الغروب'},{f:'matins',n:'رفع بخور باكر',d:'يُصلى صباحاً قبل القداس'}];
 let lastBook='agp';
-function openBook(k){if(k==='aps'){location.hash='#psalms';return}lastBook=k;
+function openBook(k){if(k==='aps'){location.hash='#psalms';return}if(k==='agd'){location.hash='#agenda';return}lastBook=k;
   if(k==='kat'){rTab='read';location.hash='#readings';return}
   if(k==='syn'){rTab='syn';location.hash='#readings';return}
   const b=BOOKS_MENU.find(x=>x.k===k);if(b&&b.soon){toast('ده هيتضاف قريباً إن شاء الله');return}
@@ -2045,6 +2052,34 @@ async function openHour(hid){
   setBack(()=>openBook('agp'),HOURS_AR[hid]);window.scrollTo(0,0);
 }
 /* ---------- البصخة المقدسة ---------- */
+/* ---------- الأجندة القبطية السنوية ---------- */
+const j2g=j=>{const a=j+32044,b=Math.floor((4*a+3)/146097),c=a-Math.floor(146097*b/4),d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);return new Date(100*b+d-4800+Math.floor(m/10),m+2-12*Math.floor(m/10),e-Math.floor((153*m+2)/5)+1)};
+const AGT={big:{n:'عيد سيدي كبير',i:'✨'},small:{n:'عيد سيدي صغير',i:'🕊️'},fast:{n:'صوم',i:'🌿'},feast:{n:'عيد ومناسبة',i:'⛪'},saint:{n:'تذكار قديس',i:'🙏'}};
+const AG_FIX=[[1,1,'عيد النيروز – رأس السنة القبطية','feast'],[1,17,'عيد الصليب المجيد','feast'],[3,12,'عيد رئيس الملائكة ميخائيل','saint'],[3,15,'تذكار استشهاد القديس مارمينا العجايبي','saint',1],[4,1,'بداية شهر كيهك والتسبحة الكيهكية','feast'],[4,3,'تذكار دخول السيدة العذراء الهيكل','feast'],[4,22,'عيد الملاك غبريال المبشّر','saint'],[5,6,'عيد الختان','small'],[5,11,'عيد الغطاس المجيد','big'],[5,13,'تذكار عرس قانا الجليل','small'],[6,8,'عيد دخول السيد المسيح الهيكل','small'],[6,30,'تذكار نياحة البابا كيرلس السادس','saint',1],[7,10,'تذكار ظهور الصليب المجيد','feast'],[7,29,'عيد البشارة المجيد','big'],[8,23,'عيد الشهيد العظيم مارجرجس','saint'],[8,30,'تذكار استشهاد القديس مارمرقس الرسول','saint'],[9,1,'تذكار ميلاد السيدة العذراء','feast'],[9,24,'عيد دخول السيد المسيح أرض مصر','small'],[10,12,'عيد رئيس الملائكة ميخائيل','saint'],[10,15,'تذكار تكريس كنيسة القديس مارمينا','saint',1],[11,5,'عيد الرسل','feast'],[12,1,'بدء صوم السيدة العذراء','fast'],[12,13,'عيد التجلي','small'],[12,16,'عيد صعود جسد السيدة العذراء','feast']];
+const AG_EASTER=[[-69,'بدء صوم يونان (نينوى) – ٣ أيام','fast'],[-66,'فصح يونان','feast'],[-55,'بدء الصوم الكبير المقدس – ٥٥ يوم','fast'],[-8,'سبت لعازر','feast'],[-7,'أحد الشعانين – دخول المسيح أورشليم','big'],[-6,'بداية أسبوع الآلام (البصخة المقدسة)','fast'],[-3,'خميس العهد','small'],[-2,'الجمعة العظيمة','fast'],[-1,'سبت النور','feast'],[0,'عيد القيامة المجيد','big'],[1,'شم النسيم','feast'],[7,'أحد توما','small'],[39,'عيد الصعود المجيد','big'],[49,'عيد العنصرة – حلول الروح القدس','big'],[50,'بدء صوم الرسل','fast']];
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+function agendaYear(Y){const L=[];const cy=dt=>coptic(dt);
+  for(const [m,d,n,t,star] of AG_FIX){for(const yy of [Y-284,Y-283]){const g=j2g(c2j(yy,m,d));if(g.getFullYear()===Y)L.push({d:g,n,t,star})}}
+  L.push({d:new Date(Y,0,7),n:'عيد الميلاد المجيد',t:'big'});L.push({d:new Date(Y,10,25),n:'بدء صوم الميلاد – ٤٣ يوم',t:'fast'});
+  const E=easterDate(Y);for(const [o,n,t] of AG_EASTER){const g=addD(E,o);if(o===50&&g>=new Date(Y,6,12))continue;L.push({d:g,n,t})}
+  L.push({d:new Date(Y,6,11),n:'آخر يوم في صوم الرسل',t:'fast',minor:1});
+  L.forEach(x=>x.c=cy(x.d).text);L.sort((a,b)=>a.d-b.d||(a.t==='big'?-1:1));return L}
+let agY=new Date().getFullYear(),agF='all';
+function renderAgenda(){const Y=agY;$('agYear').textContent=tr('الأجندة القبطية')+' '+AR(Y);
+  $('agFilt').innerHTML=[['all','الكل'],['big','الأعياد السيدية'],['fast','الأصوام'],['saint','القديسين'],['feast','المناسبات']].map(([k,n])=>`<button type="button" data-f="${k}" class="${agF===k?'on':''}" aria-pressed="${agF===k}">${tr(n)}</button>`).join('');
+  $('agFilt').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{agF=b.dataset.f;renderAgenda()}));
+  const all=agendaYear(Y);const today=new Date();today.setHours(0,0,0,0);
+  const L=all.filter(x=>agF==='all'||x.t===agF||(agF==='big'&&x.t==='small'));
+  const soon=(Y===today.getFullYear()||Y===today.getFullYear()+1)?[...agendaYear(today.getFullYear()),...agendaYear(today.getFullYear()+1)].filter(x=>x.d>=today&&!x.minor).slice(0,3):[];
+  const days=x=>Math.round((x.d-today)/864e5);
+  $('agSoon').innerHTML=soon.length?`<div class="card agsoon"><h3 style="margin:0 0 8px">${tr('⏳ المناسبات الجاية')}</h3>${soon.map(x=>`<div class="agrow"><span class="agi">${AGT[x.t].i}</span><span style="flex:1"><b>${esc(tr(x.n))}</b><span class="muted">${esc(greg(x.d))}</span></span><span class="agd">${days(x)===0?tr('النهارده'):days(x)===1?tr('بكرة'):tr('بعد')+' '+AR(days(x))+' '+tr('يوم')}</span></div>`).join('')}</div>`:'';
+  let html='',lm=-1;for(const x of L){const m=x.d.getMonth();if(m!==lm){if(lm>=0)html+='</div>';html+=`<h3 class="agm">${GM[m]} ${AR(Y)}</h3><div class="card agcard">`;lm=m}
+    const past=x.d<today,isT=+x.d===+today;
+    html+=`<div class="agrow ag-${x.t}${past?' past':''}${isT?' today':''}"><span class="agdate"><b>${AR(x.d.getDate())}</b><small>${WD[x.d.getDay()]}</small></span><span style="flex:1"><b>${x.star?'⭐ ':''}${esc(tr(x.n))}</b><span class="muted">${esc(x.c)} · ${tr(AGT[x.t].n)}</span></span><span class="agi">${AGT[x.t].i}</span></div>`}
+  if(lm>=0)html+='</div>';$('agList').innerHTML=html||`<p class="muted">${tr('مفيش مناسبات بالاختيار ده')}</p>`;
+  const tEl=$('agList').querySelector('.today')||[...$('agList').querySelectorAll('.agrow')].find(e=>!e.classList.contains('past'));
+}
+$('agPrev').addEventListener('click',()=>{agY--;renderAgenda()});$('agNext').addEventListener('click',()=>{agY++;renderAgenda()});
 function easterDate(y){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),day=((d+e+114)%31)+1;const j=new Date(y,m-1,day);j.setDate(j.getDate()+13);return j}
 function paschaToday(){const now=new Date();const E=easterDate(now.getFullYear());const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());const diff=Math.round((E-t)/864e5);if(diff<0||diff>7)return -1;
   const night=now.getHours()>=17;if(diff===0)return 13;if(diff===7)return night?1:0;const base=[null,12,10,8,6,4,2][diff];return night?(diff===1?13:base+1):base}
@@ -2148,7 +2183,7 @@ async function openTsb(dno){
 }
 
 /* ---------- sunday school ---------- */
-const STAGES=[{k:'h',n:'حضانة',a:'٣ – ٥ سنوات'},{k:'p1',n:'أولى وتانية ابتدائي',a:'٦ – ٧ سنوات'},{k:'p3',n:'تالتة ورابعة ابتدائي',a:'٨ – ٩ سنوات'},{k:'p5',n:'خامسة وسادسة ابتدائي',a:'١٠ – ١١ سنة'},{k:'e',n:'إعدادي',a:'١٢ – ١٤ سنة'},{k:'s',n:'ثانوي',a:'١٥ – ١٧ سنة'},{k:'u',n:'جامعة وخريجين',a:'١٨ سنة فأكثر'}];
+const STAGES=[{k:'h',n:'فصل الملائكة',a:'٣ – ٥ سنوات'},{k:'p1',n:'أولى وتانية ابتدائي',a:'٦ – ٧ سنوات'},{k:'p3',n:'تالتة ورابعة ابتدائي',a:'٨ – ٩ سنوات'},{k:'p5',n:'خامسة وسادسة ابتدائي',a:'١٠ – ١١ سنة'},{k:'e',n:'إعدادي',a:'١٢ – ١٤ سنة'},{k:'s',n:'ثانوي',a:'١٥ – ١٧ سنة'},{k:'u',n:'جامعة وخريجين',a:'١٨ سنة فأكثر'}];
 const SEED=[
  {stage:'h',title:'يسوع وُلد في المذود',body:'الملاك بشّر الرعاة بميلاد يسوع، فذهبوا مسرعين إلى بيت لحم ووجدوا الطفل يسوع مع أمه العذراء مريم ويوسف، مُضجعاً في مذود. فرحوا جداً ورجعوا يمجّدون الله.',memo:[42,2,11],qs:[{q:'أين وُلد يسوع؟',o:['في قصر','في مذود في بيت لحم','في الهيكل'],a:1},{q:'من بشّر الرعاة بميلاد يسوع؟',o:['ملاك','ملك','نجم'],a:0}]},
  {stage:'p1',title:'المجوس والنجم',body:'رأى المجوس نجماً عجيباً في المشرق فتبعوه حتى وقف فوق المكان الذي كان فيه الصبي. سجدوا له وقدّموا له هدايا: ذهباً ولباناً ومراً.',memo:[40,2,2],qs:[{q:'ماذا تبع المجوس؟',o:['نجماً','ملاكاً','طريقاً معروفاً'],a:0},{q:'ما الهدايا التي قدّمها المجوس؟',o:['ذهب ولبان ومر','فضة وخبز وزيت','ثياب وخراف'],a:0}]},
@@ -2340,9 +2375,9 @@ const G_LIMIT=30;let gOlder=[],gNoMore=false,gRepTo=null,gPending=null,gLoc=null
 const gMuted=()=>!!ME&&store.get('gmute.'+ME.h,false);
 const EMO='😀 😂 🥰 😍 😊 🙏 ❤️ 💙 👍 👏 🙌 🎉 🎂 🌹 ✝️ 🕊️ ⛪ 📖 🕯️ 😢 😮 🤔 😇 💐 🎁 ☀️ 🌙 ✅ 🔔 📣 💪 🤲'.split(' ');
 const SROOMS={ann:{n:'تنبيهات الأسرة',d:'للتنبيهات بس: كل الأسرة بتقرا، واللي بيكتب المسؤول والأمين العام وأمين مدارس الأحد وخدام الاجتماع',i:'📢',home:'home'},staff:{n:'فصل الخدام',d:'لخدام مدارس الأحد وأمين الخدمة بس',i:'✝️',home:'school'},sch:{n:'خدام الترانيم والكورال',d:'لخدام الترانيم والكورال بس',i:'🎵',home:'family'},smt:{n:'خدام الاجتماع',d:'لخدام الاجتماع بس',i:'⛪',home:'family'},svs:{n:'خدام الافتقاد',d:'لخدام الافتقاد بس',i:'🤲',home:'family'}};
-const roomName=k=>SROOMS[k]?SROOMS[k].n:(ALANG==='en'?'Class chat – '+tr(CLASSES[k]||''):'محادثة فصل '+(CLASSES[k]||''));
+const roomName=k=>SROOMS[k]?SROOMS[k].n:(ALANG==='en'?'Class chat – '+tr(CLASSES[k]||''):'محادثة '+(/^فصل /.test(CLASSES[k]||'')?'':'فصل ')+(CLASSES[k]||''));
 const roomDesc=k=>SROOMS[k]?SROOMS[k].d:'لخادم الفصل والمخدومين وأولياء أمورهم بس';
-const inRoom=k=>!!ME&&ME.status==='active'&&(k==='ann'?canGChat():CLASSES[k]||k==='staff'?inClass(k):k==='sch'?(isChoir()||seeAll()):k==='smt'?(canMeet()||seeAll()):k==='svs'?(isVisit()||seeAll()):false);
+const inRoom=k=>!!ME&&ME.status==='active'&&(k==='ann'?canGChat():CLASSES[k]||k==='staff'?inClass(k):k==='sch'?(isChoir()||seeAll()||hasR('ssh')):k==='smt'?(canMeet()||seeAll()||hasR('ssh')):k==='svs'?(isVisit()||seeAll()||hasR('ssh')):false);
 const chatClasses=()=>[...Object.keys(CLASSES),...Object.keys(SROOMS)].filter(inRoom);
 const roomUnread=k=>{if(!ME)return 0;const seen=store.get('ccSeen.'+k,'');return Object.values(C['cc_'+k]||{}).filter(x=>x.by!==ME.h&&(x.at||'')>seen).length};
 const canWriteRoom=k=>k!=='ann'||isOwner()||isSec()||hasR('ssh')||hasR('mt');
@@ -2582,7 +2617,7 @@ function renderAdmin(){
 }
 function renderLog(){const L=Object.values(C.log||{}).sort((a,b)=>(b.at||'').localeCompare(a.at||'')).slice(0,300);
   $('logList').innerHTML=L.length?L.map(x=>`<div class="lg">${esc(x.a)}<span>${esc(x.name||'')} – ${shortDt(x.at)}</span></div>`).join(''):'<p class="muted" style="margin:0">لسه مفيش نشاط مسجّل.</p>'}
-function inviteText(nm){const link=location.origin+location.pathname;return 'سلام ونعمة'+(nm?' يا '+nm:'')+' 🙏\nاتضاف رقمك في تطبيق أسرة مارمينا والبابا كيرلس بالرياض (MPKG Riyadh).\nادخل من اللينك ده واضغط "تسجيل جديد" واكتب اسمك ورقمك:\n'+link+'\nوبعد موافقة الأمين العام هتدخل على طول.'}
+function inviteText(nm){const link=location.origin+location.pathname;return 'سلام ونعمة'+(nm?' يا '+nm:'')+' 🙏\nاتضاف رقمك في تطبيق أسرة مارمينا والبابا كيرلس (MKG).\nادخل من اللينك ده واضغط "تسجيل جديد" واكتب اسمك ورقمك:\n'+link+'\nوبعد موافقة الأمين العام هتدخل على طول.'}
 function showInvite(p,nm){const t=inviteText(nm);$('aaInvTxt').textContent='اتضاف '+(nm||'الرقم')+'. ابعتله دعوة من موبايلك:';
   $('aaWa').href='https://wa.me/'+p.replace(/\D/g,'')+'?text='+encodeURIComponent(t);$('aaSms').href='sms:'+p+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);$('aaInvite').classList.remove('hide')}
 $('aaAdd').addEventListener('click',async()=>{const p=normPhone($('aaCc').value,$('aaPhone').value);if(!p){toast(phoneErr($('aaCc').value));return}const h=await hashOf(p);
@@ -2651,7 +2686,24 @@ nav.tabs a[aria-current=page]::before{content:"";position:absolute;top:6px;left:
 .gchat{padding-bottom:210px}.gchat.ro{padding-bottom:10px}
 .grow textarea{border-radius:20px}
 .xsbox{flex-basis:100%;margin-top:6px}.xsbox summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--wine2)}.xsbox select{margin:6px 0 0}
-.quick .q9{--qc:#1f7a8c}.quick .qwide{grid-column:1/-1;min-height:88px;padding-inline-start:70px;background:linear-gradient(120deg,#5E1A29,#8E2B3E 60%,#B88A1E);border:0;color:#fff}
+.quick .q9{--qc:#1f7a8c}.q10{--qc:#8a5a00}
+  .agtop{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .agf{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+  .agf button{min-height:38px;border-radius:99px;border:1px solid var(--line);background:var(--bg);padding:4px 14px;font-weight:700;font-size:14px;color:inherit}
+  .agf button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+  .agm{margin:18px 4px 6px;color:var(--wine)}
+  .agcard{padding:4px 12px}
+  .agrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .agrow:last-child{border-bottom:0}
+  .agrow b{display:block}.agrow .muted{display:block;font-size:13px}
+  .agdate{min-width:48px;text-align:center;border-radius:12px;padding:4px 2px;background:color-mix(in srgb,var(--wine) 10%,transparent)}
+  .agdate b{font-size:20px;line-height:1.1}.agdate small{font-size:11px;opacity:.8}
+  .agi{font-size:20px}
+  .ag-big .agdate{background:var(--wine);color:#fff}
+  .ag-fast .agdate{background:color-mix(in srgb,#2e7d32 18%,transparent)}
+  .agrow.past{opacity:.5}
+  .agrow.today{outline:2px solid #d4a017;outline-offset:2px;border-radius:10px}
+  .agsoon .agd{font-weight:800;color:var(--wine);white-space:nowrap}.quick .qwide{grid-column:1/-1;min-height:88px;padding-inline-start:70px;background:linear-gradient(120deg,#5E1A29,#8E2B3E 60%,#B88A1E);border:0;color:#fff}
 .quick .qwide .qi{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);margin:0;width:46px;height:46px;background:rgba(255,255,255,.18)}
 .quick .qwide b{color:#FFE9A8}.quick .qwide .muted{color:#F3E3D3}
 .ps-hero{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,#5E1A29,#8E2B3E 60%,#B88A1E);color:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 28px rgba(94,26,41,.3)}
