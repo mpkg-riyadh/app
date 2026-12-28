@@ -134,7 +134,8 @@ if (nsk.length) {
 // ٥) رسايل محادثات الفصول و«فصل الخدام» وشاتات خدام الترانيم والاجتماع والافتقاد، وقناة «تنبيهات الأسرة» لكل غير الأطفال
 const CLS = { h: 'فصل الملائكة', p1: 'أولى وتانية ابتدائي', p3: 'تالتة ورابعة ابتدائي', p5: 'خامسة وسادسة ابتدائي', e: 'إعدادي', s: 'ثانوي', u: 'جامعة وخريجين', staff: 'فصل الخدام', sch: 'خدام الترانيم والكورال', smt: 'خدام الاجتماع', svs: 'خدام الافتقاد', ann: 'تنبيهات الأسرة' };
 const CLS_EN = { h: 'Angels class', p1: 'Grades 1–2', p3: 'Grades 3–4', p5: 'Grades 5–6', e: 'Middle school', s: 'High school', u: 'University & graduates', staff: 'Servants’ room', sch: 'Hymns & choir servants', smt: 'Meeting servants', svs: 'Visitation servants', ann: 'Family announcements' };
-const inClass = (u, c) => c === 'ann' ? u.role !== 'kid' : c === 'staff' ? (hasR(u, 'ss') || hasR(u, 'ssh'))
+// المسؤول والأمين العام بيوصلهم إشعارات كل الشاتات
+const inClass = (u, c) => (u.role === 'admin' || u.role === 'sec') ? true : c === 'ann' ? u.role !== 'kid' : c === 'staff' ? (hasR(u, 'ss') || hasR(u, 'ssh'))
   : c === 'sch' ? (hasR(u, 'ch') || hasR(u, 'ssh')) : c === 'smt' ? (hasR(u, 'mt') || hasR(u, 'ssh')) : c === 'svs' ? (hasR(u, 'visit') || hasR(u, 'ssh'))
   : (hasR(u, 'ssh') || ((u.role === 'ss' || u.role === 'kid') && u.cls === c) || ((u.xs || []).includes('ss') && u.xc === c) || (u.kc || []).includes(c));
 if (!state.ccAt) patch.ccAt = new Date().toISOString();
@@ -170,8 +171,8 @@ else {
     for (const a of anns) {
       const to = chatters.filter(x => x.h !== a.by);
       const n = await sendL(to, {
-        ar: { title: '📣 إعلان في شات مارمينا', body: line(a, 'ar'), link: APP + '#chat', tag: 'gann-' + a.at },
-        en: { title: '📣 Announcement in Marmina chat', body: line(a, 'en'), link: APP + '#chat', tag: 'gann-' + a.at },
+        ar: { title: '📣 إعلان في شات الأسرة', body: line(a, 'ar'), link: APP + '#chat', tag: 'gann-' + a.at },
+        en: { title: '📣 Announcement in family chat', body: line(a, 'en'), link: APP + '#chat', tag: 'gann-' + a.at },
       });
       console.log(`chat announcement → ${n}/${to.length}`);
     }
@@ -179,8 +180,8 @@ else {
       const senders = new Set(rest.map(x => x.by));
       const to = chatters.filter(x => !x.m && !(senders.size === 1 && senders.has(x.h)));
       const n = await sendL(to, {
-        ar: { title: '💬 ' + (rest.length > 1 ? `${AR(rest.length)} رسايل جديدة في شات مارمينا` : 'رسالة جديدة في شات مارمينا'), body: rest.slice(-3).map(x => line(x, 'ar')).join('\n'), link: APP + '#chat', tag: 'gchat' },
-        en: { title: '💬 ' + (rest.length > 1 ? `${rest.length} new messages in Marmina chat` : 'New message in Marmina chat'), body: rest.slice(-3).map(x => line(x, 'en')).join('\n'), link: APP + '#chat', tag: 'gchat' },
+        ar: { title: '💬 ' + (rest.length > 1 ? `${AR(rest.length)} رسايل جديدة في شات الأسرة` : 'رسالة جديدة في شات الأسرة'), body: rest.slice(-3).map(x => line(x, 'ar')).join('\n'), link: APP + '#chat', tag: 'gchat' },
+        en: { title: '💬 ' + (rest.length > 1 ? `${rest.length} new messages in family chat` : 'New message in family chat'), body: rest.slice(-3).map(x => line(x, 'en')).join('\n'), link: APP + '#chat', tag: 'gchat' },
       });
       console.log(`general chat: ${rest.length} msgs → ${n}/${to.length}`);
     }
