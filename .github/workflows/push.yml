@@ -1,4 +1,4 @@
-name: إشعارات MPKG Riyadh
+name: إشعارات MKG
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -10,9 +10,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm install --prefix scripts --no-audit --no-fund --silent
+        with:
+          sparse-checkout: scripts
       - run: node scripts/push.mjs
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
