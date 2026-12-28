@@ -2248,7 +2248,7 @@ function renderSkReqs(){const show=hasR('ssh');const L=show?Object.values(C.skUs
 /* ---------- محادثة الفصل (بتفتح في شاشة الشات) ---------- */
 function renderHomeRooms(){if(!ME)return;const ks=chatClasses();const items=[];if(canGChat())items.push({k:'g',n:'شات الأسرة',i:'💬',u:gUnread()});
   if(ks.includes('ann'))items.unshift({k:'ann',n:SROOMS.ann.n,i:SROOMS.ann.i,u:roomUnread('ann')});
-  for(const k of ks.filter(x=>x!=='ann'))items.push({k,n:SROOMS[k]?SROOMS[k].n:'فصل '+(CLASSES[k]||''),i:SROOMS[k]?SROOMS[k].i:'🏫',u:roomUnread(k)});
+  for(const k of ks.filter(x=>x!=='ann'))items.push({k,n:SROOMS[k]?SROOMS[k].n:(ALANG==='en'?tr(CLASSES[k]||''):(/^فصل /.test(CLASSES[k]||'')?'':'فصل ')+(CLASSES[k]||'')),i:SROOMS[k]?SROOMS[k].i:'🏫',u:roomUnread(k)});
   $('homeRoomsWrap').classList.toggle('hide',items.length<2&&!ks.length);
   $('homeRooms').innerHTML=items.map(x=>`<a href="${x.k==='g'?'#chat':'#room-'+esc(x.k)}" class="room"><span class="ri">${x.i}</span><span class="rn">${esc(x.n)}</span>${x.u?`<span class="rbadge">${x.u>9?'+٩':AR(x.u)}</span>`:''}</a>`).join('')}
 let ccOpen=null;function ccRefresh(){}
