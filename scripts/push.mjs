@@ -32,7 +32,7 @@ const state = (await stateRef.get()).data() || {};
 const hasR = (u, r) => u.role === r || (u.xs || []).includes(r);
 // نسخة محفوظة من الأعضاء وأجهزتهم (meta/roster) بدل ما نقرا الكل في كل تشغيل، علشان نفضل جوه الحد المجاني لـ Firestore.
 // بتتحدّث لما التطبيق يعلّم إن عضو أو جهاز اتغير (dirty/r)، أو كل ٦ ساعات احتياطي.
-const PICK = ['name', 'role', 'status', 'cls', 'xs', 'xc', 'xg', 'group', 'kc', 'pm', 'sk'];
+const PICK = ['name', 'role', 'status', 'cls', 'xs', 'xc', 'xg', 'group', 'kc', 'pm', 'sk', 'created'];
 const rosterRef = db.doc('meta/roster');
 const dirtyDoc = await db.doc('dirty/r').get();
 const dirtyAt = dirtyDoc.exists && dirtyDoc.data().at?.toMillis ? dirtyDoc.data().at.toMillis() : 0;
@@ -43,11 +43,11 @@ if (roster && roster.users && roster.toks) {
   const [nt, np] = await Promise.all([db.collection('tokens').count().get(), db.collection('users').where('status', '==', 'pending').count().get()]);
   changed = nt.data().count !== Object.keys(roster.toks).length || np.data().count !== Object.values(roster.users).filter(u => u.status === 'pending').length;
 }
-if (!roster || !roster.users || !roster.toks || changed || dirtyAt >= roster.at || Date.now() - roster.at > 6 * 3600e3) {
+if (!roster || roster.ver !== 2 || !roster.users || !roster.toks || changed || dirtyAt >= roster.at || Date.now() - roster.at > 6 * 3600e3) {
   const at = Date.now(), U = {}, T = {};
   (await db.collection('users').get()).forEach(d => { const x = d.data(), o = {}; for (const k of PICK) if (x[k] !== undefined) o[k] = x[k]; U[d.id] = o; });
   (await db.collection('tokens').get()).forEach(d => { const x = d.data(); T[d.id] = { h: x.h, l: x.l === 'en' ? 'en' : 'ar', m: x.m === true }; });
-  roster = { at, users: U, toks: T };
+  roster = { ver: 2, at, users: U, toks: T };
   await rosterRef.set(roster);
   console.log(`roster refreshed: ${Object.keys(U).length} users, ${Object.keys(T).length} devices`);
 }
@@ -95,6 +95,42 @@ if (state.verseDate !== today && nowMin >= h * 60 + m) {
   });
   console.log(`verse sent to ${n}/${toks.length}: ${ref}`);
   patch.verseDate = today;
+}
+
+// ١ب) تذكير أسبوعي باشتراك الأسرة: يوم الجمعة بعد ميعاد الآية، كل عضو لوحده بالشهور اللي عليه بس
+{
+  const wd = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short' }).format(new Date());
+  if (wd === 'Fri' && state.duesDay !== today && nowMin >= h * 60 + m) {
+    const dc = { start: '2027-01', ...((await getV('dues')) || {}) };
+    const [Y, M] = today.split('-').map(Number);
+    const months = []; for (let i = 11; i >= 0; i--) { const d = new Date(Date.UTC(Y, M - 1 - i, 1)); months.push(d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0')); }
+    const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    const MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    // الاشتراك بالوحدة: أسرة (زوج وزوجة) أو عازب. dues/{رأس} = {t, m, p} و dues/{عضو تاني} = {u: رأس}
+    const dues = {}; (await db.collection('dues').get()).forEach(d => dues[d.id] = d.data());
+    const ok = u => u && u.status === 'active' && u.role !== 'kid';
+    let people = 0, devs = 0;
+    for (const [uh, u] of Object.entries(users)) {
+      if (!ok(u)) continue;
+      const d0 = dues[uh] || {};
+      if (d0.u && ok(users[d0.u])) continue;               // عضو في أسرة: التذكير بيتبعت مع رأس الأسرة
+      const mem = (d0.m || [uh]).filter(x => x === uh || ok(users[x]));
+      const p = d0.p || {}, fam = (d0.t || (((u.kc || []).length || (u.kids || []).length) ? 'f' : 's')) === 'f';
+      const cr = mem.map(x => String(users[x]?.created || '').slice(0, 7)).filter(Boolean).sort()[0] || dc.start, from = cr > dc.start ? cr : dc.start;
+      const un = months.filter(k => k >= from && !p[k]);
+      if (!un.length) continue;
+      const mine = toks.filter(x => mem.includes(x.h)); if (!mine.length) continue;
+      const ar = un.map(k => MON[+k.slice(5) - 1] + ' ' + AR(+k.slice(0, 4))), en = un.map(k => MON_EN[+k.slice(5) - 1] + ' ' + k.slice(0, 4));
+      const wA = fam ? 'اشتراك الأسرة' : 'اشتراكك', wE = fam ? 'The family subscription' : 'Your subscription';
+      devs += await sendL(mine, {
+        ar: { title: '💳 تذكير بالاشتراك الشهري', body: un.length === 1 ? `${wA} لشهر ${ar[0]} لسه مااتسجلش إنه مدفوع.` : `${wA} عليه ${AR(un.length)} شهور: ${ar.join('، ')}.`, link: APP + '#home', tag: 'dues' },
+        en: { title: '💳 Monthly subscription reminder', body: un.length === 1 ? `${wE} for ${en[0]} hasn't been marked as paid yet.` : `${wE} has ${un.length} months due: ${en.join(', ')}.`, link: APP + '#home', tag: 'dues' },
+      });
+      people++;
+    }
+    console.log(`dues reminders: ${people} units, ${devs} devices`);
+    patch.duesDay = today;
+  }
 }
 
 // ٢) طلبات جديدة للأمين العام
