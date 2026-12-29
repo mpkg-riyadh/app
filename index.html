@@ -1581,6 +1581,9 @@ const ADMIN_PHONE='+966565706664';
 
 /* ---------- السيرفر (فايربيس) ---------- */
 const F=window.FBK;
+/* لما بيانات عضو أو جهاز تتغير، نعلّم إن قايمة الإشعارات محتاجة تتحدّث (علشان سكريبت الإشعارات مايقراش كل الأعضاء في كل مرة) */
+{let dT=null;const mark=()=>{clearTimeout(dT);dT=setTimeout(()=>{try{F.__setDoc(F.doc(fdb,'dirty','r'),{at:F.serverTimestamp()}).catch(()=>{})}catch(e){}},1500)};
+ F.__setDoc=F.setDoc;for(const k of ['setDoc','updateDoc','deleteDoc']){const o=F[k];F[k]=async(r,...a)=>{const x=await o(r,...a);try{if(/^(users|tokens)\//.test(r.path))mark()}catch(e){}return x}}}
 const FB_CFG={apiKey:"AIzaSyDncjsFr0v4nS7WUV3IWxENcs-sgZ4hs8g",authDomain:"mbkg-riyadh.firebaseapp.com",projectId:"mbkg-riyadh",storageBucket:"mbkg-riyadh.firebasestorage.app",messagingSenderId:"384677994556",appId:"1:384677994556:web:79219b25c56aad068ca339"};
 const fbApp=F.initializeApp(FB_CFG);
 const auth=F.getAuth(fbApp);
@@ -1599,7 +1602,7 @@ const saveFail=e=>toast(failMsg(e));
 /* نسخة محلية من بيانات السيرفر، بتتحدث لوحدها */
 const C={me:null,allow:{},users:{},pub:{},lessons:{},answers:{},classes:{},groups:{},prayers:{},resets:{},allowN:null};
 let unsubs=[];
-function stopListeners(){$('gComp').classList.add('hide');unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];for(const k of Object.keys(C))if(/^cc_/.test(k))delete C[k];for(const k of ['allow','users','pub','lessons','answers','classes','groups','prayers','resets','hymns','choir','log','skUsers','gchat'])C[k]={};gOlder=[];gNoMore=false;C.allowN=null}
+function stopListeners(){$('gComp').classList.add('hide');unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];for(const k of Object.keys(C))if(/^cc_/.test(k))delete C[k];for(const k of ['allow','users','pub','lessons','answers','classes','groups','prayers','resets','hymns','choir','log','skUsers','gchat'])C[k]={};gOlder=[];gNoMore=false;ccOlder={};ccNoMore={};C.allowN=null}
 let refreshT=null;
 function dataChanged(){clearTimeout(refreshT);refreshT=setTimeout(()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest('#app')&&!['gText'].includes(a.id)){a.addEventListener('blur',dataChanged,{once:true});return}softRefresh()},250)}
 function listenCol(q,key,map=x=>x){unsubs.push(F.onSnapshot(q,s=>{const o={};s.forEach(d=>{o[d.id]=map({...d.data(),_id:d.id})});C[key]=o;dataChanged()},()=>{}))}
@@ -1608,7 +1611,7 @@ function startListeners(){
   stopListeners();const r=ME.role;
   for(const id of ['weekly','events','notes','cfg','votd','meeting'])listenDoc(D('pub',id),v=>{C.pub[id]=v});
   if(ME.role==='kid')listenCol(F.query(F.collection(fdb,'lessons'),F.where('stage','==',ME.cls||'-')),'lessons');else listenCol(F.collection(fdb,'lessons'),'lessons');
-  for(const k of chatClasses())listenCol(F.query(F.collection(fdb,'cchat'),F.where('c','==',k)),'cc_'+k);
+  for(const k of chatClasses())listenCol(F.query(F.collection(fdb,'cchat'),F.where('c','==',k),F.orderBy('at','desc'),F.limit(CC_LIMIT)),'cc_'+k);
   if(hasR('ssh'))listenCol(F.query(F.collection(fdb,'users'),F.where('sk','==',true)),'skUsers');
   if(canGChat())listenCol(F.query(F.collection(fdb,'gchat'),F.orderBy('at','desc'),F.limit(G_LIMIT)),'gchat');
   updateTabs();
@@ -1766,7 +1769,7 @@ let fbMsg=null,pushChecked=false;
 async function pushOk(){try{return 'serviceWorker' in navigator&&'Notification' in window&&'PushManager' in window&&await F.isSupported()}catch(e){return false}}
 async function pushState(){if(!ME)return 'off';if(!await pushOk())return IS_IOS&&!STANDALONE?'ios':'no';if(Notification.permission==='denied')return 'denied';return Notification.permission==='granted'&&store.get('push.on.'+ME.h,false)?'on':'off'}
 async function pushToken(){const reg=await navigator.serviceWorker.ready;fbMsg=fbMsg||F.getMessaging(fbApp);return F.getToken(fbMsg,{vapidKey:VAPID,serviceWorkerRegistration:reg})}
-async function saveTok(t){const old=store.get('push.tok.'+ME.h,'');if(old&&old!==t){try{await F.deleteDoc(D('tokens',old))}catch(e){}}try{await F.setDoc(D('tokens',t),{h:ME.h,role:ME.role,at:iso(new Date()),l:ALANG==='en'?'en':'ar',m:gMuted()})}catch(e){await F.setDoc(D('tokens',t),{h:ME.h,role:ME.role,at:iso(new Date())})};store.set('push.tok.'+ME.h,t)}
+async function saveTok(t){const old=store.get('push.tok.'+ME.h,'');const sig=[t,ME.h,ME.role,ALANG,gMuted()].join('|'),sk='push.sig.'+ME.h,ps=store.get(sk,'');if(ps&&ps.split('#')[0]===sig&&Date.now()-(+ps.split('#')[1]||0)<6*864e5){store.set('push.tok.'+ME.h,t);return}if(old&&old!==t){try{await F.deleteDoc(D('tokens',old))}catch(e){}}try{await F.setDoc(D('tokens',t),{h:ME.h,role:ME.role,at:iso(new Date()),l:ALANG==='en'?'en':'ar',m:gMuted()})}catch(e){await F.setDoc(D('tokens',t),{h:ME.h,role:ME.role,at:iso(new Date())})};store.set('push.tok.'+ME.h,t);store.set(sk,sig+'#'+Date.now())}
 async function pushOn(){
   const st=await pushState();
   if(st==='ios'){await ask('على الآيفون لازم الأول تثبّت التطبيق: افتحه من Safari ← زر المشاركة ← "إضافة إلى الشاشة الرئيسية"، وبعدين افتحه من الأيقونة وفعّل الإشعارات من هناك.');return}
@@ -1776,7 +1779,7 @@ async function pushOn(){
     $('pushBtn').disabled=true;await saveTok(await pushToken());store.set('push.on.'+ME.h,true);toast('🔔 اتفعّلت الإشعارات')}
   catch(e){console.log('push',e);toast('حصلت مشكلة في تفعيل الإشعارات، جرّب تاني.')}
   $('pushBtn').disabled=false;renderPush()}
-async function pushOff(quiet){if(!ME)return;const t=store.get('push.tok.'+ME.h,'');try{if(t)await F.deleteDoc(D('tokens',t))}catch(e){}try{if(t)await F.deleteToken(fbMsg||F.getMessaging(fbApp))}catch(e){}
+async function pushOff(quiet){if(!ME)return;const t=store.get('push.tok.'+ME.h,'');store.set('push.sig.'+ME.h,'');try{if(t)await F.deleteDoc(D('tokens',t))}catch(e){}try{if(t)await F.deleteToken(fbMsg||F.getMessaging(fbApp))}catch(e){}
   store.del('push.tok.'+ME.h);store.set('push.on.'+ME.h,false);if(!quiet){toast('اتقفلت الإشعارات');renderPush()}}
 async function renderPush(){if(!ME)return;const st=await pushState();
   const T={on:seeAll()?'مفعّلة: هتوصلك آية اليوم، وإشعار بأي طلب تسجيل أو طلب صلاة أو طلب إلغاء رقم سري.':'مفعّلة: آية اليوم هتوصلك على الموبايل كل يوم.',
@@ -2396,7 +2399,7 @@ $('psSleep').addEventListener('change',e=>{clearTimeout(PS.sleepT);const m=+e.ta
 
 /* ---------- شات مارمينا والبابا كيرلس + شاتات الفصول والخدمات ---------- */
 const canGChat=()=>!!ME&&ME.status==='active'&&ME.role!=='kid';
-const G_LIMIT=30;let gOlder=[],gNoMore=false,gRepTo=null,gPending=null,gLoc=null,gFirst=true,CH='g';
+const G_LIMIT=30,CC_LIMIT=60;let ccOlder={},ccNoMore={},gOlder=[],gNoMore=false,gRepTo=null,gPending=null,gLoc=null,gFirst=true,CH='g';
 const gMuted=()=>!!ME&&store.get('gmute.'+ME.h,false);
 const EMO='😀 😂 🥰 😍 😊 🙏 ❤️ 💙 👍 👏 🙌 🎉 🎂 🌹 ✝️ 🕊️ ⛪ 📖 🕯️ 😢 😮 🤔 😇 💐 🎁 ☀️ 🌙 ✅ 🔔 📣 💪 🤲'.split(' ');
 const SROOMS={ann:{n:'تنبيهات الأسرة',d:'للتنبيهات بس: كل الأسرة بتقرا، واللي بيكتب المسؤول والأمين العام وأمين مدارس الأحد وخدام الاجتماع',i:'📢',home:'home'},staff:{n:'فصل الخدام',d:'لخدام مدارس الأحد وأمين الخدمة بس',i:'✝️',home:'school'},sch:{n:'خدام الترانيم والكورال',d:'لخدام الترانيم والكورال بس',i:'🎵',home:'family'},smt:{n:'خدام الاجتماع',d:'لخدام الاجتماع بس',i:'⛪',home:'family'},svs:{n:'خدام الافتقاد',d:'لخدام الافتقاد بس',i:'🤲',home:'family'}};
@@ -2410,7 +2413,7 @@ const roomBtn=(k,label)=>{const u=roomUnread(k);return `<button type="button" cl
 function bindRoomBtns(box){box.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>{location.hash='#room-'+b.dataset.room}))}
 function updateTabs(){const on=canGChat();$('chatTab').classList.toggle('hide',!on);document.querySelector('nav.tabs').style.setProperty('--tabs',on?7:6)}
 const isG=()=>CH==='g';
-function gAll(){if(!isG())return Object.values(C['cc_'+CH]||{}).sort((a,b)=>(a.at||'').localeCompare(b.at||'')).slice(-200);const o={...(C.gchat||{})};for(const x of gOlder)o[x._id]=o[x._id]||x;return Object.values(o).sort((a,b)=>(a.at||'').localeCompare(b.at||''))}
+function gAll(){if(!isG()){const o={...(C['cc_'+CH]||{})};for(const x of (ccOlder[CH]||[]))o[x._id]=o[x._id]||x;return Object.values(o).sort((a,b)=>(a.at||'').localeCompare(b.at||''))}const o={...(C.gchat||{})};for(const x of gOlder)o[x._id]=o[x._id]||x;return Object.values(o).sort((a,b)=>(a.at||'').localeCompare(b.at||''))}
 function gUnread(){if(!canGChat())return 0;const seen=store.get('gSeen.'+ME.h,'');return Object.values(C.gchat||{}).filter(x=>x.by!==ME.h&&(x.at||'')>seen).length}
 function gBadge(){if(!ME)return;const n=location.hash==='#chat'?0:gUnread();const b=$('chatBadge');b.textContent=n>9?'+٩':AR(n);b.classList.toggle('hide',!n)}
 const shortTime=ts=>{const d=new Date(ts),h=d.getHours()%12||12,m=String(d.getMinutes()).padStart(2,'0');return ALANG==='en'?h+':'+m+(d.getHours()<12?' AM':' PM'):AR(String(h))+':'+AR(m)+(d.getHours()<12?' ص':' م')};
@@ -2432,7 +2435,7 @@ function renderGChat(keep){if(isG()?!canGChat():!inRoom(CH)){CH='g';location.has
   $('gTitle').textContent=isG()?'شات مارمينا والبابا كيرلس':roomName(CH);$('gSub').textContent=isG()?'لكل أعضاء الأسرة المسجلين في التطبيق':roomDesc(CH);$('gIcon').textContent=isG()?'💬':(SROOMS[CH]?SROOMS[CH].i:'🏫');
   const L=gAll();let lastD='';
   $('gList').innerHTML=L.length?L.map(x=>{const d=(x.at||'').slice(0,10);const sep=d!==lastD?`<div class="gday">${esc(tr(greg(new Date(x.at))))}</div>`:'';lastD=d;return sep+gMsgHtml(x)}).join(''):'<p class="muted" style="text-align:center;margin-top:30px">'+tr('لسه مفيش رسايل. ابدأ الكلام 👋')+'</p>';
-  $('gOlder').classList.toggle('hide',!isG()||Object.keys(C.gchat||{}).length<G_LIMIT||gNoMore);
+  $('gOlder').classList.toggle('hide',isG()?(Object.keys(C.gchat||{}).length<G_LIMIT||gNoMore):(Object.keys(C['cc_'+CH]||{}).length<CC_LIMIT||!!ccNoMore[CH]));
   $('gAnnWrap').classList.toggle('hide',!isG()||!(isOwner()||isSec()));
   {const ro=!isG()&&!canWriteRoom(CH);$('gRO').classList.toggle('hide',!ro);$('gComp').classList.toggle('hide',ro||location.hash.indexOf('room-')<0&&location.hash!=='#chat');$('gList').classList.toggle('ro',ro)}
   const kidsHere=!isG()&&CLASSES[CH]&&ME.role!=='kid'?(ME.kids||[]).filter(x=>x.c===CH):[];
@@ -2441,7 +2444,7 @@ function renderGChat(keep){if(isG()?!canGChat():!inRoom(CH)){CH='g';location.has
   $('gMute').classList.toggle('hide',!isG());$('gMute').textContent=gMuted()?'🔕':'🔔';$('gMute').title=$('gMute').ariaLabel=tr(gMuted()?'🔕 الإشعارات مكتومة':'🔔 الإشعارات شغالة');$('gMute').setAttribute('aria-pressed',gMuted());
   $('gList').querySelectorAll('[data-grep]').forEach(b=>b.addEventListener('click',()=>{const x=gAll().find(y=>y._id===b.dataset.grep);if(!x)return;gRepTo={id:x._id,n:x.name||'',t:x.t||(x.th?'📷 صورة':x.loc?'📍 موقع':'')};$('gRepT').textContent='↩︎ رد على '+gRepTo.n+': '+gRepTo.t.slice(0,60);$('gRep').classList.remove('hide');$('gText').focus()}));
   $('gList').querySelectorAll('[data-gdel]').forEach(b=>b.addEventListener('click',async()=>{const id=b.dataset.gdel;const x=gAll().find(y=>y._id===id);if(!await ask('حذف الرسالة؟'))return;const g=isG(),ic=g?'gimg':'cimg',mc=g?'gchat':'cchat';
-    if(g){delete (C.gchat||{})[id];gOlder=gOlder.filter(y=>y._id!==id)}else delete (C['cc_'+CH]||{})[id];try{if(x&&x.th)await F.deleteDoc(D(ic,id)).catch(()=>{});await F.deleteDoc(D(mc,id));if(x&&x.by!==ME.h)logAct('حذف رسالة من '+(g?'شات الأسرة':roomName(CH))+' كتبها '+(x.name||''))}catch(e){saveFail(e)}renderGChat(true)}));
+    if(g){delete (C.gchat||{})[id];gOlder=gOlder.filter(y=>y._id!==id)}else{delete (C['cc_'+CH]||{})[id];if(ccOlder[CH])ccOlder[CH]=ccOlder[CH].filter(y=>y._id!==id)}try{if(x&&x.th)await F.deleteDoc(D(ic,id)).catch(()=>{});await F.deleteDoc(D(mc,id));if(x&&x.by!==ME.h)logAct('حذف رسالة من '+(g?'شات الأسرة':roomName(CH))+' كتبها '+(x.name||''))}catch(e){saveFail(e)}renderGChat(true)}));
   $('gList').querySelectorAll('[data-gimg]').forEach(im=>im.addEventListener('click',async()=>{$('gViewImg').src=im.src;$('gViewer').classList.remove('hide');try{const d=await F.getDoc(D(isG()?'gimg':'cimg',im.dataset.gimg));if(d.exists()&&okImg(d.data().d))$('gViewImg').src=d.data().d}catch(e){}}));
   const last=L.reduce((m,x)=>(x.at||'')>m?x.at:m,'');if(last){if(isG()&&location.hash==='#chat')store.set('gSeen.'+ME.h,last);if(!isG())store.set('ccSeen.'+CH,last)}gBadge();
   if(!keep&&(gFirst||nearEnd)){gFirst=false;requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}}
@@ -2476,7 +2479,8 @@ async function gSend(){const g=isG();if(gBusy||(g?!canGChat():!inRoom(CH)||!canW
     gClearComp();renderGChat(true);window.scrollTo(0,document.body.scrollHeight);
     await F.setDoc(r,d);bell();if(d.ann)logAct('نشر إعلان في شات الأسرة');if(room==='ann'&&!g)logAct('نشر تنبيه في قناة تنبيهات الأسرة')}catch(e){saveFail(e)}finally{gBusy=false}}
 $('gOlder').addEventListener('click',async()=>{const all=gAll();const oldest=all[0]?.at;if(!oldest)return;
-  try{const sn=await F.getDocs(F.query(F.collection(fdb,'gchat'),F.orderBy('at','desc'),F.startAfter(oldest),F.limit(30)));const got=[];sn.forEach(d=>got.push({...d.data(),_id:d.id}));if(got.length<30)gNoMore=true;gOlder.push(...got);
+  try{const g=isG(),room=CH;const q=g?F.query(F.collection(fdb,'gchat'),F.orderBy('at','desc'),F.startAfter(oldest),F.limit(30)):F.query(F.collection(fdb,'cchat'),F.where('c','==',room),F.orderBy('at','desc'),F.startAfter(oldest),F.limit(30));
+    const sn=await F.getDocs(q);const got=[];sn.forEach(d=>got.push({...d.data(),_id:d.id}));if(g){if(got.length<30)gNoMore=true;gOlder.push(...got)}else{if(got.length<30)ccNoMore[room]=true;(ccOlder[room]??=[]).push(...got)}
     const y=document.body.scrollHeight-window.scrollY;renderGChat(true);window.scrollTo(0,document.body.scrollHeight-y)}catch(e){saveFail(e)}});
 $('gMute').addEventListener('click',async()=>{store.set('gmute.'+ME.h,!gMuted());renderGChat(true);toast(gMuted()?'اتكتمت إشعارات الشات. الإعلانات المهمة هتفضل توصلك.':'إشعارات الشات اشتغلت');const tk=store.get('push.tok.'+ME.h,'');if(tk)saveTok(tk).catch(()=>{})});
 
