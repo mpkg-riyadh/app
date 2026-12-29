@@ -110,13 +110,18 @@ if (state.verseDate !== today && nowMin >= h * 60 + m) {
     const dues = {}; (await db.collection('dues').get()).forEach(d => dues[d.id] = d.data());
     const ok = u => u && u.status === 'active' && u.role !== 'kid';
     let people = 0, devs = 0;
-    for (const [uh, u] of Object.entries(users)) {
-      if (!ok(u)) continue;
-      const d0 = dues[uh] || {};
-      if (d0.u && ok(users[d0.u])) continue;               // عضو في أسرة: التذكير بيتبعت مع رأس الأسرة
-      const mem = (d0.m || [uh]).filter(x => x === uh || ok(users[x]));
+    // الوحدات: كل وثيقة رأس (أسرة أو عازب من ملف الأسرة أو اتضافت) + أي عضو مسجّل مش داخل في وحدة
+    const units = [], cov = new Set();
+    for (const [h, d] of Object.entries(dues)) { if (d.u || !(d.n || d.m || d.t)) continue; const m = d.m || [h]; m.forEach(x => cov.add(x)); units.push({ h, d, m }); }
+    for (const [h, d] of Object.entries(dues)) if (d.u) cov.add(h);
+    for (const [h, u] of Object.entries(users)) if (ok(u) && !cov.has(h)) units.push({ h, d: {}, m: [h] });
+    for (const { h: uh, d: d0, m } of units) {
+      const mem = m.filter(x => ok(users[x]));
+      if (!mem.length) continue;
+      const u = users[mem[0]];
       const p = d0.p || {}, fam = (d0.t || (((u.kc || []).length || (u.kids || []).length) ? 'f' : 's')) === 'f';
-      const cr = mem.map(x => String(users[x]?.created || '').slice(0, 7)).filter(Boolean).sort()[0] || dc.start, from = cr > dc.start ? cr : dc.start;
+      const cr = mem.map(x => String(users[x]?.created || '').slice(0, 7)).filter(Boolean).sort()[0] || dc.start;
+      const from = d0.n ? dc.start : (cr > dc.start ? cr : dc.start);
       const un = months.filter(k => k >= from && !p[k]);
       if (!un.length) continue;
       const mine = toks.filter(x => mem.includes(x.h)); if (!mine.length) continue;
