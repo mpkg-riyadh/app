@@ -128,8 +128,8 @@ if (state.verseDate !== today && nowMin >= h * 60 + m) {
       const ar = un.map(k => MON[+k.slice(5) - 1] + ' ' + AR(+k.slice(0, 4))), en = un.map(k => MON_EN[+k.slice(5) - 1] + ' ' + k.slice(0, 4));
       const wA = fam ? 'اشتراك الأسرة' : 'اشتراكك', wE = fam ? 'The family subscription' : 'Your subscription';
       devs += await sendL(mine, {
-        ar: { title: '💳 تذكير بالاشتراك الشهري', body: un.length === 1 ? `${wA} لشهر ${ar[0]} لسه مااتسجلش إنه مدفوع.` : `${wA} عليه ${AR(un.length)} شهور: ${ar.join('، ')}.`, link: APP + '#home', tag: 'dues' },
-        en: { title: '💳 Monthly subscription reminder', body: un.length === 1 ? `${wE} for ${en[0]} hasn't been marked as paid yet.` : `${wE} has ${un.length} months due: ${en.join(', ')}.`, link: APP + '#home', tag: 'dues' },
+        ar: { title: '🙏 اشتراك الأسرة', body: 'حبينا نفكرك باشتراك الأسرة لاحتياج الأسرة للاشتراك ❤️', link: APP + '#home', tag: 'dues' },
+        en: { title: '🙏 Family subscription', body: 'A kind reminder of the family subscription, as the family needs it ❤️', link: APP + '#home', tag: 'dues' },
       });
       people++;
     }
