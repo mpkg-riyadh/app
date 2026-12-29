@@ -30,8 +30,30 @@ const state = (await stateRef.get()).data() || {};
 
 // الأعضاء المفعّلين وأجهزتهم
 const hasR = (u, r) => u.role === r || (u.xs || []).includes(r);
-const users = {}; (await db.collection('users').get()).forEach(d => users[d.id] = d.data());
-const toks = []; (await db.collection('tokens').get()).forEach(d => { const u = users[d.data().h]; if (u && u.status === 'active') toks.push({ t: d.id, u, h: d.data().h, l: d.data().l === 'en' ? 'en' : 'ar', m: d.data().m === true }); });
+// نسخة محفوظة من الأعضاء وأجهزتهم (meta/roster) بدل ما نقرا الكل في كل تشغيل، علشان نفضل جوه الحد المجاني لـ Firestore.
+// بتتحدّث لما التطبيق يعلّم إن عضو أو جهاز اتغير (dirty/r)، أو كل ٦ ساعات احتياطي.
+const PICK = ['name', 'role', 'status', 'cls', 'xs', 'xc', 'xg', 'group', 'kc', 'pm', 'sk'];
+const rosterRef = db.doc('meta/roster');
+const dirtyDoc = await db.doc('dirty/r').get();
+const dirtyAt = dirtyDoc.exists && dirtyDoc.data().at?.toMillis ? dirtyDoc.data().at.toMillis() : 0;
+let roster = (await rosterRef.get()).data();
+// فحص رخيص (قراءة واحدة لكل عدّ): لو عدد الأجهزة أو طلبات التسجيل المعلّقة اتغير، نحدّث القايمة فوراً
+let changed = false;
+if (roster && roster.users && roster.toks) {
+  const [nt, np] = await Promise.all([db.collection('tokens').count().get(), db.collection('users').where('status', '==', 'pending').count().get()]);
+  changed = nt.data().count !== Object.keys(roster.toks).length || np.data().count !== Object.values(roster.users).filter(u => u.status === 'pending').length;
+}
+if (!roster || !roster.users || !roster.toks || changed || dirtyAt >= roster.at || Date.now() - roster.at > 6 * 3600e3) {
+  const at = Date.now(), U = {}, T = {};
+  (await db.collection('users').get()).forEach(d => { const x = d.data(), o = {}; for (const k of PICK) if (x[k] !== undefined) o[k] = x[k]; U[d.id] = o; });
+  (await db.collection('tokens').get()).forEach(d => { const x = d.data(); T[d.id] = { h: x.h, l: x.l === 'en' ? 'en' : 'ar', m: x.m === true }; });
+  roster = { at, users: U, toks: T };
+  await rosterRef.set(roster);
+  console.log(`roster refreshed: ${Object.keys(U).length} users, ${Object.keys(T).length} devices`);
+}
+const users = roster.users;
+const toks = []; for (const [t, x] of Object.entries(roster.toks)) { const u = users[x.h]; if (u && u.status === 'active') toks.push({ t, u, h: x.h, l: x.l, m: x.m }); }
+const deadToks = [];
 console.log(`today=${today} ${parts.hour}:${parts.minute} riyadh, active devices=${toks.length}`);
 
 // يبعت لكل لغة رسالتها: msg = { ar: {...}, en: {...} }
@@ -48,7 +70,7 @@ async function send(list, data) {
     ok += r.successCount;
     await Promise.all(r.responses.map((x, j) => {
       const code = x.error?.code || '';
-      if (/registration-token-not-registered|invalid-registration-token|invalid-argument/.test(code)) return db.doc('tokens/' + chunk[j].t).delete().catch(() => {});
+      if (/registration-token-not-registered|invalid-registration-token|invalid-argument/.test(code)) { deadToks.push(chunk[j].t); return db.doc('tokens/' + chunk[j].t).delete().catch(() => {}); }
     }));
   }
   return ok;
@@ -107,7 +129,8 @@ if (reqParts.length) {
 }
 
 // ٣) طلبات الترانيم لخدام الترانيم والكورال
-const hymns = (await db.collection('hymnReq').get()).docs;
+// آخر أسبوعين بس – الطلبات القديمة اتبلّغت قبل كده
+const hymns = (await db.collection('hymnReq').where('at', '>', new Date(Date.now() - 14 * 864e5).toISOString()).get()).docs;
 const seenH = state.seen?.h;
 const nh = seenH ? hymns.filter(d => !seenH.includes(d.id)) : [];
 if (nh.length) {
@@ -191,3 +214,4 @@ else {
 patch.seen = { u: pend.map(([id]) => id), r: resets.map(d => d.id), p: prayers.map(d => d.id), h: hymns.map(d => d.id) };
 patch.lastRun = new Date().toISOString();
 await stateRef.set(patch, { merge: true });
+if (deadToks.length) { for (const t of deadToks) delete roster.toks[t]; await rosterRef.set(roster); }
